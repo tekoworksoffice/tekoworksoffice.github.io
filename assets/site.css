@@ -242,3 +242,15 @@ dialog.ask-dialog::backdrop{background:rgba(35,48,43,.55)}
 .band.close .who{margin-top:var(--s4);font-size:.9rem}
 main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 .strip img{height:auto;display:block}
+
+/* ご依頼にあたって */
+.page-head.solo{grid-template-columns:minmax(0,1fr)}
+.terms dd{color:var(--ink)}
+.terms dd p+p,.terms dd ul+p,.terms dd p+ul{margin-top:var(--s2)}
+.terms dd ul{padding-left:1.2em;margin-bottom:0}
+.terms .date{color:var(--soft);font-size:.9rem}
+@media (min-width:900px){.values.terms div{grid-template-columns:16rem minmax(0,1fr)}}
+.pair.choose{margin-top:var(--s4)}
+.block p.after{margin-top:var(--s4);color:var(--soft)}
+.site-foot{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:baseline}
+.ask-dialog .sub a{color:inherit}

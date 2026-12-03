@@ -16,7 +16,7 @@
   d.innerHTML =
     '<form method="dialog" novalidate>' +
     '<h2 id="ask-title">相談を書く</h2>' +
-    '<p class="sub">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。2営業日以内にお返事します。</p>' +
+    '<p class="sub">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。2営業日以内にお返事します。ご依頼の条件は<a href="/terms/">ご依頼にあたって</a>にまとめています。</p>' +
     '<label for="ask-kind">相談したいこと</label>' +
     '<select id="ask-kind" name="kind" required>' +
     KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
