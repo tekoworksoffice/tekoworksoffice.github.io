@@ -254,3 +254,9 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 .block p.after{margin-top:var(--s4);color:var(--soft)}
 .site-foot{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:baseline}
 .ask-dialog .sub a{color:inherit}
+
+/* 結びの帯のプロフィール */
+.band.close .profile{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid #3A4A43;max-width:var(--measure)}
+.band.close .profile .name{font-family:var(--mincho);font-weight:700;font-size:1.15rem;letter-spacing:.04em;line-height:1.7;color:var(--paper);margin:0 0 var(--s2)}
+.band.close .profile .name span{font-family:var(--gothic);font-weight:400;font-size:.8rem;letter-spacing:0;color:#A3ADA7;margin-left:1em}
+.band.close .profile .bio{font-family:var(--gothic);font-weight:400;font-size:.95rem;line-height:2;letter-spacing:0;color:#C9CFCA;margin:0}
