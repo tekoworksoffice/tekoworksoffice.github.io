@@ -76,3 +76,49 @@ main{padding:0 var(--gutter)}
   .hero .lead{grid-column:1;grid-row:2;align-self:start}
   .values div{grid-template-columns:27rem minmax(0,1fr)}
 }
+
+/* 3つの働き・仕事の例・下層ページ */
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(40px,5vw,64px)}
+.three h3{font-size:clamp(1.45rem,3.2vw,1.8rem);line-height:1.6;margin-bottom:16px}
+.three p{color:var(--soft)}
+.works{list-style:none;margin:0;padding:0}
+.works li{border-top:1px solid var(--line)}
+.works li:last-child{border-bottom:1px solid var(--line)}
+.works a,.works li>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:28px 0;text-decoration:none}
+.works .kind{color:var(--soft);font-size:.85rem}
+.works .name{font-family:var(--mincho);font-weight:700;font-size:clamp(1.2rem,2.8vw,1.55rem);letter-spacing:.04em;line-height:1.7}
+.works .note{color:var(--soft);font-size:.95rem}
+.works a .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.works a:hover .name{text-decoration-color:var(--brass)}
+@media (min-width:860px){.works a,.works li>div{grid-template-columns:11rem minmax(0,1fr);column-gap:40px}.works .kind{grid-row:1 / span 2;padding-top:.5em}}
+.page-head{padding:clamp(40px,8vw,96px) 0 0;max-width:60rem}
+.page-head .crumb{color:var(--soft);font-size:.85rem}
+.page-head h1{font-family:var(--mincho);font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.5;letter-spacing:.04em;margin-top:16px}
+.page-head .lead{margin-top:28px;color:var(--soft);max-width:var(--measure);line-height:2.1}
+.plain{max-width:var(--measure)}
+.plain li{margin-bottom:.6em}
+.plain{padding-left:1.2em}
+.button{display:inline-block;margin-top:28px;padding:14px 28px;background:var(--ink);color:var(--ground);text-decoration:none;border-radius:4px;font-weight:700}
+.button:hover{background:var(--brass);color:#fff}
+.pair{max-width:50rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(32px,5vw,64px)}
+.pair h3{font-size:1.25rem;line-height:1.7;margin-bottom:10px}
+.pair p{color:var(--soft)}
+@media (max-width:560px){.site-head nav a:not(:last-child){display:none}}
+
+/* 絵と帯 */
+.pic{width:108px;height:auto;display:block;margin-bottom:28px;color:var(--ink)}
+.pic .b,.band-mark .b{fill:var(--brass)}
+.works a,.works li>div{grid-template-columns:96px minmax(0,1fr);column-gap:20px;align-items:start}
+.works .thumb{grid-row:1 / span 3;width:96px;height:120px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--tint)}
+@media (min-width:860px){
+  .works a,.works li>div{grid-template-columns:200px 9rem minmax(0,1fr);column-gap:40px}
+  .works .thumb{grid-row:1 / span 2;width:200px;height:150px}
+  .works .kind{grid-column:2;grid-row:1 / span 2}
+  .works .name,.works .note{grid-column:3}
+}
+.band{max-width:none;margin:clamp(72px,12vw,140px) calc(-1 * var(--gutter)) 0;padding:clamp(72px,11vw,128px) var(--gutter);background:#23302B;color:#F4F1EA;position:relative;overflow:hidden}
+.band>h2{color:#A3ADA7}
+.band-mark{position:absolute;right:-4%;bottom:-6%;width:min(52vw,560px);color:#2E3D37;pointer-events:none}
+.band-mark .b{fill:#3A4A43}
+.band p,.band h2{position:relative}
+@media (prefers-color-scheme:dark){.band{background:#0F1412}.band-mark{color:#1A2320}.band-mark .b{fill:#222D29}}
