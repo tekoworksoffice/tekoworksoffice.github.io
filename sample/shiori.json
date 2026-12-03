@@ -1,0 +1,194 @@
+{
+ "title": "職場のしおり",
+ "langs": {
+  "easy": {
+   "name": "やさしい日本語",
+   "bcp": "ja-JP",
+   "voice": "ja-JP-NanamiNeural"
+  },
+  "vi": {
+   "name": "Tiếng Việt",
+   "bcp": "vi-VN",
+   "voice": "vi-VN-HoaiMyNeural"
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "bcp": "id-ID",
+   "voice": "id-ID-GadisNeural"
+  },
+  "ne": {
+   "name": "नेपाली",
+   "bcp": "ne-NP",
+   "voice": "ne-NP-HemkalaNeural"
+  },
+  "en": {
+   "name": "English",
+   "bcp": "en-US",
+   "voice": "en-US-JennyNeural"
+  }
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "speak": false,
+   "title": {
+    "ja": "はたらく時間と休み",
+    "easy": "はたらく {時間|じかん}と {休|やす}み",
+    "vi": "Giờ làm việc và ngày nghỉ",
+    "id": "Jam kerja dan libur",
+    "ne": "काम गर्ने समय र बिदा",
+    "en": "Working hours and time off"
+   },
+   "items": [
+    {
+     "ja": "仕事は午前8時30分に始まり、午後5時30分に終わります。",
+     "easy": "{仕事|しごと}は {午前|ごぜん}8{時|じ}30{分|ぷん}に {始|はじ}まります。{午後|ごご}5{時|じ}30{分|ぷん}に {終|お}わります。",
+     "vi": "Công việc bắt đầu lúc 8 giờ 30 sáng và kết thúc lúc 5 giờ 30 chiều.",
+     "id": "Pekerjaan dimulai pukul 08.30 pagi dan selesai pukul 05.30 sore.",
+     "ne": "काम बिहान ८:३० बजे सुरु हुन्छ र बेलुका ५:३० बजे सकिन्छ।",
+     "en": "Work starts at 8:30 in the morning and ends at 5:30 in the evening."
+    },
+    {
+     "ja": "昼の休憩は、12時から1時間です。",
+     "easy": "{昼|ひる}の {休|やす}みは、12{時|じ}から 1{時間|じかん}です。",
+     "vi": "Giờ nghỉ trưa là 1 tiếng, từ 12 giờ.",
+     "id": "Istirahat siang selama 1 jam, mulai pukul 12.00.",
+     "ne": "दिउँसोको विश्राम १२ बजेदेखि १ घण्टाको हुन्छ।",
+     "en": "The lunch break is one hour, from 12 o'clock."
+    },
+    {
+     "ja": "休みたいときは、前の日までに、リーダーに伝えてください。",
+     "easy": "{休|やす}みたいときは、{前|まえ}の {日|ひ}までに、リーダーに {言|い}ってください。",
+     "vi": "Khi muốn nghỉ, hãy báo cho trưởng nhóm trước ít nhất một ngày.",
+     "id": "Jika ingin libur, beri tahu ketua tim paling lambat sehari sebelumnya.",
+     "ne": "बिदा लिन चाहनुहुन्छ भने, अघिल्लो दिनसम्ममा टिम लिडरलाई भन्नुहोस्।",
+     "en": "If you want to take a day off, please tell your team leader by the day before."
+    },
+    {
+     "ja": "遅れるときは、仕事が始まる前に、電話をしてください。",
+     "easy": "{遅|おく}れるときは、{仕事|しごと}が {始|はじ}まる {前|まえ}に、{電話|でんわ}を してください。",
+     "vi": "Khi đến muộn, hãy gọi điện trước giờ bắt đầu làm việc.",
+     "id": "Jika terlambat, teleponlah sebelum jam kerja dimulai.",
+     "ne": "ढिलो हुने भएमा, काम सुरु हुनुअघि फोन गर्नुहोस्।",
+     "en": "If you will be late, please call before work starts."
+    },
+    {
+     "ja": "給料は、毎月25日に、銀行口座に振り込まれます。",
+     "easy": "{給料|きゅうりょう}は、{毎月|まいつき}25{日|にち}に、{銀行|ぎんこう}の {口座|こうざ}に {入|はい}ります。",
+     "vi": "Lương được chuyển vào tài khoản ngân hàng vào ngày 25 hằng tháng.",
+     "id": "Gaji ditransfer ke rekening bank setiap tanggal 25.",
+     "ne": "तलब हरेक महिनाको २५ तारिखमा बैंक खातामा जम्मा हुन्छ।",
+     "en": "Your pay goes into your bank account on the 25th of every month."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "speak": false,
+   "title": {
+    "ja": "安全にはたらく",
+    "easy": "{安全|あんぜん}に はたらく",
+    "vi": "Làm việc an toàn",
+    "id": "Bekerja dengan aman",
+    "ne": "सुरक्षित रूपमा काम गर्ने",
+    "en": "Working safely"
+   },
+   "items": [
+    {
+     "ja": "作業場では、ヘルメットと安全靴を必ず身につけます。",
+     "easy": "{作業場|さぎょうば}では、ヘルメットと {安全靴|あんぜんぐつ}を {必|かなら}ず つけます。",
+     "vi": "Tại xưởng, luôn đội mũ bảo hộ và mang giày bảo hộ.",
+     "id": "Di tempat kerja, selalu pakai helm dan sepatu keselamatan.",
+     "ne": "काम गर्ने ठाउँमा सधैं हेल्मेट र सुरक्षा जुत्ता लगाउनुहोस्।",
+     "en": "In the work area, always wear a helmet and safety shoes."
+    },
+    {
+     "ja": "機械を掃除するときは、先に電源を切ります。",
+     "easy": "{機械|きかい}を そうじするときは、{先|さき}に {電源|でんげん}を {切|き}ります。",
+     "vi": "Khi vệ sinh máy, hãy tắt nguồn điện trước.",
+     "id": "Saat membersihkan mesin, matikan listriknya terlebih dahulu.",
+     "ne": "मेसिन सफा गर्दा, पहिले बिजुली बन्द गर्नुहोस्।",
+     "en": "When you clean a machine, turn off the power first."
+    },
+    {
+     "ja": "わからないときは、機械を止めて、リーダーに聞いてください。",
+     "easy": "わからないときは、{機械|きかい}を {止|と}めて、リーダーに {聞|き}いてください。",
+     "vi": "Khi không hiểu, hãy dừng máy và hỏi trưởng nhóm.",
+     "id": "Jika tidak mengerti, hentikan mesin dan tanyakan kepada ketua tim.",
+     "ne": "नबुझेमा, मेसिन रोकेर टिम लिडरलाई सोध्नुहोस्।",
+     "en": "If you are not sure, stop the machine and ask your team leader."
+    },
+    {
+     "ja": "けがをしたら、小さなけがでも、すぐに知らせてください。",
+     "easy": "けがを したら、{小|ちい}さな けがでも、すぐに {知|し}らせてください。",
+     "vi": "Nếu bị thương, dù là vết thương nhỏ, hãy báo ngay.",
+     "id": "Jika terluka, meskipun luka kecil, segera laporkan.",
+     "ne": "चोट लागेमा, सानो चोट भए पनि, तुरुन्तै खबर गर्नुहोस्।",
+     "en": "If you get hurt, even a little, please tell us right away."
+    },
+    {
+     "ja": "非常ベルが鳴ったら、作業をやめて、外の集合場所に集まります。",
+     "easy": "{非常|ひじょう}ベルが {鳴|な}ったら、{作業|さぎょう}を やめて、{外|そと}の {集|あつ}まる {場所|ばしょ}に {行|い}きます。",
+     "vi": "Khi chuông báo động kêu, hãy dừng công việc và tập trung tại điểm tập hợp bên ngoài.",
+     "id": "Jika bel darurat berbunyi, hentikan pekerjaan dan berkumpul di titik kumpul di luar.",
+     "ne": "आपतकालीन घण्टी बजेमा, काम रोकेर बाहिरको भेला हुने ठाउँमा जम्मा हुनुहोस्।",
+     "en": "If the emergency bell rings, stop working and go to the meeting point outside."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "speak": true,
+   "title": {
+    "ja": "困ったときに、言うことば",
+    "easy": "{困|こま}ったときに、{言|い}う ことば",
+    "vi": "Những câu nói khi gặp khó khăn",
+    "id": "Kalimat saat mengalami kesulitan",
+    "ne": "समस्या पर्दा भन्ने वाक्यहरू",
+    "en": "What to say when you need help"
+   },
+   "items": [
+    {
+     "ja": "すみません、もう一度言ってください。",
+     "easy": "すみません、もう {一度|いちど} {言|い}ってください。",
+     "vi": "Xin lỗi, xin hãy nói lại một lần nữa.",
+     "id": "Maaf, tolong katakan sekali lagi.",
+     "ne": "माफ गर्नुहोस्, फेरि एक पटक भन्नुहोस्।",
+     "en": "Excuse me, could you say that again?"
+    },
+    {
+     "ja": "ゆっくり話してください。",
+     "easy": "ゆっくり {話|はな}してください。",
+     "vi": "Xin hãy nói chậm.",
+     "id": "Tolong bicara pelan-pelan.",
+     "ne": "बिस्तारै बोल्नुहोस्।",
+     "en": "Please speak slowly."
+    },
+    {
+     "ja": "体の調子が悪いです。休んでもいいですか。",
+     "easy": "{体|からだ}の {調子|ちょうし}が {悪|わる}いです。{休|やす}んでも いいですか。",
+     "vi": "Tôi thấy không khỏe. Tôi có thể nghỉ được không?",
+     "id": "Saya merasa tidak enak badan. Bolehkah saya istirahat?",
+     "ne": "मलाई सन्चो छैन। के म आराम गर्न सक्छु?",
+     "en": "I do not feel well. May I take a rest?"
+    },
+    {
+     "ja": "やり方がわかりません。教えてください。",
+     "easy": "やり{方|かた}が わかりません。{教|おし}えてください。",
+     "vi": "Tôi không biết cách làm. Xin hãy chỉ cho tôi.",
+     "id": "Saya tidak tahu caranya. Tolong ajari saya.",
+     "ne": "मलाई तरिका थाहा छैन। कृपया सिकाउनुहोस्।",
+     "en": "I do not know how to do this. Please show me."
+    },
+    {
+     "ja": "相談したいことがあります。",
+     "easy": "{相談|そうだん}したい ことが あります。",
+     "vi": "Tôi có việc muốn trao đổi.",
+     "id": "Ada hal yang ingin saya bicarakan.",
+     "ne": "मलाई सल्लाह गर्नुपर्ने कुरा छ।",
+     "en": "There is something I would like to talk about."
+    }
+   ]
+  }
+ ]
+}
