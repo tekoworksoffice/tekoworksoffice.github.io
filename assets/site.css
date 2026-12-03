@@ -260,3 +260,29 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 .band.close .profile .name{font-family:var(--mincho);font-weight:700;font-size:1.15rem;letter-spacing:.04em;line-height:1.7;color:var(--paper);margin:0 0 var(--s2)}
 .band.close .profile .name span{font-family:var(--gothic);font-weight:400;font-size:.8rem;letter-spacing:0;color:#A3ADA7;margin-left:1em}
 .band.close .profile .bio{font-family:var(--gothic);font-weight:400;font-size:.95rem;line-height:2;letter-spacing:0;color:#C9CFCA;margin:0}
+
+/* ── スマホでの展開（〜899px）──
+   横に並べられないぶん、場面の切り替わりを地の色と大きさでつくる。 */
+@media (max-width:899px){
+  /* 語り：生成りの地を画面いっぱいに敷き、一節ずつ間をとる */
+  .block.tale{max-width:none;margin:var(--s5) calc(-1 * var(--gutter)) 0;padding:var(--s6) var(--gutter) var(--s6);background:var(--paper)}
+  .tale>h2{margin-bottom:var(--s4)}
+  .tale .lines{font-size:1.2rem;line-height:2.25;margin-bottom:3em}
+  .tale .lines:first-of-type{margin-bottom:2.2em}
+  .tale .lines:last-child{margin-bottom:0}
+  /* 創ったもの：図を画面の端まで広げ、一件を一場面にする */
+  .work{border-top:0;padding:0 0 var(--s6);gap:var(--s3)}
+  .work figure{margin:0 calc(-1 * var(--gutter));border-radius:0;aspect-ratio:1 / 1}
+  .work figure img{width:64%;margin-top:10%}
+  .work figure.fit img{height:70%}
+  .work h3{font-size:1.6rem;margin-bottom:var(--s2)}
+  .work:last-child{padding-bottom:0}
+  /* 断片の帯：一枚を大きく、次の一枚をのぞかせる */
+  .strip{margin-top:var(--s5);gap:var(--s2)}
+  .strip figure{flex-basis:68vw}
+  /* 結び */
+  .band.close .sig{font-size:2.4rem;line-height:1.45;margin-bottom:var(--s5)}
+  .band.close .sig br{display:inline}
+}
+.band.close .sig br{display:none}
+@media (max-width:899px){.band.close .sig br{display:inline}}
