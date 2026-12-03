@@ -3,10 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>てこ</title>
+<title>てこ ｜ 人の力に、てこを。</title>
+<meta name="description" content="小さな力が、大きく働く仕組みをつくる。てこは、伝わらなかったことを伝わる形に、手でやっていたことを仕組みにします。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="てこ ｜ 人の力に、てこを。">
+<meta property="og:image" content="https://teko-works.jp/assets/teko-logo-square-paper.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EA;--ink:#23302B;--sub:#5E6A64;--line:#D9D3C7;--accent:#8F6E33;--card:#FBF9F5}
+@media (prefers-color-scheme:dark){:root{--paper:#171D1A;--ink:#E9E5DC;--sub:#A3ADA7;--line:#2F3833;--accent:#D2B074;--card:#1D2420}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.9;letter-spacing:.02em}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+header{padding:28px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;text-decoration:none}
+.brand img{height:64px;width:auto;display:block;margin-left:-10px}
+.brand small{font-weight:400;color:var(--sub);font-size:.8rem;letter-spacing:.12em}
+.hero{padding:72px 0 64px}
+.hero h1{font-family:"Zen Old Mincho",serif;font-size:clamp(2rem,6.4vw,3rem);line-height:1.5;font-weight:700;letter-spacing:.06em;margin:0 0 28px}
+.nb{display:inline-block}
+.hero p{color:var(--sub);margin:0;max-width:34em}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:.8rem;font-weight:500;letter-spacing:.2em;color:var(--sub);margin:0 0 28px}
+.work{display:grid;gap:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px}
+.item h3{margin:0 0 8px;font-size:1.1rem;font-weight:700}
+.item p{margin:0;color:var(--sub)}
+.item a.more{display:inline-block;margin-top:14px;font-weight:500}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em 1fr;padding:12px 0}
+ol.steps li::before{content:counter(s);color:var(--accent);font-weight:700}
+ol.steps b{font-weight:700}
+ol.steps span{display:block;color:var(--sub)}
+.stance dl{margin:0}
+.stance dt{font-weight:700;margin-top:22px}
+.stance dt:first-child{margin-top:0}
+.stance dd{margin:4px 0 0;color:var(--sub)}
+.about p{margin:0 0 1.6em;line-height:2.1}
+.about .sig{font-family:"Zen Old Mincho",serif;font-weight:700;font-size:1.3rem;letter-spacing:.06em;margin:0}
+.contact a{font-weight:500;font-size:1.05rem}
+footer{padding:40px 0 56px;color:var(--sub);font-size:.8rem;border-top:1px solid var(--line)}
+</style>
 </head>
-<body style="font-family:sans-serif;margin:3rem">
-<h1>てこ</h1>
-<p>準備中です。</p>
+<body>
+<header class="wrap">
+  <a class="brand" href="/"><picture><source srcset="/assets/teko-logo-horizontal-onDark.svg" media="(prefers-color-scheme: dark)"><img src="/assets/teko-logo-horizontal.svg" alt="てこ TEKO WORKS"></picture></a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>人の力に、てこを。</h1>
+    <p>小さな力が、大きく働く仕組みをつくる。<br>伝わらなかったことを、伝わる形に。手でやっていたことを、仕組みに。</p>
+  </div>
+
+  <section>
+    <h2>できること</h2>
+    <div class="work">
+      <div class="item">
+        <h3>職場のきまりを、母語とやさしい日本語に</h3>
+        <p>就業規則や作業手順、安全のきまりを、働く人の母語とやさしい日本語で読めて、聴ける形にします。日本語の原文はそのまま残します。</p>
+        <a class="more" href="/sample/">見本を見る →</a>
+      </div>
+      <div class="item">
+        <h3>手作業の事務を、小さな道具に</h3>
+        <p>申込みの受付、名簿や会員の管理、作業の記録など、表計算とメールで回している仕事を、今の環境のまま使える道具にします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>進め方</h2>
+    <ol class="steps">
+      <li><div><b>お話を伺う</b><span>オンラインで30分ほど。困っていることと、今のやり方を伺います。</span></div></li>
+      <li><div><b>見本をつくる</b><span>一部分だけ先に形にして、使えそうかを確かめていただきます。</span></div></li>
+      <li><div><b>使える形で納める</b><span>手順書や置き場所も含めて、明日から使える状態でお渡しします。</span></div></li>
+      <li><div><b>更新も引き受ける</b><span>きまりが変わったときの直しや、使い方の相談を続けて承ります。</span></div></li>
+    </ol>
+  </section>
+
+  <section class="stance">
+    <h2>大切にしていること</h2>
+    <dl>
+      <dt>道具のほうを、人に合わせる。</dt><dd>既製の型に人をはめ込むのではなく、その人のためだけの一つをつくります。</dd>
+      <dt>新しい技術は、いちばん遠くにいる人から。</dt><dd>後回しにされがちな人にこそ、技術はよく効きます。だから、そこから始めます。</dd>
+      <dt>語るより先に、動くものを。</dt><dd>言葉を重ねるより、まず触れられるものを差し出します。話は、そこから始まります。</dd>
+      <dt>手を離れても、動きつづけるものを。</dt><dd>渡したあとも、てこの手を借りずに回る。そこまでを、仕事と考えます。</dd>
+    </dl>
+  </section>
+
+  <section class="about">
+    <h2>てこについて</h2>
+    <p>力がないのではない。<br>まだ、届いていないだけ。</p>
+    <p>言葉が通じない。手が足りない。やり方がわからない。<br>ほんの小さなことで、人の力は埋もれてしまう。</p>
+    <p>重い石も、一本の棒と、ひとつの支えがあれば動く。<br>力を足すのではない。<br>力の伝わり方を、変える。<br>それが、てこ。</p>
+    <p>伝わらなかったことを、伝わる形に。<br>手でやっていたことを、仕組みに。<br>あなたの力が、そのまま大きく働くように。</p>
+    <p class="sig">人の力に、てこを。</p>
+  </section>
+
+  <section class="contact">
+    <h2>ご相談</h2>
+    <p>代表　関 尚士</p>
+    <p><a href="mailto:info@teko-works.jp">info@teko-works.jp</a></p>
+  </section>
+</main>
+
+<footer class="wrap">© てこ（teko works）</footer>
 </body>
 </html>

@@ -1,0 +1,87 @@
+{
+ "title": "職場のきまり（製造の現場・見本）",
+ "langs": {
+  "easy": {
+   "name": "やさしい日本語",
+   "bcp": "ja-JP"
+  },
+  "vi": {
+   "name": "Tiếng Việt",
+   "bcp": "vi-VN"
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "bcp": "id-ID"
+  },
+  "ne": {
+   "name": "नेपाली",
+   "bcp": "ne-NP"
+  }
+ },
+ "items": [
+  {
+   "ja": "始業は午前8時30分、終業は午後5時30分です。",
+   "easy": "{仕事|しごと}は {午前|ごぜん}8{時|じ}30{分|ぷん}に {始|はじ}まります。{午後|ごご}5{時|じ}30{分|ぷん}に {終|お}わります。",
+   "say": "しごとは、ごぜん8じ30ぷんに、はじまります。ごご5じ30ぷんに、おわります。",
+   "vi": "Giờ làm việc bắt đầu lúc 8 giờ 30 sáng và kết thúc lúc 5 giờ 30 chiều.",
+   "id": "Jam kerja mulai pukul 08.30 pagi dan selesai pukul 17.30 sore.",
+   "ne": "काम बिहान ८:३० बजे सुरु हुन्छ र बेलुका ५:३० बजे सकिन्छ।"
+  },
+  {
+   "ja": "休憩は正午から1時間です。",
+   "easy": "{休|やす}む {時間|じかん}は {昼|ひる}の 12{時|じ}から 1{時間|じかん}です。",
+   "say": "やすむじかんは、ひるの12じから、1じかんです。",
+   "vi": "Giờ nghỉ trưa là 1 tiếng, bắt đầu từ 12 giờ.",
+   "id": "Waktu istirahat selama 1 jam, mulai pukul 12.00 siang.",
+   "ne": "खाजा बिदा दिउँसो १२ बजेदेखि १ घण्टाको हुन्छ।"
+  },
+  {
+   "ja": "遅刻や欠勤をするときは、始業前に上司へ連絡してください。",
+   "easy": "{遅|おく}れるとき、{休|やす}むときは、{仕事|しごと}が {始|はじ}まる {前|まえ}に リーダーに {連絡|れんらく}して ください。",
+   "say": "おくれるとき、やすむときは、しごとがはじまるまえに、リーダーに、れんらくしてください。",
+   "vi": "Khi đi muộn hoặc nghỉ làm, hãy báo cho quản lý trước giờ bắt đầu làm việc.",
+   "id": "Jika terlambat atau tidak masuk kerja, hubungi atasan sebelum jam kerja dimulai.",
+   "ne": "ढिलो हुँदा वा बिदा बस्नुपर्दा, काम सुरु हुनुअघि आफ्नो सुपरभाइजरलाई खबर गर्नुहोस्।"
+  },
+  {
+   "ja": "作業中は、ヘルメットと安全靴を必ず着用してください。",
+   "easy": "{仕事|しごと}の ときは、かならず ヘルメットを かぶって、{安全靴|あんぜんぐつ}を はいて ください。",
+   "say": "しごとのときは、かならずヘルメットをかぶって、あんぜんぐつを、はいてください。",
+   "vi": "Trong khi làm việc, bắt buộc phải đội mũ bảo hộ và đi giày bảo hộ.",
+   "id": "Selama bekerja, wajib memakai helm dan sepatu keselamatan.",
+   "ne": "काम गर्दा हेल्मेट र सुरक्षा जुत्ता अनिवार्य रूपमा लगाउनुहोस्।"
+  },
+  {
+   "ja": "機械の調子がおかしいときは、すぐに止めて、責任者に知らせてください。",
+   "easy": "{機械|きかい}が いつもと ちがうときは、すぐに {止|と}めて、リーダーに {言|い}って ください。",
+   "say": "きかいが、いつもとちがうときは、すぐにとめて、リーダーに、いってください。",
+   "vi": "Khi máy có dấu hiệu bất thường, hãy dừng máy ngay và báo cho người phụ trách.",
+   "id": "Jika mesin terasa tidak normal, segera hentikan mesin dan laporkan kepada penanggung jawab.",
+   "ne": "मेसिनमा केही गडबड देखिएमा तुरुन्तै बन्द गर्नुहोस् र जिम्मेवार व्यक्तिलाई जानकारी दिनुहोस्।"
+  },
+  {
+   "ja": "けがをしたときは、小さなけがでも必ず報告してください。",
+   "easy": "けがを したときは、{小|ちい}さい けがでも、かならず リーダーに {言|い}って ください。",
+   "say": "けがをしたときは、ちいさいけがでも、かならずリーダーに、いってください。",
+   "vi": "Khi bị thương, dù chỉ là vết thương nhỏ, cũng phải báo cáo.",
+   "id": "Jika terluka, walaupun luka kecil, wajib melapor.",
+   "ne": "चोट लागेमा, सानो चोट भए पनि अनिवार्य रूपमा रिपोर्ट गर्नुहोस्।"
+  },
+  {
+   "ja": "有給休暇を取りたいときは、3日前までに申請してください。",
+   "easy": "{有給休暇|ゆうきゅうきゅうか}（お{金|かね}が もらえる {休|やす}み）を とりたいときは、3{日|にち}{前|まえ}までに {紙|かみ}を {出|だ}して ください。",
+   "say": "ゆうきゅうきゅうか、おかねがもらえるやすみを、とりたいときは、みっかまえまでに、かみをだしてください。",
+   "vi": "Khi muốn nghỉ phép có lương, hãy nộp đơn xin trước ít nhất 3 ngày.",
+   "id": "Jika ingin mengambil cuti berbayar, ajukan permohonan paling lambat 3 hari sebelumnya.",
+   "ne": "तलबी बिदा लिन चाहेमा, कम्तीमा ३ दिन अगाडि निवेदन दिनुहोस्।"
+  },
+  {
+   "ja": "わからないことは、遠慮せずに質問してください。",
+   "easy": "わからない ことは、いつでも {聞|き}いて ください。",
+   "say": "わからないことは、いつでも、きいてください。",
+   "vi": "Nếu có điều gì chưa hiểu, đừng ngại, hãy hỏi.",
+   "id": "Jika ada yang tidak dimengerti, jangan ragu untuk bertanya.",
+   "ne": "नबुझेको कुरा भए नहिचकिचाई सोध्नुहोस्।"
+  }
+ ]
+}

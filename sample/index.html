@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>職場のきまり（見本）｜てこ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EA;--ink:#23302B;--sub:#5E6A64;--line:#D9D3C7;--accent:#8F6E33;--onaccent:#fff;--card:#FBF9F5;--now:#EFE3CB}
+@media (prefers-color-scheme:dark){:root{--paper:#171D1A;--ink:#E9E5DC;--sub:#A3ADA7;--line:#2F3833;--accent:#D2B074;--onaccent:#171D1A;--card:#1D2420;--now:#3A3324}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"BIZ UDPGothic","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:700}
+.brand img{width:24px;height:24px}
+.tag{font-size:.75rem;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.lead{color:var(--sub);font-size:.9rem;margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px;font-size:.9rem}
+#play{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:var(--onaccent);cursor:pointer;min-height:44px}
+select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:flex;align-items:center;gap:6px;color:var(--sub)}
+#notice{color:#A2502F;font-size:.85rem;margin:8px 0 0;min-height:1em}
+ol{list-style:none;margin:16px 0;padding:0}
+li{display:grid;grid-template-columns:2.2em 1fr auto;gap:4px 8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px;margin-bottom:10px;transition:background .2s}
+li.now{background:var(--now);border-color:var(--accent)}
+.n{font-weight:700;color:var(--accent);font-size:1.1rem}
+.main{font-size:1.15rem}
+.main[lang=ja]{font-size:1.2rem;line-height:2.3}
+rt{font-size:.55em;color:var(--sub)}
+.orig{grid-column:2/3;color:var(--sub);font-size:.88rem;display:none}
+body.showorig .orig{display:block}
+.one{font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;width:40px;height:40px;cursor:pointer}
+footer{color:var(--sub);font-size:.8rem;padding:16px 0 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><img src="/favicon.svg" alt="">てこ</a>
+    <span class="tag">見本</span>
+  </header>
+  <h1 id="title">職場のきまり</h1>
+  <p class="lead">言葉を選ぶと、その言葉で読めます。▶ を押すと、声で聴けます。</p>
+
+  <div class="bar">
+    <div class="langs" id="langs"></div>
+    <div class="ctrl">
+      <button id="play" type="button">▶ ぜんぶ聴く</button>
+      <label>はやさ
+        <select id="rate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやい</option></select>
+      </label>
+      <label><input type="checkbox" id="orig"> 日本語の原文も表示</label>
+    </div>
+    <p id="notice" role="status"></p>
+  </div>
+
+  <ol id="list"></ol>
+
+  <footer>
+    この見本は、架空の製造現場のきまりをもとにしています。翻訳は機械翻訳を使っており、母語話者の確認はまだ受けていません。内容に違いがある場合は、日本語の原文が正本です。
+  </footer>
+</div>
+
+<script>
+(async function(){
+  const $=id=>document.getElementById(id);
+  const list=$('list'),notice=$('notice'),playBtn=$('play');
+  let data,audioSet=new Set(),lang='easy',playing=false,idx=0,current=null;
+  const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+
+  try{data=await (await fetch('rules.json',{cache:'no-cache'})).json();}
+  catch(e){notice.textContent='内容を読み込めませんでした。時間をおいて開き直してください。';return;}
+  try{const m=await (await fetch('audio/manifest.json',{cache:'no-cache'})).json();(m.langs||[]).forEach(l=>audioSet.add(l));}catch(e){}
+
+  $('title').textContent=data.title;
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+  const plain=s=>s.replace(/\{([^|}]+)\|[^}]+\}/g,'$1');
+
+  $('langs').innerHTML=Object.entries(data.langs).map(([k,v])=>
+    '<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+v.bcp.slice(0,2)+'">'+esc(v.name)+'</button>').join('');
+
+  function render(){
+    const bcp=data.langs[lang].bcp.slice(0,2);
+    list.innerHTML=data.items.map((r,i)=>
+      '<li data-i="'+i+'"><span class="n">'+(i+1)+'</span>'+
+      '<div class="main" lang="'+bcp+'">'+(lang==='easy'?ruby(r.easy):esc(r[lang]))+'</div>'+
+      '<button class="one" type="button" aria-label="'+(i+1)+'番を聴く" data-i="'+i+'">▶</button>'+
+      '<div class="orig" lang="ja">'+esc(r.ja)+'</div></li>').join('');
+  }
+  function mark(i){[...list.children].forEach((li,k)=>li.classList.toggle('now',k===i));
+    if(i>=0&&list.children[i])list.children[i].scrollIntoView({block:'center',behavior:'smooth'});}
+  function stop(){playing=false;if(current){current.pause();current=null;}if(synth)synth.cancel();mark(-1);playBtn.textContent='▶ ぜんぶ聴く';}
+  const rate=()=>parseFloat($('rate').value);
+
+  function sayOne(i,done){
+    const r=data.items[i];mark(i);
+    if(audioSet.has(lang)){
+      const a=new Audio('audio/'+lang+'/'+String(i+1).padStart(2,'0')+'.mp3');
+      a.playbackRate=rate();current=a;
+      a.onended=()=>{current=null;done&&done();};
+      a.onerror=()=>{current=null;notice.textContent='音声ファイルを再生できませんでした。';stop();};
+      a.play().catch(()=>{notice.textContent='音声を再生できませんでした。もう一度押してください。';stop();});
+      return;
+    }
+    if(!synth){notice.textContent='この端末では音声を再生できません。';stop();return;}
+    const u=new SpeechSynthesisUtterance(lang==='easy'?(r.say||plain(r.easy)):r[lang]);
+    u.lang=data.langs[lang].bcp;u.rate=rate();
+    u.onend=()=>done&&done();
+    u.onerror=()=>{notice.textContent='この端末には、この言葉の音声が入っていない可能性があります。';stop();};
+    synth.speak(u);
+  }
+  function next(){if(!playing)return;if(idx>=data.items.length){stop();return;}
+    sayOne(idx,()=>{idx++;setTimeout(next,350);});}
+
+  playBtn.addEventListener('click',()=>{
+    if(playing){stop();return;}
+    notice.textContent='';playing=true;idx=0;playBtn.textContent='■ 止める';next();
+  });
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('.one');if(!b)return;
+    stop();notice.textContent='';sayOne(+b.dataset.i,()=>mark(-1));
+  });
+  $('langs').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    stop();notice.textContent='';lang=b.dataset.lang;
+    document.querySelectorAll('#langs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    render();
+  });
+  $('orig').addEventListener('change',e=>document.body.classList.toggle('showorig',e.target.checked));
+  render();
+})();
+</script>
+</body>
+</html>
