@@ -152,3 +152,34 @@ dialog.ask-dialog::backdrop{background:rgba(35,48,43,.55)}
   .site-head nav a{display:none}
   .hero{min-height:calc(100svh - 92px)}
 }
+
+/* 創ったものの紹介ページ */
+.story>h2{display:flex;align-items:baseline;gap:var(--s3);border-top:1px solid var(--ink);padding-top:var(--s3);margin-bottom:var(--s4)}
+.story>h2 .no{font-weight:500;font-size:2.4rem;line-height:1;color:var(--brass)}
+.story>h2+.intro{margin-top:0;margin-bottom:var(--s5);color:var(--ink)}
+.plate{background:var(--tint);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--s4);position:relative;min-height:240px}
+.plate img{display:block;max-height:200px;width:auto}
+.plate figcaption{position:absolute;left:var(--s2);bottom:12px;font-size:.8rem;color:var(--soft)}
+.plate.dark{background:var(--ink)}
+.plate.dark figcaption{color:#A3ADA7}
+.page-head .plate{background:var(--paper);aspect-ratio:1;min-height:0;padding:0}
+.page-head .plate img{max-height:none;width:88%;height:auto}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:var(--s3)}
+.plate.sizes span{display:flex;align-items:flex-end;gap:var(--s3)}
+.words div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.words div:last-child{border-bottom:1px solid var(--line)}
+.words dt{color:var(--soft);font-size:.9rem}
+.words dd{font-family:var(--mincho);font-weight:700;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:.04em;line-height:1.7}
+@media (min-width:900px){.words div{grid-template-columns:9rem minmax(0,1fr);gap:var(--s4);align-items:baseline}}
+.swatches{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:var(--s3);max-width:52rem}
+.swatches li{font-weight:700;line-height:1.6}
+.swatches span{display:block;aspect-ratio:1;border-radius:8px;margin-bottom:var(--s2)}
+.swatches small{display:block;font-weight:400;color:var(--soft);font-size:.8rem}
+.specimen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--s4);margin-top:var(--s5);max-width:52rem}
+.specimen .big{font-size:clamp(2rem,5vw,3rem);line-height:1.5;font-weight:700}
+.specimen .mincho{font-family:var(--mincho);letter-spacing:.04em}
+.specimen .cap{color:var(--soft);font-size:.85rem;margin-top:var(--s1)}
+.pics{display:flex;flex-wrap:wrap;gap:var(--s5);background:var(--tint);border-radius:8px;padding:var(--s5) var(--s4);justify-content:space-around}
+.pics .pic{margin:0;width:150px;height:100px}
+.story>h2+.intro:last-child{margin-bottom:0}
+.plate img[src$="teko-mark.svg"]{width:140px}
