@@ -1,0 +1,86 @@
+/* てこ 相談のダイアログ
+   送り先（ENDPOINT）が空のあいだは、利用者のメールソフトを開く形で代用します。 */
+(function () {
+  var ENDPOINT = ''; // 例: 'https://script.google.com/macros/s/xxxx/exec'
+  var MAIL = 'info@teko-works.jp';
+  var KINDS = [
+    '職場のきまりを、母語とやさしい日本語にしたい',
+    '手作業の仕事を、道具やアプリにしたい',
+    'ロゴやウェブサイトを、かたちにしたい',
+    'まだ決まっていない・そのほか'
+  ];
+
+  var d = document.createElement('dialog');
+  d.className = 'ask-dialog';
+  d.setAttribute('aria-labelledby', 'ask-title');
+  d.innerHTML =
+    '<form method="dialog" novalidate>' +
+    '<h2 id="ask-title">相談を書く</h2>' +
+    '<p class="sub">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。2営業日以内にお返事します。</p>' +
+    '<label for="ask-kind">相談したいこと</label>' +
+    '<select id="ask-kind" name="kind" required>' +
+    KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
+    '<label for="ask-name">お名前</label><input id="ask-name" name="name" autocomplete="name" required>' +
+    '<label for="ask-org">会社・団体名<small>なくても構いません</small></label><input id="ask-org" name="org" autocomplete="organization">' +
+    '<label for="ask-mail">メールアドレス</label><input id="ask-mail" name="email" type="email" autocomplete="email" required>' +
+    '<label for="ask-body">内容</label><textarea id="ask-body" name="body" required></textarea>' +
+    '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<p class="msg" role="status"></p>' +
+    '<div class="row"><button type="button" class="close">閉じる</button><button type="submit" class="button">送る</button></div>' +
+    '</form>';
+  document.body.appendChild(d);
+
+  var form = d.querySelector('form'), msg = d.querySelector('.msg'), formHTML = null;
+
+  function open(kindIndex) {
+    if (formHTML && !d.querySelector('form')) { d.innerHTML = formHTML; bind(); }
+    var sel = d.querySelector('#ask-kind');
+    if (sel && kindIndex != null) sel.selectedIndex = kindIndex;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function subject(v) { return '【てこ 相談】' + v.kind + '｜' + v.name + ' 様'; }
+  function text(v) {
+    return '相談したいこと：' + v.kind + '\nお名前：' + v.name + '\n会社・団体名：' + (v.org || '（なし）') +
+      '\nメールアドレス：' + v.email + '\n\n' + v.body;
+  }
+  function done() {
+    d.innerHTML = '<div class="done"><h2>受け取りました</h2><p>ご相談ありがとうございます。2営業日以内に、ご記入のメールアドレスへお返事します。</p>' +
+      '<div class="row"><span></span><button type="button" class="button close">閉じる</button></div></div>';
+    d.querySelector('.close').addEventListener('click', function () { d.close(); });
+  }
+  function bind() {
+    form = d.querySelector('form'); msg = d.querySelector('.msg');
+    d.querySelector('.close').addEventListener('click', function () { d.close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = {}; new FormData(form).forEach(function (val, key) { v[key] = String(val).trim(); });
+      msg.className = 'msg err';
+      if (!v.name || !v.email || !v.body) { msg.textContent = 'お名前、メールアドレス、内容をご記入ください。'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { msg.textContent = 'メールアドレスの形をご確認ください。'; return; }
+      if (v.website) { done(); return; }
+      if (!ENDPOINT) {
+        location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject(v)) + '&body=' + encodeURIComponent(text(v));
+        msg.className = 'msg'; msg.textContent = 'メールソフトが開きます。そのまま送信してください。';
+        return;
+      }
+      var btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '送っています';
+      msg.className = 'msg'; msg.textContent = '';
+      fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ subject: subject(v), kind: v.kind, name: v.name, org: v.org, email: v.email, body: v.body, page: location.pathname }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) done(); else throw new Error(); })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = '送る'; msg.className = 'msg err';
+          msg.innerHTML = '送れませんでした。お手数ですが、<a href="mailto:' + MAIL + '">' + MAIL + '</a> へ直接お送りください。';
+        });
+    });
+  }
+  formHTML = d.innerHTML; bind();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-ask]');
+    if (!t) return;
+    e.preventDefault();
+    var k = t.getAttribute('data-ask');
+    open(k === '' ? null : Number(k));
+  });
+})();
