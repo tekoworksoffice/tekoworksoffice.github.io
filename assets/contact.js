@@ -4,7 +4,7 @@
   var ENDPOINT = ''; // 例: 'https://script.google.com/macros/s/xxxx/exec'
   var MAIL = 'info@teko-works.jp';
   var KINDS = [
-    '職場のきまりを、母語とやさしい日本語にしたい',
+    '職場のしおりを、母語とやさしい日本語でつくりたい',
     '手作業の仕事を、道具やアプリにしたい',
     'ロゴやウェブサイトを、かたちにしたい',
     'まだ決まっていない・そのほか'
