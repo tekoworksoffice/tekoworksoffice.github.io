@@ -3,102 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>てこ ｜ 人の力に、てこを。</title>
-<meta name="description" content="小さな力が、大きく働く仕組みをつくる。てこは、伝わらなかったことを伝わる形に、手でやっていたことを仕組みにします。">
+<title>職場のしおり（見本）｜てこ</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="てこ ｜ 人の力に、てこを。">
-<meta property="og:image" content="https://teko-works.jp/assets/teko-logo-square-paper.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261203e">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#FFFFFF;--ink:#23302B;--soft:#66706B;--line:#E4E7E3;--tint:#F4F5F2;--brass:#A9823F;--brass-d:#8A6A30;--now:#F6EEDC;
+  --mincho:"Zen Old Mincho","Hiragino Mincho ProN",serif;--gothic:"BIZ UDPGothic","Noto Sans Devanagari","Hiragino Sans",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);line-height:1.9;line-break:strict;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
+header.top img{height:48px;width:auto;display:block;margin-left:-8px}
+.tag{font-size:.75rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+h1{font-family:var(--mincho);font-weight:700;font-size:1.9rem;letter-spacing:.04em;line-height:1.5;margin:20px 0 4px}
+.lead{color:var(--soft);font-size:.92rem;margin:0 0 20px}
+.bar{position:sticky;top:0;z-index:3;background:var(--ground);padding:12px 0;border-bottom:1px solid var(--line)}
+.langs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:10px;font-size:.88rem;color:var(--soft)}
+.opts label{display:flex;align-items:center;gap:6px}
+.opts select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--ground)}
+#notice{color:#A2402A;font-size:.85rem;margin:6px 0 0;min-height:1.2em}
+.chapter{padding:36px 0 8px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:16px}
+.chapter-head .no{font-family:var(--mincho);font-size:2rem;line-height:1;color:var(--brass);display:block;margin-bottom:6px}
+.chapter-head h2{font-family:var(--mincho);font-weight:700;font-size:1.35rem;letter-spacing:.04em;line-height:1.6;margin:0}
+.chapter-head h2[lang]:not([lang=ja]){font-family:var(--gothic);letter-spacing:0}
+.chapter-head .sub{display:block;font-family:var(--gothic);font-weight:400;font-size:.8rem;color:var(--soft);letter-spacing:0}
+.all{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--brass-d);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.hint{font-size:.88rem;color:var(--soft);margin:-4px 0 14px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;padding:16px 14px;border-radius:10px;background:var(--tint);margin-bottom:10px;transition:background .2s}
+li.now{background:var(--now)}
+.main{font-size:1.15rem;line-height:1.9}
+.main[lang=ja]{font-size:1.2rem;line-height:2.4}
+rt{font-size:.52em;color:var(--soft)}
+.orig{grid-column:1 / 2;color:var(--soft);font-size:.86rem;line-height:1.8;display:none}
+body.showorig .orig{display:block}
+.jp{grid-column:1 / 2;font-size:1.05rem;line-height:2.3;border-top:1px dashed #CFD4CF;padding-top:8px;margin-top:4px}
+.btns{display:flex;flex-direction:column;gap:8px;grid-row:1 / span 3;grid-column:2}
+.one{width:44px;height:44px;border-radius:50%;border:1px solid #C9CEC9;background:var(--ground);cursor:pointer;display:grid;place-items:center}
+.one svg{width:14px;height:14px;display:block}
+.one.ja{font-size:.7rem;font-weight:700;width:auto;height:auto;min-height:36px;border-radius:999px;padding:4px 10px;display:block;white-space:nowrap}
+footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:32px}
+</style>
 </head>
 <body>
-<header class="site-head">
-  <a class="logo" href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ TEKO WORKS" width="194" height="68"></a>
-  <nav aria-label="サイト内">
-    <a href="#can">できること</a>
-    <a href="#made">創ったもの</a>
-    <a href="#about">てこについて</a>
-    <button type="button" class="ask" data-ask="">相談する</button>
-  </nav>
-</header>
-<main>
-  <section class="hero">
-    <svg class="lever" viewBox="0 0 120 104" role="img" aria-label="小さな力で、重いものが持ち上がるてこ"><g class="arm"><path d="M14 82 L106 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="100" cy="31" r="11" fill="currentColor"/></g><path class="pivot" d="M65 92 L78 63 L91 92 Z"/></svg>
-    <h1>人の力に、<br>てこを。</h1>
-    <p class="lead"><span>小さな力が、大きく働く仕組みをつくる。</span><span>伝わらなかったことを、伝わる形に。</span><span>手でやっていたことを、仕組みに。</span></p>
-  </section>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
+    <span class="tag">見本</span>
+  </header>
+  <h1>職場のしおり</h1>
+  <p class="lead">言葉を選ぶと、その言葉で読めます。▶ を押すと、声で聴けます。</p>
+</div>
 
-  <section id="can" class="block">
-    <h2>できること</h2>
-    <div class="three">
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path d="M12 20 H70 M12 40 H58 M12 60 H44" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M84 24 L110 40 L84 56 Z"/></svg><h3>伝わる形にする</h3><p>読まれない資料、通じない説明、言葉の壁。相手に合わせて、言葉と見せ方を組み直します。母語、やさしい日本語、声での読み上げにも応じます。</p></article>
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="18" cy="22" r="9" fill="currentColor"/><path d="M36 22 H74" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="22" r="9" fill="currentColor"/><path d="M92 38 V50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M78 54 H106 L92 76 Z"/><path d="M18 40 V58 H60" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><h3>仕組みにする</h3><p>受付、名簿、記録、集計。手でやっている仕事を、今の環境のまま使える道具やアプリにします。</p></article>
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="8"/><path d="M54 66 L104 46" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M70 12 L88 40 H52 Z"/></svg><h3>かたちにする</h3><p>まだ言葉になっていない考えを、名前、ロゴ、ウェブサイトなど、目に見えるものにします。</p></article>
-    </div>
-  </section>
+<div class="bar"><div class="wrap">
+  <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
+  <div class="opts">
+    <label>はやさ <select id="rate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.2">はやい</option></select></label>
+    <label><input type="checkbox" id="orig"> 日本語の原文も表示</label>
+  </div>
+  <p id="notice" role="status"></p>
+</div></div>
 
-  <section id="made" class="block">
-    <h2>創ったもの</h2>
-    <div class="made">
-      <a href="/multilingual/">
-        <figure><img src="/assets/sample-phone.png?v=20261203e" alt="" width="720" height="1280" loading="lazy"></figure>
-        <span class="kind">伝わる形にする</span>
-        <h3>職場のしおりを、母語とやさしい日本語で</h3>
-        <p>外国から来て働く人がいる職場へ。読めて、聴ける見本にさわれます。</p>
-      </a>
-      <div class="item">
-        <figure class="fit"><img src="/assets/teko-logo-square-paper.png" alt="" width="1024" height="1024" loading="lazy"></figure>
-        <span class="kind">かたちにする</span>
-        <h3>てこのロゴと、このウェブサイト</h3>
-        <p>屋号の考え方づくりから、ロゴ、サイトまでを、一つながりでつくりました。</p>
-      </div>
-    </div>
-  </section>
+<main class="wrap" id="book"></main>
 
-  <section class="block">
-    <h2>進め方</h2>
-    <ol class="steps">
-      <li><h3>お話を伺う</h3><p>オンラインで30分ほど。困っていることと、今のやり方を伺います。</p></li>
-      <li><h3>見本をつくる</h3><p>一部分だけ先に形にします。使えそうかどうかを、さわって確かめてください。</p></li>
-      <li><h3>使える形で納める</h3><p>手順書や置き場所も含めて、明日から使える状態でお渡しします。</p></li>
-      <li><h3>必要なときに、直す</h3><p>内容が変わったときの直しや、使い方の相談に応じます。</p></li>
-    </ol>
-  </section>
+<div class="wrap">
+  <footer>この見本は、架空の職場を想定してつくりました。翻訳は機械翻訳によるもので、母語を話す人の確認はまだ受けていません。内容に違いがあるときは、日本語の原文を正とします。</footer>
+</div>
 
-  <section class="block">
-    <h2>大切にしていること</h2>
-    <dl class="values">
-      <div><dt>道具のほうを、人に合わせる。</dt><dd>既製の型に人をはめ込むのではなく、その人のためだけの一つをつくります。</dd></div>
-      <div><dt>新しい技術は、いちばん遠くにいる人から。</dt><dd>後回しにされがちな人にこそ、技術はよく効きます。だから、そこから始めます。</dd></div>
-      <div><dt>語るより先に、動くものを。</dt><dd>言葉を重ねるより、まず触れられるものを差し出します。話は、そこから始まります。</dd></div>
-      <div><dt>手を離れても、動きつづけるものを。</dt><dd>渡したあとも、てこの手を借りずに回る。そこまでを、仕事と考えます。</dd></div>
-    </dl>
-  </section>
+<script>
+(async function(){
+  const $=id=>document.getElementById(id), book=$('book'), notice=$('notice');
+  const PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+  const STOP='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" rx="1" fill="currentColor"/></svg>';
+  const LABEL={easy:['ぜんぶ 聴く','とめる'],vi:['Nghe tất cả','Dừng'],id:['Dengar semua','Berhenti'],ne:['सबै सुन्नुहोस्','रोक्नुहोस्'],en:['Play all','Stop']};
+  const HINT={easy:'{日本語|にほんご}で {言|い}えるように、{声|こえ}を {聴|き}いて れんしゅう できます。',vi:'Bạn có thể nghe và luyện nói bằng tiếng Nhật.',id:'Anda bisa mendengarkan dan berlatih mengucapkannya dalam bahasa Jepang.',ne:'तपाईं जापानी भाषामा सुनेर बोल्ने अभ्यास गर्न सक्नुहुन्छ।',en:'Listen and practise saying these in Japanese.'};
+  let data, audioLangs=new Set(), lang='easy', queue=null, current=null, ver='';
+  const synth=('speechSynthesis' in window)?speechSynthesis:null;
+  try{data=await (await fetch('shiori.json',{cache:'no-cache'})).json();}
+  catch(e){notice.textContent='内容を読み込めませんでした。時間をおいて開き直してください。';return;}
+  let base='';for(const b of ['audio/','/teko-audio/audio/']){try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(!r.ok)continue;const m=await r.json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';base=b;break;}catch(e){}}
 
-  <section id="about" class="band">
-    <svg class="band-mark" viewBox="0 0 120 104" aria-hidden="true"><path d="M14 82 L106 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="100" cy="31" r="11" fill="currentColor"/><path class="b" d="M65 92 L78 63 L91 92 Z"/></svg>
-    <div class="wrap">
-      <h2>てこについて</h2>
-      <p>力がないのではない。<br>まだ、届いていないだけ。</p>
-      <p>言葉が通じない。手が足りない。やり方がわからない。<br>ほんの小さなことで、人の力は埋もれてしまう。</p>
-      <p>重い石も、一本の棒と、ひとつの支えがあれば動く。<br>力を足すのではない。<br>力の伝わり方を、変える。<br>それが、てこ。</p>
-      <p>伝わらなかったことを、伝わる形に。<br>手でやっていたことを、仕組みに。<br>あなたの力が、そのまま大きく働くように。</p>
-      <p class="sig">人の力に、てこを。</p>
-    </div>
-  </section>
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+  const plain=s=>s.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').replace(/ /g,'');
+  const code=l=>data.langs[l].bcp.slice(0,2);
+  const show=(o,l)=>l==='easy'?ruby(o.easy):esc(o[l]);
 
-  <section id="contact" class="block contact">
-    <h2>相談する</h2>
-    <p>はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。</p>
-    <button type="button" class="button" data-ask="">相談を書く</button>
-    <p class="who">てこ　代表　関 尚士</p>
-  </section>
-</main>
+  $('langs').innerHTML=Object.entries(data.langs).map(([k,v])=>'<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+v.bcp.slice(0,2)+'">'+esc(v.name)+'</button>').join('');
 
-<footer class="site-foot">© てこ</footer>
-<script src="/assets/contact.js?v=20261203e" defer></script>
+  function render(){
+    book.innerHTML=data.chapters.map(c=>{
+      const sub=lang==='easy'?'':'<span class="sub" lang="ja">'+esc(c.title.ja)+'</span>';
+      return '<section class="chapter" data-c="'+c.id+'"><div class="chapter-head"><div><span class="no">'+c.id+'</span><h2 lang="'+code(lang)+'">'+show(c.title,lang)+sub+'</h2></div>'+
+        '<button type="button" class="all" data-c="'+c.id+'" lang="'+code(lang)+'">'+LABEL[lang][0]+'</button></div>'+
+        (c.speak?'<p class="hint" lang="'+code(lang)+'">'+(lang==='easy'?ruby(HINT.easy):esc(HINT[lang]))+'</p>':'')+
+        '<ol>'+c.items.map((it,i)=>{
+          const jp=(c.speak&&lang!=='easy')?'<div class="jp" lang="ja">'+ruby(it.easy)+'</div>':'';
+          const jb=(c.speak&&lang!=='easy')?'<button type="button" class="one ja" data-c="'+c.id+'" data-i="'+i+'" data-l="easy" aria-label="日本語で聴く">日本語</button>':'';
+          return '<li data-c="'+c.id+'" data-i="'+i+'"><div class="main" lang="'+code(lang)+'">'+show(it,lang)+'</div>'+
+            '<div class="btns"><button type="button" class="one" data-c="'+c.id+'" data-i="'+i+'" aria-label="'+(i+1)+'番を聴く">'+PLAY+'</button>'+jb+'</div>'+
+            jp+'<div class="orig" lang="ja">'+esc(it.ja)+'</div></li>';
+        }).join('')+'</ol></section>';
+    }).join('');
+  }
+  const li=(c,i)=>book.querySelector('li[data-c="'+c+'"][data-i="'+i+'"]');
+  function mark(c,i){book.querySelectorAll('li.now').forEach(x=>x.classList.remove('now'));if(c!=null){const el=li(c,i);if(el){el.classList.add('now');if(queue)el.scrollIntoView({block:'center',behavior:'smooth'});}}}
+  function stop(){queue=null;if(current){current.pause();current=null;}if(synth)synth.cancel();mark(null);book.querySelectorAll('.all').forEach(b=>b.textContent=LABEL[lang][0]);}
+  const rate=()=>parseFloat($('rate').value);
+  function say(c,i,l,done){
+    const it=data.chapters.find(x=>x.id==c).items[i];mark(c,i);
+    if(audioLangs.has(l)){
+      const a=new Audio(base+l+'/'+c+'-'+(i+1)+'.mp3'+ver);a.playbackRate=rate();current=a;
+      a.onended=()=>{current=null;done&&done();};
+      a.onerror=()=>{current=null;notice.textContent='音声を再生できませんでした。';stop();};
+      a.play().catch(()=>{notice.textContent='音声を再生できませんでした。もう一度押してください。';stop();});return;
+    }
+    if(!synth){notice.textContent='この端末では音声を再生できません。';stop();return;}
+    const u=new SpeechSynthesisUtterance(l==='easy'?plain(it.easy):it[l]);u.lang=data.langs[l].bcp;u.rate=rate();
+    u.onend=()=>done&&done();u.onerror=()=>{notice.textContent='この端末には、この言葉の音声が入っていないようです。';stop();};
+    synth.speak(u);
+  }
+  function next(){if(!queue)return;const q=queue;const ch=data.chapters.find(x=>x.id==q.c);
+    if(q.i>=ch.items.length){stop();return;}
+    say(q.c,q.i,q.l,()=>{if(queue===q){q.i++;setTimeout(next,400);}});}
+
+  book.addEventListener('click',e=>{
+    const all=e.target.closest('.all'), one=e.target.closest('.one');
+    if(all){const c=all.dataset.c;const playing=queue&&queue.c==c;stop();notice.textContent='';
+      if(!playing){const ch=data.chapters.find(x=>x.id==c);queue={c:c,i:0,l:(ch.speak?'easy':lang)};all.textContent=LABEL[lang][1];next();}return;}
+    if(one){stop();notice.textContent='';say(one.dataset.c,+one.dataset.i,one.dataset.l||lang,()=>mark(null));}
+  });
+  $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();notice.textContent='';lang=b.dataset.lang;
+    document.querySelectorAll('#langs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render();});
+  $('orig').addEventListener('change',e=>document.body.classList.toggle('showorig',e.target.checked));
+  render();
+})();
+</script>
 </body>
 </html>
