@@ -93,7 +93,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
   const synth=('speechSynthesis' in window)?speechSynthesis:null;
   try{data=await (await fetch('shiori.json',{cache:'no-cache'})).json();}
   catch(e){notice.textContent='内容を読み込めませんでした。時間をおいて開き直してください。';return;}
-  try{const m=await (await fetch('audio/manifest.json',{cache:'no-cache'})).json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';}catch(e){}
+  let base='';for(const b of ['audio/','/teko-audio/audio/']){try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(!r.ok)continue;const m=await r.json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';base=b;break;}catch(e){}}
 
   const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
@@ -125,7 +125,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
   function say(c,i,l,done){
     const it=data.chapters.find(x=>x.id==c).items[i];mark(c,i);
     if(audioLangs.has(l)){
-      const a=new Audio('audio/'+l+'/'+c+'-'+(i+1)+'.mp3'+ver);a.playbackRate=rate();current=a;
+      const a=new Audio(base+l+'/'+c+'-'+(i+1)+'.mp3'+ver);a.playbackRate=rate();current=a;
       a.onended=()=>{current=null;done&&done();};
       a.onerror=()=>{current=null;notice.textContent='音声を再生できませんでした。';stop();};
       a.play().catch(()=>{notice.textContent='音声を再生できませんでした。もう一度押してください。';stop();});return;
