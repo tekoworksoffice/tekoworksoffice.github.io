@@ -183,3 +183,62 @@ dialog.ask-dialog::backdrop{background:rgba(35,48,43,.55)}
 .pics .pic{margin:0;width:150px;height:100px}
 .story>h2+.intro:last-child{margin-bottom:0}
 .plate img[src$="teko-mark.svg"]{width:140px}
+
+/* ── トップページの展開 ──
+   動きは三つだけ。冒頭のてこ、「てこについて」の行、「創ったもの」の図。どれも一度きり。 */
+.js .lines>span{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease;transition-delay:calc(var(--i,0) * 180ms)}
+.js .lines.in>span{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .lines>span,.js .rv{opacity:1;transform:none;transition:none}}
+
+/* てこについて（語り） */
+.tale{padding-top:var(--s6)}
+.tale .lines{font-family:var(--mincho);font-weight:500;font-size:clamp(1.1rem,2.3vw,1.5rem);line-height:2.2;letter-spacing:.04em;max-width:none;margin-bottom:2.2em}
+.tale .lines span{display:block}
+.tale .lines:first-of-type{font-weight:700;font-size:clamp(1.7rem,4.6vw,3rem);line-height:1.7;margin-bottom:1.4em}
+.tale .lines:last-child{margin-bottom:0}
+@media (min-width:900px){.tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);column-gap:var(--s5)}.tale>h2{grid-row:1 / span 5}.tale .lines{grid-column:2}}
+
+/* 創ったもの（一件ずつ） */
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center;text-decoration:none;border-top:1px solid var(--ink);padding:var(--s5) 0}
+.work:last-child{padding-bottom:0}
+.work figure{background:var(--tint);border-radius:8px;aspect-ratio:4 / 3;overflow:hidden;display:flex;justify-content:center}
+.work figure img{width:56%;height:auto;align-self:flex-start;margin-top:8%;border-radius:14px 14px 0 0;box-shadow:0 8px 32px rgba(35,48,43,.14);display:block}
+.work figure.fit{background:var(--paper);align-items:center}
+.work figure.fit img{width:auto;height:78%;margin:0;align-self:center;border-radius:0;box-shadow:none}
+.work .kind{display:block;color:var(--soft);font-size:.9rem;margin-bottom:var(--s2)}
+.work h3{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.6;margin-bottom:var(--s3)}
+.work p{color:var(--soft)}
+.work .go{display:inline-block;margin-top:var(--s3);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.work:hover .go{text-decoration-color:var(--brass)}
+@media (min-width:900px){.work{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5)}.work.flip figure{order:2}}
+
+/* 断片の帯（横に送って見る。自動では動かさない） */
+.strip{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x proximity;margin:var(--s6) calc(-1 * var(--gutter)) 0;padding:0 max(var(--gutter),calc((100vw - var(--wide)) / 2));scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 clamp(200px,26vw,320px);aspect-ratio:4 / 5;border-radius:8px;overflow:hidden;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--tint)}
+.strip .dark{background:var(--ink)}
+.strip .dark img{width:68%}
+.strip .paper{background:var(--paper)}
+.strip .paper img{width:52%}
+.strip .shot{align-items:flex-start}
+.strip .shot img{width:74%;height:auto;margin-top:12%;border-radius:12px 12px 0 0;box-shadow:0 8px 32px rgba(35,48,43,.14)}
+.strip .tint{flex-direction:column;gap:var(--s3)}
+.strip .tint .pic{margin:0;width:42%;height:auto}
+.strip .bars{flex-direction:column;align-items:stretch;background:var(--ground);border:1px solid var(--line)}
+.strip .bars i{flex:1}
+.strip .bars i:nth-child(1){flex:5;background:var(--ink)}
+.strip .bars i:nth-child(2){flex:1;background:var(--brass)}
+.strip .bars i:nth-child(3){flex:3;background:var(--paper)}
+.strip .bars i:nth-child(4){flex:2;background:var(--ground)}
+
+/* 結び（墨の帯に、相談を置く） */
+.band.close .sig{margin:0 0 var(--s6);font-size:clamp(2rem,6vw,3.6rem);line-height:1.5}
+.band.close h2{color:var(--paper);margin-bottom:var(--s3)}
+.band.close .note,.band.close .who{font-family:var(--gothic);font-weight:400;font-size:1rem;line-height:2;letter-spacing:0;color:#C9CFCA;max-width:var(--measure);margin:0}
+.band.close .button{background:var(--paper);color:var(--ink)}
+.band.close .button:hover{background:var(--brass);color:#fff}
+.band.close .who{margin-top:var(--s4);font-size:.9rem}
+main:has(.band.close)~.site-foot{padding-top:var(--s4)}
+.strip img{height:auto;display:block}
