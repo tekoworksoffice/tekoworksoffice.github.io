@@ -286,3 +286,14 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 }
 .band.close .sig br{display:none}
 @media (max-width:899px){.band.close .sig br{display:inline}}
+.pair.links h3 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+
+/* だれに、なにを（トップの入口） */
+.whom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:var(--s5) var(--s4)}
+.whom a{display:block;text-decoration:none;border-top:1px solid var(--ink);padding-top:var(--s3)}
+.whom h3{font-size:1.3rem;line-height:1.7;margin-bottom:var(--s3)}
+.whom p{color:var(--soft)}
+.whom p.give{color:var(--ink);margin-top:var(--s2)}
+.whom .go{display:inline-block;margin-top:var(--s3);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.whom a:hover .go{text-decoration-color:var(--brass)}
+@media (max-width:899px){.whom h3 br{display:none}}

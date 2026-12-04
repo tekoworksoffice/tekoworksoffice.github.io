@@ -1,0 +1,216 @@
+{
+ "title": "くらしのしおり",
+ "langs": {
+  "easy": {
+   "name": "やさしい日本語",
+   "bcp": "ja-JP",
+   "voice": "ja-JP-NanamiNeural"
+  },
+  "vi": {
+   "name": "Tiếng Việt",
+   "bcp": "vi-VN",
+   "voice": "vi-VN-HoaiMyNeural"
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "bcp": "id-ID",
+   "voice": "id-ID-GadisNeural"
+  },
+  "ne": {
+   "name": "नेपाली",
+   "bcp": "ne-NP",
+   "voice": "ne-NP-HemkalaNeural"
+  },
+  "en": {
+   "name": "English",
+   "bcp": "en-US",
+   "voice": "en-US-JennyNeural"
+  }
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "speak": false,
+   "title": {
+    "ja": "病院にかかるとき",
+    "easy": "{病院|びょういん}に {行|い}くとき",
+    "vi": "Khi đi khám bệnh",
+    "id": "Saat berobat ke rumah sakit",
+    "ne": "अस्पताल जाँदा",
+    "en": "When you need to see a doctor"
+   },
+   "items": [
+    {
+     "ja": "病院に行くときは、健康保険証かマイナンバーカードを持っていきます。",
+     "easy": "{病院|びょういん}に {行|い}くときは、{健康保険証|けんこうほけんしょう}か マイナンバーカードを {持|も}っていきます。",
+     "vi": "Khi đi bệnh viện, hãy mang theo thẻ bảo hiểm y tế hoặc thẻ My Number.",
+     "id": "Saat pergi ke rumah sakit, bawalah kartu asuransi kesehatan atau kartu My Number.",
+     "ne": "अस्पताल जाँदा, स्वास्थ्य बीमा कार्ड वा माइ नम्बर कार्ड लिएर जानुहोस्।",
+     "en": "When you go to a hospital, bring your health insurance card or My Number card."
+    },
+    {
+     "ja": "かぜや軽いけがのときは、まず近くのクリニックに行きます。",
+     "easy": "かぜや {軽|かる}い けがのときは、まず {近|ちか}くの クリニックに {行|い}きます。",
+     "vi": "Khi bị cảm hoặc bị thương nhẹ, trước tiên hãy đến phòng khám gần nhà.",
+     "id": "Jika masuk angin atau luka ringan, pergilah dulu ke klinik terdekat.",
+     "ne": "रुघाखोकी वा सानो चोट लागेमा, पहिले नजिकको क्लिनिकमा जानुहोस्।",
+     "en": "For a cold or a minor injury, go to a nearby clinic first."
+    },
+    {
+     "ja": "保険証を見せると、支払うお金は、かかった費用の3割になります。",
+     "easy": "{保険証|ほけんしょう}を {見|み}せると、{払|はら}う お{金|かね}は、かかった お{金|かね}の 3{割|わり}（30％）に なります。",
+     "vi": "Nếu xuất trình thẻ bảo hiểm, bạn chỉ phải trả 30% chi phí.",
+     "id": "Jika menunjukkan kartu asuransi, Anda hanya membayar 30% dari biaya.",
+     "ne": "बीमा कार्ड देखाएमा, तपाईंले खर्चको ३० प्रतिशत मात्र तिर्नुपर्छ।",
+     "en": "If you show your insurance card, you pay 30% of the cost."
+    },
+    {
+     "ja": "命にかかわる急な病気やけがのときは、119番に電話して救急車を呼びます。",
+     "easy": "{命|いのち}が あぶない {急|きゅう}な {病気|びょうき}や けがのときは、119{番|ばん}に {電話|でんわ}して、{救急車|きゅうきゅうしゃ}を {呼|よ}びます。",
+     "vi": "Khi bị bệnh hoặc bị thương đột ngột, nguy hiểm đến tính mạng, hãy gọi 119 để gọi xe cấp cứu.",
+     "id": "Jika sakit atau luka mendadak yang membahayakan nyawa, telepon 119 untuk memanggil ambulans.",
+     "ne": "ज्यान जोखिममा पार्ने अचानक बिरामी वा चोट लागेमा, ११९ मा फोन गरेर एम्बुलेन्स बोलाउनुहोस्।",
+     "en": "For a sudden, life-threatening illness or injury, call 119 for an ambulance."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "speak": false,
+   "title": {
+    "ja": "ゴミの出し方",
+    "easy": "ゴミの {出|だ}し{方|かた}",
+    "vi": "Cách đổ rác",
+    "id": "Cara membuang sampah",
+    "ne": "फोहोर फाल्ने तरिका",
+    "en": "Putting out your garbage"
+   },
+   "items": [
+    {
+     "ja": "ゴミは、燃えるゴミ、燃えないゴミ、資源ゴミなどに分けて出します。",
+     "easy": "ゴミは、{燃|も}える ゴミ、{燃|も}えない ゴミ、{資源|しげん}ゴミなどに {分|わ}けて {出|だ}します。",
+     "vi": "Rác phải được phân loại thành rác cháy được, rác không cháy được, rác tái chế, v.v. trước khi đem bỏ.",
+     "id": "Sampah dipilah menjadi sampah yang bisa dibakar, yang tidak bisa dibakar, sampah daur ulang, dan lain-lain sebelum dibuang.",
+     "ne": "फोहोरलाई बल्ने फोहोर, नबल्ने फोहोर, पुनः प्रयोग हुने फोहोर आदिमा छुट्याएर फाल्नुपर्छ।",
+     "en": "Sort your garbage into burnable, non-burnable, recyclable, and so on before putting it out."
+    },
+    {
+     "ja": "分け方と出す曜日は、住んでいる市や町によってちがいます。",
+     "easy": "{分|わ}け{方|かた}と {出|だ}す {曜日|ようび}は、{住|す}んでいる {市|し}や {町|まち}で ちがいます。",
+     "vi": "Cách phân loại và ngày đổ rác khác nhau tùy theo thành phố hoặc thị trấn nơi bạn sống.",
+     "id": "Cara memilah dan hari pembuangan berbeda-beda tergantung kota tempat Anda tinggal.",
+     "ne": "छुट्याउने तरिका र फाल्ने बार तपाईं बस्ने सहर वा नगर अनुसार फरक हुन्छ।",
+     "en": "How to sort and which days to put it out depend on the city or town where you live."
+    },
+    {
+     "ja": "ゴミは、決められた日の朝に、決められた場所に出します。",
+     "easy": "ゴミは、{決|き}まった {日|ひ}の {朝|あさ}に、{決|き}まった {場所|ばしょ}に {出|だ}します。",
+     "vi": "Hãy đổ rác vào buổi sáng của ngày quy định, tại nơi quy định.",
+     "id": "Buanglah sampah pada pagi hari yang ditentukan, di tempat yang ditentukan.",
+     "ne": "फोहोर तोकिएको दिनको बिहान, तोकिएको ठाउँमा राख्नुहोस्।",
+     "en": "Put your garbage out on the morning of the set day, at the set place."
+    },
+    {
+     "ja": "わからないときは、会社の人か、近所の人に聞いてください。",
+     "easy": "わからないときは、{会社|かいしゃ}の {人|ひと}か、{近所|きんじょ}の {人|ひと}に {聞|き}いてください。",
+     "vi": "Nếu không rõ, hãy hỏi người ở công ty hoặc hàng xóm.",
+     "id": "Jika tidak tahu, tanyakan kepada orang di perusahaan atau tetangga.",
+     "ne": "थाहा नभएमा, कम्पनीका मानिस वा छिमेकीलाई सोध्नुहोस्।",
+     "en": "If you are not sure, ask someone at your company or a neighbor."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "speak": false,
+   "title": {
+    "ja": "地震のとき",
+    "easy": "{地震|じしん}のとき",
+    "vi": "Khi có động đất",
+    "id": "Saat terjadi gempa bumi",
+    "ne": "भूकम्प आउँदा",
+    "en": "When there is an earthquake"
+   },
+   "items": [
+    {
+     "ja": "地震でゆれたら、まず机の下に入って、頭を守ります。",
+     "easy": "{地震|じしん}で ゆれたら、まず {机|つくえ}の {下|した}に {入|はい}って、{頭|あたま}を {守|まも}ります。",
+     "vi": "Khi có rung lắc do động đất, trước tiên hãy chui xuống gầm bàn và bảo vệ đầu.",
+     "id": "Saat terjadi guncangan gempa, pertama-tama berlindunglah di bawah meja dan lindungi kepala.",
+     "ne": "भूकम्पले हल्लाएमा, पहिले टेबुलमुनि पसेर टाउको जोगाउनुहोस्।",
+     "en": "When an earthquake shakes, first get under a table and protect your head."
+    },
+    {
+     "ja": "ゆれが止まってから、火を消して、ドアを開けます。",
+     "easy": "ゆれが {止|と}まってから、{火|ひ}を {消|け}して、ドアを {開|あ}けます。",
+     "vi": "Sau khi hết rung lắc, hãy tắt lửa và mở cửa.",
+     "id": "Setelah guncangan berhenti, matikan api dan buka pintu.",
+     "ne": "हल्लिन रोकिएपछि, आगो निभाउनुहोस् र ढोका खोल्नुहोस्।",
+     "en": "After the shaking stops, turn off any flames and open the door."
+    },
+    {
+     "ja": "海の近くにいるときは、すぐに高い場所へ逃げます。",
+     "easy": "{海|うみ}の {近|ちか}くに いるときは、すぐに {高|たか}い {場所|ばしょ}へ {逃|に}げます。",
+     "vi": "Nếu đang ở gần biển, hãy chạy ngay lên nơi cao.",
+     "id": "Jika berada di dekat laut, segera lari ke tempat yang tinggi.",
+     "ne": "समुद्र नजिक हुनुहुन्छ भने, तुरुन्तै अग्लो ठाउँमा भाग्नुहोस्।",
+     "en": "If you are near the sea, move to high ground right away."
+    },
+    {
+     "ja": "家にいられないときは、近くの避難所に行きます。場所を先に調べておきましょう。",
+     "easy": "{家|いえ}に いられないときは、{近|ちか}くの {避難所|ひなんじょ}に {行|い}きます。{場所|ばしょ}を {先|さき}に しらべて おきましょう。",
+     "vi": "Khi không thể ở nhà, hãy đến nơi lánh nạn gần nhất. Hãy tìm hiểu trước địa điểm.",
+     "id": "Jika tidak bisa tinggal di rumah, pergilah ke tempat pengungsian terdekat. Cari tahu lokasinya sejak sekarang.",
+     "ne": "घरमा बस्न नसकिने अवस्थामा, नजिकको आश्रयस्थलमा जानुहोस्। ठाउँ पहिले नै थाहा पाइराख्नुहोस्।",
+     "en": "If you cannot stay at home, go to a nearby evacuation shelter. Find out where it is in advance."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "speak": true,
+   "title": {
+    "ja": "病院や役所で、言うことば",
+    "easy": "{病院|びょういん}や {役所|やくしょ}で、{言|い}う ことば",
+    "vi": "Những câu nói ở bệnh viện và cơ quan hành chính",
+    "id": "Kalimat di rumah sakit dan kantor pemerintah",
+    "ne": "अस्पताल र कार्यालयमा भन्ने वाक्यहरू",
+    "en": "What to say at a hospital or city office"
+   },
+   "items": [
+    {
+     "ja": "おなかが痛いです。",
+     "easy": "おなかが {痛|いた}いです。",
+     "vi": "Tôi bị đau bụng.",
+     "id": "Perut saya sakit.",
+     "ne": "मेरो पेट दुखेको छ।",
+     "en": "I have a stomachache."
+    },
+    {
+     "ja": "きのうから、熱があります。",
+     "easy": "きのうから、{熱|ねつ}が あります。",
+     "vi": "Tôi bị sốt từ hôm qua.",
+     "id": "Saya demam sejak kemarin.",
+     "ne": "हिजोदेखि मलाई ज्वरो आएको छ।",
+     "en": "I have had a fever since yesterday."
+    },
+    {
+     "ja": "日本語がよくわかりません。やさしい日本語で話してください。",
+     "easy": "{日本語|にほんご}が よく わかりません。やさしい {日本語|にほんご}で {話|はな}してください。",
+     "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy nói bằng tiếng Nhật đơn giản.",
+     "id": "Saya kurang mengerti bahasa Jepang. Tolong bicara dengan bahasa Jepang yang mudah.",
+     "ne": "मलाई जापानी भाषा राम्ररी आउँदैन। कृपया सजिलो जापानी भाषामा बोल्नुहोस्।",
+     "en": "I do not understand Japanese well. Please speak in simple Japanese."
+    },
+    {
+     "ja": "この書類の書き方を教えてください。",
+     "easy": "この {書類|しょるい}の {書|か}き{方|かた}を {教|おし}えてください。",
+     "vi": "Xin hãy chỉ cho tôi cách điền giấy tờ này.",
+     "id": "Tolong ajari saya cara mengisi dokumen ini.",
+     "ne": "कृपया यो कागजात भर्ने तरिका सिकाउनुहोस्।",
+     "en": "Please show me how to fill in this form."
+    }
+   ]
+  }
+ ]
+}

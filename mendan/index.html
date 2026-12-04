@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面談のきろく（見本）｜てこ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#fff;--ink:#23302B;--soft:#66706B;--line:#E4E7E3;--tint:#F4F5F2;--brass:#A9823F;--paper:#F4F1EA;--warn:#A2402A;--mincho:"Zen Old Mincho","Hiragino Mincho ProN",serif;--gothic:"BIZ UDPGothic","Hiragino Sans","Noto Sans",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);line-height:1.9;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1,h2{font-family:var(--mincho);font-weight:700;letter-spacing:.04em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.top img{height:48px;display:block;margin-left:-8px}
+.tag{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--soft)}
+h1{font-size:1.9rem;line-height:1.5;margin-top:8px}
+.lead{color:var(--soft);margin-top:8px}
+.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:12px 0;margin-top:24px;z-index:2}
+.langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{font-size:.85rem;color:var(--soft);margin-top:8px}
+h2{font-size:1.3rem;margin:40px 0 16px;padding-top:16px;border-top:1px solid var(--ink)}
+main h2[lang]:not([lang=ja]){font-family:var(--gothic);letter-spacing:0}
+.qs{list-style:none;padding:0;display:grid;gap:12px}
+.q{background:var(--tint);border-radius:10px;padding:16px}
+.q .main{font-size:1.15rem;line-height:1.9;font-weight:700}
+.q .main[lang=ja]{line-height:2.4}
+.q .ja{font-size:.85rem;color:var(--soft);margin-top:4px}
+rt{font-size:.5em;font-weight:400}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ans button{min-height:52px;border:1px solid #AEB5B0;border-radius:8px;background:var(--ground);cursor:pointer;line-height:1.4;padding:6px}
+.ans button small{display:block;font-size:.7rem;color:var(--soft)}
+.ans button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ans button[aria-pressed="true"] small{color:#C9CFCA}
+.staff{background:var(--paper);margin-top:56px;padding:8px 0 48px}
+.staff h2{margin-top:32px}
+.staff .who{color:var(--soft);font-size:.9rem;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:12px}
+label{display:block;font-size:.85rem;font-weight:700}
+input,select,textarea{width:100%;margin-top:4px;background:var(--ground);border:1px solid #AEB5B0;border-radius:6px;padding:10px 12px;line-height:1.6;font-weight:400}
+textarea{min-height:6em;resize:vertical}
+.memo{margin-top:12px}
+.go{margin-top:20px;padding:14px 32px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.go:hover{background:var(--brass)}
+#out{margin-top:32px;background:var(--ground);border-radius:10px;padding:24px 20px;display:none}
+#out h3{font-family:var(--mincho);font-size:1.2rem;margin-bottom:8px}
+#out .meta{color:var(--soft);font-size:.9rem;margin-bottom:16px}
+#out table{width:100%;border-collapse:collapse;font-size:.92rem}
+#out td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
+#out td:last-child{white-space:nowrap;text-align:right;font-weight:700;padding-left:12px}
+#out tr.flag td:last-child{color:var(--warn)}
+#out .checks{margin-top:20px;padding:16px;border:1px solid var(--warn);border-radius:8px}
+#out .checks h4{margin:0 0 8px;color:var(--warn);font-size:.95rem}
+#out .checks ul{margin:0;padding-left:1.2em;font-size:.92rem}
+#out .ok{margin-top:20px;color:var(--soft);font-size:.92rem}
+#out .memo-out{margin-top:16px;font-size:.92rem;white-space:pre-wrap}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.acts button{padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:none;cursor:pointer}
+.acts button:hover{background:var(--ink);color:#fff}
+#said{font-size:.85rem;color:var(--soft);align-self:center}
+footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
+@media print{.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
+    <span class="tag">見本</span>
+  </header>
+  <h1>面談のきろく</h1>
+  <p class="lead">定期の面談で使う見本です。質問を本人の言葉で見せ、答えを選んでもらうと、日本語の記録にまとまります。</p>
+</div>
+
+<div class="bar"><div class="wrap">
+  <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
+  <p class="count" id="count" role="status"></p>
+</div></div>
+
+<main class="wrap">
+  <h2 id="h-work"></h2>
+  <ol class="qs" id="q-work"></ol>
+  <h2 id="h-life"></h2>
+  <ol class="qs" id="q-life"></ol>
+</main>
+
+<section class="staff" aria-label="面談する人が使うところ">
+  <div class="wrap">
+    <h2>記録をまとめる</h2>
+    <p class="who">ここから下は、面談をする人が日本語で使います。</p>
+    <div class="fields">
+      <label>面談の日<input type="date" id="f-date"></label>
+      <label>本人の名前<input type="text" id="f-name" autocomplete="off"></label>
+      <label>面談した人<input type="text" id="f-staff" autocomplete="off"></label>
+      <label>方法<select id="f-how"><option>対面</option><option>オンライン</option></select></label>
+    </div>
+    <label class="memo">聞き取ったこと<textarea id="f-memo" placeholder="「はい」「いいえ」だけではわからないことを、ここに書きます。"></textarea></label>
+    <button type="button" class="go" id="make">記録をまとめる</button>
+    <div id="out" tabindex="-1"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>この見本は、架空の面談を想定してつくりました。入力した内容はこの端末の中だけで扱い、どこにも送りません。画面を閉じると消えます。まとめた記録は、所定の様式を書くための下書きです。翻訳は機械翻訳によるもので、母語を話す人の確認はまだ受けていません。内容に違いがあるときは、日本語の原文を正とします。</footer>
+</div>
+
+<script>
+(function(){
+  var LANGS={easy:['やさしい日本語','ja'],vi:['Tiếng Việt','vi'],id:['Bahasa Indonesia','id'],ne:['नेपाली','ne'],en:['English','en']};
+  var OPT={easy:['はい','いいえ','わからない'],vi:['Có','Không','Không rõ'],id:['Ya','Tidak','Tidak tahu'],ne:['हो','होइन','थाहा छैन'],en:['Yes','No','Not sure']};
+  var OPTJA=['はい','いいえ','わからない'];
+  var HEAD={work:{ja:'仕事のこと',easy:'{仕事|しごと}のこと',vi:'Về công việc',id:'Tentang pekerjaan',ne:'कामको बारेमा',en:'About your work'},
+            life:{ja:'くらしのこと',easy:'くらしのこと',vi:'Về cuộc sống',id:'Tentang kehidupan',ne:'जीवनको बारेमा',en:'About your daily life'}};
+  /* bad: 確認が必要になる答え（0=はい, 1=いいえ）。kind: 確認の種類 */
+  var Q=[
+   {g:'work',bad:1,kind:'work',short:'契約どおりの仕事をしている',ja:'契約で決めたとおりの仕事をしていますか。',easy:'{契約|けいやく}で {決|き}めた {仕事|しごと}を していますか。',vi:'Bạn có đang làm đúng công việc đã ghi trong hợp đồng không?',id:'Apakah Anda mengerjakan pekerjaan sesuai dengan kontrak?',ne:'के तपाईं सम्झौतामा तोकिएको काम नै गरिरहनुभएको छ?',en:'Are you doing the work that was agreed in your contract?'},
+   {g:'work',bad:1,kind:'labor',short:'給料を決められた日に全額受け取っている',ja:'給料は、決められた日に、全額を受け取っていますか。',easy:'{給料|きゅうりょう}は、{決|き}まった {日|ひ}に、{全部|ぜんぶ} もらっていますか。',vi:'Bạn có nhận đủ lương vào đúng ngày quy định không?',id:'Apakah Anda menerima gaji secara penuh pada tanggal yang ditentukan?',ne:'के तपाईंले तोकिएको दिनमा पूरा तलब पाउनुभएको छ?',en:'Do you receive your full pay on the set day?'},
+   {g:'work',bad:0,kind:'labor',short:'働く時間が長すぎてつらい',ja:'働く時間が長すぎて、つらいと感じることがありますか。',easy:'はたらく {時間|じかん}が {長|なが}すぎて、つらいことが ありますか。',vi:'Bạn có thấy mệt mỏi vì thời gian làm việc quá dài không?',id:'Apakah Anda merasa berat karena jam kerja terlalu panjang?',ne:'के काम गर्ने समय धेरै लामो भएर गाह्रो महसुस हुन्छ?',en:'Do you ever find your working hours too long to cope with?'},
+   {g:'work',bad:1,kind:'labor',short:'休みや有給休暇がとれている',ja:'休みの日や有給休暇は、とれていますか。',easy:'{休|やす}みの {日|ひ}や {有給休暇|ゆうきゅうきゅうか}は、とれていますか。',vi:'Bạn có được nghỉ vào ngày nghỉ và nghỉ phép có lương không?',id:'Apakah Anda bisa mengambil hari libur dan cuti berbayar?',ne:'के तपाईंले बिदाको दिन र तलबी बिदा लिन पाउनुभएको छ?',en:'Are you able to take your days off and paid leave?'},
+   {g:'work',bad:0,kind:'safe',short:'仕事中にけがをした、または危ないと感じた',ja:'仕事中に、けがをしたり、危ないと感じたりしたことがありますか。',easy:'{仕事|しごと}の とき、けがを したり、あぶないと {思|おも}ったり しましたか。',vi:'Trong khi làm việc, bạn có bị thương hoặc cảm thấy nguy hiểm không?',id:'Saat bekerja, apakah Anda pernah terluka atau merasa dalam bahaya?',ne:'काम गर्दा चोट लागेको वा खतरा महसुस भएको छ?',en:'Have you been injured or felt unsafe while working?'},
+   {g:'work',bad:0,kind:'talk',short:'職場でいやなことを言われる、またはされる',ja:'職場で、いやなことを言われたり、されたりしていますか。',easy:'{職場|しょくば}で、いやなことを {言|い}われたり、されたり していますか。',vi:'Ở nơi làm việc, bạn có bị nói hoặc bị đối xử theo cách khiến bạn khó chịu không?',id:'Di tempat kerja, apakah ada yang berkata atau berbuat hal yang tidak menyenangkan kepada Anda?',ne:'कार्यस्थलमा तपाईंलाई नराम्रो कुरा भनिएको वा नराम्रो व्यवहार गरिएको छ?',en:'Is anyone at work saying or doing things that upset you?'},
+   {g:'life',bad:1,kind:'talk',short:'体と心の調子がよい',ja:'体と心の調子は、よいですか。',easy:'{体|からだ}と {心|こころ}の {調子|ちょうし}は、いいですか。',vi:'Sức khỏe thể chất và tinh thần của bạn có tốt không?',id:'Apakah kondisi badan dan perasaan Anda baik?',ne:'के तपाईंको शारीरिक र मानसिक अवस्था ठीक छ?',en:'Are you feeling well, in body and mind?'},
+   {g:'life',bad:0,kind:'talk',short:'住まいやふだんの生活で困っている',ja:'住んでいるところや、ふだんの生活で、困っていることがありますか。',easy:'{住|す}んでいる ところや、{毎日|まいにち}の {生活|せいかつ}で、{困|こま}っていることが ありますか。',vi:'Bạn có gặp khó khăn gì về chỗ ở hoặc trong sinh hoạt hằng ngày không?',id:'Apakah Anda mengalami kesulitan dengan tempat tinggal atau kehidupan sehari-hari?',ne:'बसोबास वा दैनिक जीवनमा कुनै समस्या छ?',en:'Are you having any trouble with your housing or daily life?'},
+   {g:'life',bad:1,kind:'card',short:'パスポートと在留カードを自分で持っている',ja:'パスポートと在留カードは、自分で持っていますか。',easy:'パスポートと {在留|ざいりゅう}カードは、{自分|じぶん}で {持|も}っていますか。',vi:'Bạn có tự giữ hộ chiếu và thẻ cư trú của mình không?',id:'Apakah paspor dan kartu izin tinggal Anda pegang sendiri?',ne:'के तपाईंको राहदानी र रेसिडेन्स कार्ड तपाईं आफैंसँग छ?',en:'Do you keep your own passport and residence card?'},
+   {g:'life',bad:0,kind:'talk',short:'ほかに相談したいことがある',ja:'ほかに、相談したいことがありますか。',easy:'ほかに、{相談|そうだん}したいことが ありますか。',vi:'Bạn còn điều gì khác muốn trao đổi không?',id:'Apakah ada hal lain yang ingin Anda bicarakan?',ne:'अरू कुनै सल्लाह गर्न चाहनुभएको कुरा छ?',en:'Is there anything else you would like to talk about?'}
+  ];
+  var NOTE={
+    work:'仕事の内容が契約と違わないか、事実を確かめてください。',
+    labor:'事実を確かめてください。労働に関する法令の違反が疑われるときは、労働基準監督署などへの通報を検討します。',
+    safe:'けがや危険の内容を聞き取り、職場の安全の担当者に伝えてください。',
+    card:'だれが持っているかを確かめてください。取り上げが疑われるときは、地方出入国在留管理局への通報を検討します。',
+    talk:'くわしい内容を聞き取り、「聞き取ったこと」に書いてください。'};
+  var $=function(i){return document.getElementById(i)}, lang='easy', ans=Q.map(function(){return null});
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ruby(s){return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}
+  function show(o){return lang==='easy'?ruby(o.easy):esc(o[lang])}
+  function render(){
+    var code=LANGS[lang][1];
+    ['work','life'].forEach(function(g){
+      var h=$('h-'+g); h.lang=code; h.innerHTML=show(HEAD[g]);
+      $('q-'+g).innerHTML=Q.map(function(q,i){ if(q.g!==g) return '';
+        return '<li class="q"><div class="main" lang="'+code+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>')+
+          '<div class="ans" role="group" aria-label="答え">'+OPT[lang].map(function(o,k){
+            return '<button type="button" data-q="'+i+'" data-a="'+k+'" aria-pressed="'+(ans[i]===k)+'" lang="'+code+'">'+esc(o)+(lang==='easy'?'':'<small lang="ja">'+OPTJA[k]+'</small>')+'</button>';}).join('')+'</div></li>';
+      }).join('');
+    });
+    count();
+  }
+  function count(){var n=ans.filter(function(a){return a!==null}).length;$('count').textContent='答えた数　'+n+' / '+Q.length;}
+  $('langs').innerHTML=Object.keys(LANGS).map(function(k){return '<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+LANGS[k][1]+'">'+LANGS[k][0]+'</button>'}).join('');
+  $('langs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;
+    [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});render();});
+  document.querySelector('main').addEventListener('click',function(e){var b=e.target.closest('.ans button');if(!b)return;
+    var i=+b.dataset.q,k=+b.dataset.a;ans[i]=(ans[i]===k?null:k);
+    [].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',ans[i]===+x.dataset.a)});count();});
+  var d=new Date();$('f-date').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  function build(){
+    var rows=Q.map(function(q,i){var a=ans[i];var flag=(a===q.bad||a===2);return {q:q,a:a,flag:flag,text:a===null?'未回答':OPTJA[a]};});
+    var flags=rows.filter(function(r){return r.flag}), blank=rows.filter(function(r){return r.a===null});
+    var meta=[['面談の日',$('f-date').value.replace(/-/g,'/')],['本人',$('f-name').value||'（未記入）'],['面談した人',$('f-staff').value||'（未記入）'],['方法',$('f-how').value],['使った言葉',LANGS[lang][0]]];
+    var memo=$('f-memo').value.trim();
+    var html='<h3>面談のきろく</h3><p class="meta">'+meta.map(function(m){return esc(m[0])+'：'+esc(m[1])}).join('　／　')+'</p><table>'+
+      rows.map(function(r){return '<tr'+(r.flag?' class="flag"':'')+'><td>'+esc(r.q.ja)+'</td><td>'+r.text+(r.flag?'　要確認':'')+'</td></tr>'}).join('')+'</table>';
+    if(flags.length) html+='<div class="checks"><h4>確認が必要な項目（'+flags.length+'件）</h4><ul>'+flags.map(function(r){return '<li>'+esc(r.q.short)+'：'+r.text+'。'+(r.a===2?'本人がよくわかっていない可能性があります。言葉を変えて、もう一度確かめてください。':NOTE[r.q.kind])+'</li>'}).join('')+'</ul></div>';
+    else if(!blank.length) html+='<p class="ok">確認が必要な答えは、ありませんでした。</p>';
+    if(blank.length) html+='<p class="ok">答えていない質問が '+blank.length+' 件あります。</p>';
+    if(memo) html+='<p class="memo-out"><b>聞き取ったこと</b>\n'+esc(memo)+'</p>';
+    html+='<div class="acts"><button type="button" id="print">印刷する</button><button type="button" id="copy">文としてコピーする</button><span id="said" role="status"></span></div>';
+    var text='面談のきろく\n'+meta.map(function(m){return m[0]+'：'+m[1]}).join('\n')+'\n\n'+rows.map(function(r,i){return (i+1)+'. '+r.q.ja+' → '+r.text+(r.flag?'（要確認）':'')}).join('\n')+
+      (flags.length?'\n\n確認が必要な項目\n'+flags.map(function(r){return '・'+r.q.short+'：'+r.text}).join('\n'):'')+(memo?'\n\n聞き取ったこと\n'+memo:'');
+    return {html:html,text:text};
+  }
+  $('make').addEventListener('click',function(){var o=build(),out=$('out');out.innerHTML=o.html;out.style.display='block';out.focus();out.scrollIntoView({behavior:'smooth',block:'start'});
+    $('print').onclick=function(){window.print()};
+    $('copy').onclick=function(){var s=$('said');(navigator.clipboard?navigator.clipboard.writeText(o.text):Promise.reject()).then(function(){s.textContent='コピーしました'},function(){s.textContent='コピーできませんでした。印刷をお使いください'})};});
+  render();
+})();
+</script>
+</body>
+</html>

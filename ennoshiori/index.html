@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>園のしおり（見本）｜てこ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#FFFFFF;--ink:#23302B;--soft:#66706B;--line:#E4E7E3;--tint:#F4F5F2;--brass:#A9823F;--brass-d:#8A6A30;--now:#F6EEDC;
+  --mincho:"Zen Old Mincho","Hiragino Mincho ProN",serif;--gothic:"BIZ UDPGothic","Noto Sans Devanagari","Hiragino Sans",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);line-height:1.9;line-break:strict;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
+header.top img{height:48px;width:auto;display:block;margin-left:-8px}
+.tag{font-size:.75rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+h1{font-family:var(--mincho);font-weight:700;font-size:1.9rem;letter-spacing:.04em;line-height:1.5;margin:20px 0 4px}
+.lead{color:var(--soft);font-size:.92rem;margin:0 0 20px}
+.bar{position:sticky;top:0;z-index:3;background:var(--ground);padding:12px 0;border-bottom:1px solid var(--line)}
+.langs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:10px;font-size:.88rem;color:var(--soft)}
+.opts label{display:flex;align-items:center;gap:6px}
+.opts select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--ground)}
+#notice{color:#A2402A;font-size:.85rem;margin:6px 0 0;min-height:1.2em}
+.chapter{padding:36px 0 8px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:16px}
+.chapter-head .no{font-family:var(--mincho);font-size:2rem;line-height:1;color:var(--brass);display:block;margin-bottom:6px}
+.chapter-head h2{font-family:var(--mincho);font-weight:700;font-size:1.35rem;letter-spacing:.04em;line-height:1.6;margin:0}
+.chapter-head h2[lang]:not([lang=ja]){font-family:var(--gothic);letter-spacing:0}
+.chapter-head .sub{display:block;font-family:var(--gothic);font-weight:400;font-size:.8rem;color:var(--soft);letter-spacing:0}
+.all{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--brass-d);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.hint{font-size:.88rem;color:var(--soft);margin:-4px 0 14px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;padding:16px 14px;border-radius:10px;background:var(--tint);margin-bottom:10px;transition:background .2s}
+li.now{background:var(--now)}
+.main{font-size:1.15rem;line-height:1.9}
+.main[lang=ja]{font-size:1.2rem;line-height:2.4}
+rt{font-size:.52em;color:var(--soft)}
+.orig{grid-column:1 / 2;color:var(--soft);font-size:.86rem;line-height:1.8;display:none}
+body.showorig .orig{display:block}
+.jp{grid-column:1 / 2;font-size:1.05rem;line-height:2.3;border-top:1px dashed #CFD4CF;padding-top:8px;margin-top:4px}
+.btns{display:flex;flex-direction:column;gap:8px;grid-row:1 / span 3;grid-column:2}
+.one{width:44px;height:44px;border-radius:50%;border:1px solid #C9CEC9;background:var(--ground);cursor:pointer;display:grid;place-items:center}
+.one svg{width:14px;height:14px;display:block}
+.one.ja{font-size:.7rem;font-weight:700;width:auto;height:auto;min-height:36px;border-radius:999px;padding:4px 10px;display:block;white-space:nowrap}
+footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
+    <span class="tag">見本</span>
+  </header>
+  <h1>園のしおり</h1>
+  <p class="lead">言葉を選ぶと、その言葉で読めます。▶ を押すと、声で聴けます。</p>
+</div>
+
+<div class="bar"><div class="wrap">
+  <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
+  <div class="opts">
+    <label>はやさ <select id="rate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.2">はやい</option></select></label>
+    <label><input type="checkbox" id="orig"> 日本語の原文も表示</label>
+  </div>
+  <p id="notice" role="status"></p>
+</div></div>
+
+<main class="wrap" id="book"></main>
+
+<div class="wrap">
+  <footer>この見本は、架空の幼稚園・保育園の「入園のしおり」を想定してつくりました。翻訳は機械翻訳によるもので、母語を話す人の確認はまだ受けていません。内容に違いがあるときは、日本語の原文を正とします。</footer>
+</div>
+
+<script>
+(async function(){
+  const $=id=>document.getElementById(id), book=$('book'), notice=$('notice');
+  const PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+  const STOP='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" rx="1" fill="currentColor"/></svg>';
+  const LABEL={zh:['全部播放','停止'],pt:['Ouvir tudo','Parar'],easy:['ぜんぶ 聴く','とめる'],vi:['Nghe tất cả','Dừng'],id:['Dengar semua','Berhenti'],ne:['सबै सुन्नुहोस्','रोक्नुहोस्'],en:['Play all','Stop']};
+  const HINT={zh:'可以听声音，练习用日语说。',pt:'Você pode ouvir e praticar para dizer em japonês.',easy:'{日本語|にほんご}で {言|い}えるように、{声|こえ}を {聴|き}いて れんしゅう できます。',vi:'Bạn có thể nghe và luyện nói bằng tiếng Nhật.',id:'Anda bisa mendengarkan dan berlatih mengucapkannya dalam bahasa Jepang.',ne:'तपाईं जापानी भाषामा सुनेर बोल्ने अभ्यास गर्न सक्नुहुन्छ।',en:'Listen and practise saying these in Japanese.'};
+  let data, audioLangs=new Set(), lang='easy', queue=null, current=null, ver='';
+  const synth=('speechSynthesis' in window)?speechSynthesis:null;
+  try{data=await (await fetch('shiori.json',{cache:'no-cache'})).json();}
+  catch(e){notice.textContent='内容を読み込めませんでした。時間をおいて開き直してください。';return;}
+  let base='';for(const b of ['audio/']){try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(!r.ok)continue;const m=await r.json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';base=b;break;}catch(e){}}
+
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+  const plain=s=>s.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').replace(/ /g,'');
+  const code=l=>data.langs[l].bcp.slice(0,2);
+  const show=(o,l)=>l==='easy'?ruby(o.easy):esc(o[l]);
+
+  $('langs').innerHTML=Object.entries(data.langs).map(([k,v])=>'<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+v.bcp.slice(0,2)+'">'+esc(v.name)+'</button>').join('');
+
+  function render(){
+    book.innerHTML=data.chapters.map(c=>{
+      const sub=lang==='easy'?'':'<span class="sub" lang="ja">'+esc(c.title.ja)+'</span>';
+      return '<section class="chapter" data-c="'+c.id+'"><div class="chapter-head"><div><span class="no">'+c.id+'</span><h2 lang="'+code(lang)+'">'+show(c.title,lang)+sub+'</h2></div>'+
+        '<button type="button" class="all" data-c="'+c.id+'" lang="'+code(lang)+'">'+LABEL[lang][0]+'</button></div>'+
+        (c.speak?'<p class="hint" lang="'+code(lang)+'">'+(lang==='easy'?ruby(HINT.easy):esc(HINT[lang]))+'</p>':'')+
+        '<ol>'+c.items.map((it,i)=>{
+          const jp=(c.speak&&lang!=='easy')?'<div class="jp" lang="ja">'+ruby(it.easy)+'</div>':'';
+          const jb=(c.speak&&lang!=='easy')?'<button type="button" class="one ja" data-c="'+c.id+'" data-i="'+i+'" data-l="easy" aria-label="日本語で聴く">日本語</button>':'';
+          return '<li data-c="'+c.id+'" data-i="'+i+'"><div class="main" lang="'+code(lang)+'">'+show(it,lang)+'</div>'+
+            '<div class="btns"><button type="button" class="one" data-c="'+c.id+'" data-i="'+i+'" aria-label="'+(i+1)+'番を聴く">'+PLAY+'</button>'+jb+'</div>'+
+            jp+'<div class="orig" lang="ja">'+esc(it.ja)+'</div></li>';
+        }).join('')+'</ol></section>';
+    }).join('');
+  }
+  const li=(c,i)=>book.querySelector('li[data-c="'+c+'"][data-i="'+i+'"]');
+  function mark(c,i){book.querySelectorAll('li.now').forEach(x=>x.classList.remove('now'));if(c!=null){const el=li(c,i);if(el){el.classList.add('now');if(queue)el.scrollIntoView({block:'center',behavior:'smooth'});}}}
+  function stop(){queue=null;if(current){current.pause();current=null;}if(synth)synth.cancel();mark(null);book.querySelectorAll('.all').forEach(b=>b.textContent=LABEL[lang][0]);}
+  const rate=()=>parseFloat($('rate').value);
+  function say(c,i,l,done){
+    const it=data.chapters.find(x=>x.id==c).items[i];mark(c,i);
+    if(audioLangs.has(l)){
+      const a=new Audio(base+l+'/'+c+'-'+(i+1)+'.mp3'+ver);a.playbackRate=rate();current=a;
+      a.onended=()=>{current=null;done&&done();};
+      a.onerror=()=>{current=null;notice.textContent='音声を再生できませんでした。';stop();};
+      a.play().catch(()=>{notice.textContent='音声を再生できませんでした。もう一度押してください。';stop();});return;
+    }
+    if(!synth){notice.textContent='この端末では音声を再生できません。';stop();return;}
+    const u=new SpeechSynthesisUtterance(l==='easy'?plain(it.easy):it[l]);u.lang=data.langs[l].bcp;u.rate=rate();
+    u.onend=()=>done&&done();u.onerror=()=>{notice.textContent='この端末には、この言葉の音声が入っていないようです。';stop();};
+    synth.speak(u);
+  }
+  function next(){if(!queue)return;const q=queue;const ch=data.chapters.find(x=>x.id==q.c);
+    if(q.i>=ch.items.length){stop();return;}
+    say(q.c,q.i,q.l,()=>{if(queue===q){q.i++;setTimeout(next,400);}});}
+
+  book.addEventListener('click',e=>{
+    const all=e.target.closest('.all'), one=e.target.closest('.one');
+    if(all){const c=all.dataset.c;const playing=queue&&queue.c==c;stop();notice.textContent='';
+      if(!playing){const ch=data.chapters.find(x=>x.id==c);queue={c:c,i:0,l:(ch.speak?'easy':lang)};all.textContent=LABEL[lang][1];next();}return;}
+    if(one){stop();notice.textContent='';say(one.dataset.c,+one.dataset.i,one.dataset.l||lang,()=>mark(null));}
+  });
+  $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();notice.textContent='';lang=b.dataset.lang;
+    document.querySelectorAll('#langs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render();});
+  $('orig').addEventListener('change',e=>document.body.classList.toggle('showorig',e.target.checked));
+  render();
+})();
+</script>
+</body>
+</html>
