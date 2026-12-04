@@ -304,3 +304,5 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 .whom a:hover .go{text-decoration-color:var(--brass)}
 @media (max-width:899px){.whom h3 br{display:none}}
 @media (min-width:900px){.work.flip{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.whom-note{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);color:var(--soft);max-width:var(--measure)}
+.block p.intro{color:var(--soft);margin-bottom:var(--s4)}
