@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261204d">
+<link rel="stylesheet" href="/assets/site.css?v=20261204e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
       <p class="lead">持ちもの、休むときの連絡、行事とお金。園や学校の大切な案内を、保護者の母語とやさしい日本語で、読めて聴ける「しおり」にします。</p>
       <a class="button" href="/ennoshiori/">見本にさわってみる</a>
     </div>
-    <a class="phone" href="/ennoshiori/" aria-label="見本を開く"><img src="/assets/en-phone.png?v=20261204d" alt="見本の画面。言葉を選ぶボタンと、ふりがな付きの文が並ぶ" width="720" height="1280"></a>
+    <a class="phone" href="/ennoshiori/" aria-label="見本を開く"><img src="/assets/en-phone.png?v=20261204e" alt="見本の画面。言葉を選ぶボタンと、ふりがな付きの文が並ぶ" width="720" height="1280"></a>
   </div>
 
   <section class="block">
@@ -82,7 +82,17 @@
   </section>
 </main>
 
+<script>
+(function(){
+  var lines=document.querySelectorAll('.lines');
+  lines.forEach(function(p){[].forEach.call(p.children,function(s,i){s.style.setProperty('--i',i)})});
+  var els=document.querySelectorAll('.lines,.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.2});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 <footer class="site-foot"><a href="/terms/">ご依頼にあたって</a><span>© 2026 てこ</span></footer>
-<script src="/assets/contact.js?v=20261204d" defer></script>
+<script src="/assets/contact.js?v=20261204e" defer></script>
 </body>
 </html>
