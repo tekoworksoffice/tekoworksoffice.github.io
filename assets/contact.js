@@ -1,7 +1,7 @@
 /* てこ 相談のダイアログ
    送り先（ENDPOINT）が空のあいだは、利用者のメールソフトを開く形で代用します。 */
 (function () {
-  var ENDPOINT = ''; // 例: 'https://script.google.com/macros/s/xxxx/exec'
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTn5hYKEAZrx5kjPSyr3JmMmehF7utvAuqhnEqFuYkdES1syBRy2pf0kzVzSpmwqVc/exec';
   var MAIL = 'info@teko-works.jp';
   var KINDS = [
     '職場のしおりを、母語とやさしい日本語でつくりたい',
