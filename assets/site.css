@@ -306,3 +306,6 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 @media (min-width:900px){.work.flip{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
 .whom-note{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);color:var(--soft);max-width:var(--measure)}
 .block p.intro{color:var(--soft);margin-bottom:var(--s4)}
+
+.sub-link{margin:var(--s3) 0 0;font-size:.9rem}
+.sub-link a{color:var(--soft)}
