@@ -93,7 +93,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
   const synth=('speechSynthesis' in window)?speechSynthesis:null;
   try{data=await (await fetch('shiori.json',{cache:'no-cache'})).json();}
   catch(e){notice.textContent='内容を読み込めませんでした。時間をおいて開き直してください。';return;}
-  let base='';for(const b of ['audio/','/teko-audio/kurashi/']){try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(!r.ok)continue;const m=await r.json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';base=b;break;}catch(e){}}
+  let base='';for(const b of ['audio/','kurashi-audio/audio/']){try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(!r.ok)continue;const m=await r.json();(m.langs||[]).forEach(l=>audioLangs.add(l));ver=m.version?('?v='+m.version):'';base=b;break;}catch(e){}}
 
   const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
