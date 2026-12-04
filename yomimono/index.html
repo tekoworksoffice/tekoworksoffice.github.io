@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>読みもの ｜ てこ</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="てこ">
+<meta property="og:title" content="読みもの ｜ てこ">
+<meta property="og:description" content="外国から来た人と働く職場で、大切なことを伝わる形にするための読みもの。資料のつくり方や、確かめ方をまとめています。">
+<meta property="og:url" content="https://teko-works.jp/yomimono/">
+<meta property="og:image" content="https://teko-works.jp/assets/og/top.png?v=20261204p">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://teko-works.jp/yomimono/">
+<meta name="description" content="外国から来た人と働く職場で、大切なことを伝わる形にするための読みもの。資料のつくり方や、確かめ方をまとめています。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=20261204p">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ TEKO WORKS" width="194" height="68"></a>
+  <nav aria-label="サイト内">
+    <a href="/#for">だれに、なにを</a>
+    <a href="/#about">てこについて</a>
+    <a href="/#can">できること</a>
+    <a href="/#made">創ったもの</a>
+    <button type="button" class="ask" data-ask="">相談する</button>
+  </nav>
+</header>
+<main>
+  <div class="page-head solo">
+    <div>
+      <p class="crumb"><a href="/">てこ</a>　／　読みもの</p>
+      <h1>読みもの</h1>
+      <p class="lead">伝えたはずのことが、伝わっていない。そういう場面を減らすための、資料のつくり方や確かめ方をまとめています。</p>
+    </div>
+  </div>
+  <section class="block">
+    <ul class="yomi-list">
+      <li><a href="/yomimono/seikatsu-orientation/"><span class="t">特定技能の生活オリエンテーション資料を、本人に伝わる形でつくる</span><span class="d">8時間の説明と署名のあとに残る行き違いを、資料のつくり方で減らす。定められていることの要点と、五つの工夫。</span><span class="m">2026年12月</span></a></li>
+    </ul>
+    <p class="after">日々の気づきは、<a href="https://note.com/teko_works">note</a> にも書いています。</p>
+  </section>
+  <section id="contact" class="block contact">
+    <h2>相談する</h2>
+    <p>はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。</p>
+    <button type="button" class="button" data-ask="">相談を書く</button>
+    <p class="who">てこ　代表　関 尚士</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var lines=document.querySelectorAll('.lines');
+  lines.forEach(function(p){[].forEach.call(p.children,function(s,i){s.style.setProperty('--i',i)})});
+  var els=document.querySelectorAll('.lines,.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.2});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<footer class="site-foot"><a href="/yomimono/">読みもの</a><a href="/partners/">士業・支援機関の方へ</a><a href="/terms/">ご依頼にあたって</a><span>© 2026 てこ</span></footer>
+<script src="/assets/contact.js?v=20261204p" defer></script>
+</body>
+</html>

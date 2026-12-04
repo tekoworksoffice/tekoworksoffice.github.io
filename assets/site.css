@@ -312,3 +312,28 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 .work .pts{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s1);font-size:.95rem}
 .work .pts li{position:relative;padding-left:1.2em}
 .work .pts li::before{content:"";position:absolute;left:0;top:.75em;width:.5em;height:.5em;background:var(--brass);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.prose{max-width:46rem}
+.prose h2{font-size:clamp(1.4rem,2.8vw,1.8rem);line-height:1.6;margin:var(--s5) 0 var(--s3);padding-top:var(--s3);border-top:1px solid var(--ink)}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 var(--s3);line-height:2.1}
+.prose ul{margin:0 0 var(--s3);padding-left:1.3em;display:grid;gap:var(--s1);line-height:2}
+.prose .src{font-size:.85rem;color:var(--soft);line-height:1.9}
+.prose a{text-underline-offset:.35em;text-decoration-thickness:1px}
+.prose .facts,.prose .tips{margin:0 0 var(--s3)}
+.prose .facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.prose .facts div:first-child{border-top:1px solid var(--line)}
+.prose .facts dt{font-weight:700}
+.prose .facts dd,.prose .tips dd{margin:0;line-height:2}
+.prose .tips div{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.prose .tips div:first-child{padding-top:0}
+.prose .tips dt{font-family:var(--mincho);font-weight:700;font-size:1.2rem;letter-spacing:.04em;margin-bottom:var(--s1)}
+.prose .tips dd{color:var(--soft)}
+.prose .links{list-style:none;padding:0}
+.prose .links a{font-weight:700}
+.page-head h1{word-break:auto-phrase}
+.yomi-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:52rem}
+.yomi-list a{display:grid;gap:var(--s1);padding:var(--s3) 0;border-bottom:1px solid var(--line);text-decoration:none}
+.yomi-list .t{font-family:var(--mincho);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.5rem);line-height:1.7;letter-spacing:.04em}
+.yomi-list .d{color:var(--soft)}
+.yomi-list .m{color:var(--soft);font-size:.85rem}
+.yomi-list a:hover .t{text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:.4em;text-decoration-thickness:1px}
