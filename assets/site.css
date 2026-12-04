@@ -309,3 +309,6 @@ main:has(.band.close)~.site-foot{padding-top:var(--s4)}
 
 .sub-link{margin:var(--s3) 0 0;font-size:.9rem}
 .sub-link a{color:var(--soft)}
+.work .pts{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s1);font-size:.95rem}
+.work .pts li{position:relative;padding-left:1.2em}
+.work .pts li::before{content:"";position:absolute;left:0;top:.75em;width:.5em;height:.5em;background:var(--brass);clip-path:polygon(50% 0,100% 100%,0 100%)}
