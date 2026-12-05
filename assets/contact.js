@@ -47,8 +47,8 @@
   }
   function done() {
     d.innerHTML = '<div class="done"><h2>受け取りました</h2><p>ご相談ありがとうございます。2営業日以内に、ご記入のメールアドレスへお返事します。</p>' +
-      '<div class="row"><span></span><button type="button" class="button close">閉じる</button></div></div>';
-    d.querySelector('.close').addEventListener('click', function () { d.close(); });
+      '<div class="row"><span></span><button type="button" class="button ok">閉じる</button></div></div>';
+    d.querySelector('.ok').addEventListener('click', function () { d.close(); });
   }
   function bind() {
     form = d.querySelector('form'); msg = d.querySelector('.msg');
@@ -77,6 +77,8 @@
     });
   }
   formHTML = d.innerHTML; bind();
+  // 枠の外（暗いところ）を押しても閉じる
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-ask]');
