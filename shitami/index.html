@@ -12,98 +12,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shitami/site.css?v=3">
+<link rel="stylesheet" href="/shitami/site.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
 <p class="shitami">公開前の案です。</p>
-<header class="site-head v3">
+<header class="site-head v4">
   <a class="logo" href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ TEKO WORKS" width="194" height="68"></a>
-  <nav class="pc" aria-label="サイト内"><a href="#works">できること</a><a href="#plan">料金と納期</a><a href="#about">てこについて</a><button type="button" class="ask" data-ask="">相談する</button></nav>
-  <details class="menu"><summary aria-label="メニュー"><span></span><span></span></summary><nav aria-label="サイト内"><a href="#works">できること</a><a href="#plan">料金と納期</a><a href="#about">てこについて</a><a href="#contact">相談する</a></nav></details>
+  <nav class="pc" aria-label="サイト内"><a href="#works">見本</a><a href="#about">てこについて</a><a href="#can">できること</a><a href="#plan">料金</a><button type="button" class="ask" data-ask="">相談する</button></nav>
+  <details class="menu"><summary aria-label="メニュー"><span></span><span></span></summary><nav aria-label="サイト内"><a href="#works">見本</a><a href="#about">てこについて</a><a href="#can">できること</a><a href="#plan">料金</a><a href="#contact">相談する</a></nav></details>
 </header>
 <script>document.addEventListener('click',function(e){var m=document.querySelector('.menu');if(m&&m.open&&(e.target.closest('.menu nav a')||!e.target.closest('.menu')))m.open=false})</script>
-<main>
-  <section class="hero now">
+<main class="t4">
+  <section class="hero t7-hero">
     <div class="say">
-      <svg class="lever" viewBox="0 0 120 104" role="img" aria-label="小さな力で、重いものが持ち上がるてこ"><g class="arm"><path d="M14 82 L106 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="100" cy="31" r="11" fill="currentColor"/></g><path class="pivot" d="M65 92 L78 63 L91 92 Z"/></svg>
       <h1><span>職場や園の大切な案内を、</span><span>相手の言葉で</span><span>「読めて、聴ける」形に。</span></h1>
-      <p class="fact"><a href="#plan">まず1点、5万円から。ご依頼から3週間ほどで納めます。</a></p>
-      <p class="motto">人の力に、てこを。</p>
+      <p class="fact"><a href="#plan">まず1点、5万円から。ご依頼から3週間ほど。</a></p>
     </div>
-    <figure class="stage" aria-label="職場のしおりの見本。やさしい日本語、ベトナム語、ネパール語に切り替わる画面">
-      <div class="phone"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280"><img src="/assets/sample-phone-vi.png?v=20261205r" alt="" width="720" height="1280"><img src="/assets/sample-phone-ne.png?v=20261205r" alt="" width="720" height="1280"></div>
-      <figcaption><span>やさしい日本語</span><span lang="vi">Tiếng Việt</span><span lang="ne">नेपाली</span></figcaption>
-    </figure>
+    <a class="t7-stage" href="/multilingual/" aria-label="職場のしおりの見本にさわる">
+      <span class="shot"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280"><img src="/assets/sample-phone-vi.png?v=20261205r" alt="" width="720" height="1280"><img src="/assets/sample-phone-ne.png?v=20261205r" alt="" width="720" height="1280"></span>
+      <span class="langs"><i>やさしい日本語</i><i lang="vi">Tiếng Việt</i><i lang="ne">नेपाली</i></span>
+      <span class="cap"><b>職場のしおり</b><span>外国から来た人と働く職場に</span><em>見本にさわる</em></span>
+    </a>
   </section>
 
-  <section id="works" class="block">
+  <section id="works" class="sec t5-works t7-works">
+    <h2>ほかの見本</h2>
+    <div class="grid5">
+      <a class="tile5" href="/family/"><figure class="rv"><img src="/assets/en-phone-zh.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure><b>園のしおり</b><span>外国籍の保護者がいる園や学校に</span></a>
+      <a class="tile5" href="/kurashi/"><figure class="rv"><img src="/assets/kurashi-phone-ne.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure><b>くらしのしおり</b><span>住まいや暮らしを支える方に</span></a>
+      <a class="tile5" href="/mendan/"><figure class="rv"><img src="/assets/mendan-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure><b>面談のきろく</b><span>定期の面談をする会社、支援機関に</span></a>
+      <a class="tile5" href="/daicho/"><figure class="rv"><img src="/assets/daicho-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure><b>案件と帳簿の台帳</b><span>手が足りない小さな事業や団体に</span></a>
+    </div>
+  </section>
+
+  <section id="about" class="block tale t6-tale">
+    <h2>てこについて</h2>
+    <p class="lines"><span>力がないのではない。</span><span>まだ、届いていないだけ。</span></p>
+    <p class="lines"><span>伝わらなかったことを、伝わる形に。</span><span>手でやっていたことを、仕組みに。</span><span>小さな力が、大きく働く仕組みをつくる。</span></p>
+    <p class="after"><a href="/about/">考えていること、大切にしていること</a></p>
+  </section>
+  <section id="can" class="sec">
     <h2>できること</h2>
-    <ul class="index"><li><a href="#w-shiori"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="28" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M21 21h14M21 28h14M21 35h9" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M48 25c3 2.500 3 11.500 0 14M53 20c6 5 6 19 0 24" stroke="#A9823F" stroke-width="2.500" stroke-linecap="round" fill="none"/></svg><span>多言語のしおり・案内</span></a></li><li><a href="#w-mendan"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><path d="M12 20h20M12 26h13" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M32 41h22a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2v6l-7-6H32a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="#A9823F"/></svg><span>面談の記録</span></a></li><li><a href="#w-daicho"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M8 22h48M8 33h48M8 44h48M26 22v32" stroke="currentColor" stroke-width="2"/><path d="M33 38.500h16" stroke="#A9823F" stroke-width="4" stroke-linecap="round"/></svg><span>仕事の道具</span></a></li><li><a href="#w-site"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M6 22h52" stroke="currentColor" stroke-width="2.500"/><path d="M18 42l22-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="29" r="3.200" fill="currentColor"/><path d="M27 46l5-10 5 10z" fill="#A9823F"/></svg><span>ロゴとウェブサイト</span></a></li></ul>
-    <div class="works">
-      <article class="work" id="w-shiori">
-        <a class="fig" href="/multilingual/" tabindex="-1" aria-hidden="true"><figure class="rv"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure></a>
-        <div>
-          <span class="kind">外国から来た人と働く職場、外国籍の保護者がいる園や学校に</span>
-          <h3>多言語のしおり・案内</h3>
-          <p>いまある資料を、母語とやさしい日本語で、スマホで読めて聴ける形にします。アプリは要りません。</p>
-          <ul class="samples"><li><a href="/multilingual/"><b>職場のしおり</b><span>はたらく時間、安全、困ったときの伝え方</span></a></li><li><a href="/family/"><b>園のしおり</b><span>保護者の言葉で読めて聴ける、入園の案内</span></a></li><li><a href="/kurashi/"><b>くらしのしおり</b><span>病院、ゴミ出し、地震のときの案内</span></a></li></ul>
-        </div>
-      </article>
-      <article class="work flip" id="w-mendan">
-        <a class="fig" href="/mendan/" tabindex="-1" aria-hidden="true"><figure class="rv"><img src="/assets/mendan-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure></a>
-        <div>
-          <span class="kind">定期の面談をする会社、登録支援機関に</span>
-          <h3>面談の記録</h3>
-          <p>質問を母語で見せ、答えを選んでもらうと、確かめるべき点を添えた日本語の記録ができあがります。</p>
-          <ul class="samples"><li><a href="/mendan/"><b>面談のきろく</b><span>見本にさわる</span></a></li></ul>
-        </div>
-      </article>
-      <article class="work" id="w-daicho">
-        <a class="fig" href="/daicho/" tabindex="-1" aria-hidden="true"><figure class="rv"><img src="/assets/daicho-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure></a>
-        <div>
-          <span class="kind">手が足りない小さな事業や団体に</span>
-          <h3>仕事の道具</h3>
-          <p>相談、見積もり、請求、入金、経費。別々の表に書き写していた仕事を、その事業の流れに合わせて一つにまとめます。</p>
-          <ul class="samples"><li><a href="/daicho/"><b>案件と帳簿の台帳</b><span>見本にさわる</span></a></li></ul>
-        </div>
-      </article>
-      <article class="work flip" id="w-site">
-        <a class="fig" href="/identity/" tabindex="-1" aria-hidden="true"><figure class="rv fit"><img src="/assets/teko-logo-square-paper.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></figure></a>
-        <div>
-          <span class="kind">これから屋号や事業を始める方に</span>
-          <h3>ロゴとウェブサイト</h3>
-          <p>考えを言葉にするところから、名前、ロゴ、ウェブサイトまで。一つの屋号の顔を、一つながりでつくります。</p>
-          <ul class="samples"><li><a href="/identity/"><b>てこのロゴと、このサイト</b><span>道すじを見る</span></a></li></ul>
-        </div>
-      </article>
-    </div>
+    <ul class="serv"><li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="28" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M21 21h14M21 28h14M21 35h9" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M48 25c3 2.500 3 11.500 0 14M53 20c6 5 6 19 0 24" stroke="#A9823F" stroke-width="2.500" stroke-linecap="round" fill="none"/></svg><div><h3>多言語のしおり・案内</h3><p>いまある資料を、母語とやさしい日本語で、スマホで読めて聴ける形にします。</p><span>1点 5万円から</span></div></li><li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><path d="M12 20h20M12 26h13" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M32 41h22a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2v6l-7-6H32a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="#A9823F"/></svg><div><h3>面談の記録</h3><p>質問を母語で見せ、答えを選んでもらうと、日本語の記録ができあがります。</p><span>15万円ほどから</span></div></li><li><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M8 22h48M8 33h48M8 44h48M26 22v32" stroke="currentColor" stroke-width="2"/><path d="M33 38.500h16" stroke="#A9823F" stroke-width="4" stroke-linecap="round"/></svg><div><h3>仕事の道具</h3><p>台帳、受付、名簿など。手でやっていた事務を、その仕事に合わせた道具にします。</p><span>15万円ほどから</span></div></li></ul>
+    <p class="also last">屋号のロゴとウェブサイトづくりも、お受けしています。<a href="/identity/">てこのロゴができるまで</a></p>
   </section>
-
-  <section id="plan" class="block">
-    <h2>料金と納期</h2>
-    <dl class="prices">
-      <div><dt>まず1点</dt><dd><b>50,000</b>円<small>お知らせや案内を1点、やさしい日本語ともう一つの言葉で</small></dd></div>
-      <div><dt>しおり一式の例</dt><dd><b>350,000</b>円<small>原稿8,000字ほど、4つの言葉、声つき</small></dd></div>
-      <div><dt>しおりのほかの道具</dt><dd><b>15</b>万円ほどから<small>面談の記録、台帳など。お話を伺ってお見積もりします</small></dd></div>
-    </dl>
-    <p class="fine">表示の金額が、そのままお支払いいただく額です。</p>
-    <ol class="days">
-      <li><b>数日</b><span>お見積もり</span></li>
-      <li><b>1週間ほど</b><span>一部分の見本</span></li>
-      <li><b>3週間ほど</b><span>納品</span></li>
+  <section class="sec">
+    <h2>進め方</h2>
+    <ol class="steps">
+      <li><h3>お話を伺う</h3><p>オンラインで30分ほど、無料です。困っていることと、今のやり方を伺い、数日のうちにお見積もりをお出しします。</p></li>
+      <li><h3>見本をつくる</h3><p>ご依頼から1週間ほどで、一部分だけ先に形にします。使えそうかどうかを、さわって確かめてください。</p></li>
+      <li><h3>使える形で納める</h3><p>ご依頼から3週間ほどが目安です。納める日は、ご相談のうえで決めます。手順書や置き場所も含めて、明日から使える状態でお渡しします。</p></li>
+      <li><h3>必要なときに、直す</h3><p>納めてから30日のあいだの、てこの側の誤りは無償で直します。その後の内容の変更は、その都度か、年単位でお引き受けします。</p></li>
     </ol>
-    <p class="fine">日数は目安です。納める日は、ご相談のうえで決めます。</p>
-    <div class="scope">
-      <div><h3>てこがすること</h3><ul class="pts"><li>お話を伺い、組み立てを考える</li><li>やさしい日本語に書き直す</li><li>相手の言葉に訳し、声をつける</li><li>スマホで開ける形に仕上げ、公開する</li></ul></div>
-      <div><h3>お願いすること</h3><ul class="pts"><li>いまの資料を送る（Word、PDF、紙の写真でも）</li><li>できあがった内容を確かめる</li></ul></div>
-    </div>
-    <p class="after"><a href="/ryokin/">料金の内訳と、よくある質問</a></p>
   </section>
-
-  <section class="block">
-    <h2>お知らせ</h2>
+  <section id="plan" class="sec">
+    <h2>料金</h2>
+    <div class="first-price">
+      <p class="lbl">まず1点、試してみる</p>
+      <p class="num"><b>50,000</b>円</p>
+      <p class="desc">お知らせや案内を1点。やさしい日本語と、もう一つの言葉で、スマホで読めて聴ける形にします。</p>
+    </div>
+    <dl class="rows">
+      <div><dt>しおり一式の例</dt><dd>350,000円<small>原稿8,000字ほど、4つの言葉、声つき</small></dd></div>
+      <div><dt>面談の記録、台帳など</dt><dd>15万円ほどから<small>お話を伺って、お見積もりします。</small></dd></div>
+      <div><dt>ご用意いただくもの</dt><dd>いまお使いの資料<small>Word、PDF、紙を撮った写真でも構いません。</small></dd></div>
+    </dl>
+    <p class="more"><a href="/ryokin/">料金の内訳と、よくある質問</a></p>
+  </section>
+  <section class="sec">
+    <h2>お知らせと読みもの</h2>
     <ul class="news" data-news data-limit="3">
       <li><time datetime="2026-12-05">2026年12月5日</time><a href="/ryokin/">料金の目安と、よくある質問を載せました</a></li>
       <li><time datetime="2026-12-04">2026年12月4日</time><a href="/yomimono/seikatsu-orientation/">読みもの「特定技能の生活オリエンテーション資料を、本人に伝わる形でつくる」</a></li>
@@ -111,27 +90,24 @@
     </ul>
     <p class="after"><a href="/oshirase/">お知らせの一覧</a></p>
   </section>
-  <section id="about" class="block tale short">
-    <h2>てこについて</h2>
-    <p class="lines"><span>力がないのではない。</span><span>まだ、届いていないだけ。</span></p>
-    <p class="lines"><span>小さな力が、大きく働く仕組みをつくる。</span><span>それが、てこの仕事です。</span></p>
-    <p class="after"><a href="/about/">てこについて、くわしく</a></p>
+  <section class="sec quiet who-sec">
+    <h2>つくっている人</h2>
+    <p class="name">てこ　代表　関 尚士<span>せき ひさし</span></p>
+    <p class="bio">国際協力の現場で30年あまり、子どもたちの学びの環境づくりに携わってきました。言葉や障害が壁になる場面で、技術がその壁を低くするのを見てきました。その経験を、身近な職場や暮らしに生かすために、「てこ」を始めました。</p>
+    <p class="more"><a href="/about/">運営者について</a><a href="/terms/">ご依頼にあたって</a></p>
   </section>
-
-  <section id="contact" class="band close">
+  <section id="contact" class="band close t4-band">
     <svg class="band-mark" viewBox="0 0 120 104" aria-hidden="true"><path d="M14 82 L106 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="100" cy="31" r="11" fill="currentColor"/><path class="b" d="M65 92 L78 63 L91 92 Z"/></svg>
     <div class="wrap">
       <p class="sig">人の力に、<br>てこを。</p>
       <h2>相談する</h2>
       <p class="note">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。</p>
       <button type="button" class="button" data-ask="">相談を書く</button>
-      <div class="profile">
-        <p class="name">てこ　代表　関 尚士<span>せき ひさし</span></p>
-        <p class="bio">国際協力の現場で30年あまり、子どもたちの学びの環境づくりに携わってきました。言葉や障害が壁になる場面で、技術がその壁を低くするのを見てきました。その経験を、身近な職場や暮らしに生かすために、「てこ」を始めました。</p>
-      </div>
     </div>
   </section>
 </main>
+<button type="button" class="float-ask" data-ask="" hidden>相談する</button>
+<script>(function(){var f=document.querySelector('.float-ask'),h=document.querySelector('.t7-hero'),c=document.getElementById('contact');if(!f||!('IntersectionObserver' in window))return;var past=false,atc=false;function u(){f.hidden=!(past&&!atc)}new IntersectionObserver(function(e){past=!e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){atc=e[0].isIntersecting;u()}).observe(c)})()</script>
 
 
 <script>
