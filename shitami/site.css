@@ -463,4 +463,8 @@ html{scroll-padding-top:20px}
 
 .start{margin-top:var(--s3);padding:var(--s2) var(--s3);background:var(--paper);border-left:3px solid var(--brass);max-width:44rem;line-height:1.900;font-size:.95rem}
 .start b{display:block;font-family:var(--mincho);letter-spacing:.06em;margin-bottom:2px}
+
+.pl{font-family:var(--gothic);font-size:.95rem;font-weight:700;color:var(--brass);letter-spacing:.08em;margin-bottom:var(--s1)}
+.pl.second{margin-top:var(--s5)}
+.fees{margin-top:var(--s1)}
 .shitami{background:#23302B;color:#fff;font-size:.8rem;text-align:center;padding:8px 12px;margin:0;line-height:1.6}
