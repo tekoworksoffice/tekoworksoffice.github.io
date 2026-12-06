@@ -208,13 +208,13 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <h2 class="apph"><span class="no">2</span>台帳を見る</h2>
 <p class="apps">見たい画面を選べます。印のついた画面が、いま変わった所です。</p>
 <nav aria-label="表示の切り替え">
-  <a href="#dashboard">全体</a><a href="#plan">歩みと予定</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
+  <a href="#dashboard">全体</a><a href="#plan">計画と進み具合</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
 </nav>
 <p class="day">2027年の記録　見本の日付は 2027年6月20日</p>
 
 <section id="v-dashboard">
   <div class="pos" id="d-pos"></div>
-  <p class="tolink"><a href="#plan">歩みと予定を見る</a></p>
+  <p class="tolink"><a href="#plan">計画と進み具合を見る</a></p>
   <div class="kpis" id="kpis"></div>
   <h2>案件の流れ</h2>
   <div class="flow" id="flow"></div>
@@ -232,7 +232,7 @@ h3.sub{margin:26px 0 8px;font-size:15px}
   <h2>いま気にかけること</h2>
   <ul class="todo" id="todo"></ul>
 </section>
-<section id="v-plan" hidden><h2 style="margin-top:0">歩みと予定 <span class="opt">追加できるもの</span></h2><p class="lead">始めた日から目ざす日までの、いまの位置を見るための画面です。数字は帳簿と案件から出るので、書き写しません。期日は、その場で直せます。追い立てるためではなく、進み具合を忘れないための道具です。</p>
+<section id="v-plan" hidden><h2 style="margin-top:0">計画と進み具合 <span class="opt">追加できるもの</span></h2><p class="lead">始めた日から目ざす日までの、いまの位置を見るための画面です。数字は帳簿と案件から出るので、書き写しません。期日は、その場で直せます。追い立てるためではなく、進み具合を忘れないための道具です。</p>
 <div class="pos" id="p-pos"></div>
 <h3 class="sub">数字で見る、いまの位置</h3><div class="bars wide" id="p-nums"></div>
 <h3 class="sub">節目</h3><ul class="miles" id="p-miles"></ul>
@@ -263,11 +263,11 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 
 <footer class="end">
   <h2>その事業のための一つを、つくります</h2>
-  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。この見本の「歩みと予定」「出退勤」のように、名簿、予約、在庫、助成金や寄付の管理など、要るものを足していけます。</p>
+  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。この見本の「計画と進み具合」「出退勤」のように、名簿、予約、在庫、助成金や寄付の管理など、必要なものを足していけます。</p>
   <h2 style="margin-top:34px">基本と、追加できるもの</h2>
   <div class="plans">
     <div><h3>基本　<b>200,000</b>円</h3><p>案件、帳簿、決算の見込み、点検。項目と言葉を、その事業に合わせてつくります。</p></div>
-    <div><h3>追加　1つ <b>40,000</b>円から</h3><p>歩みと予定、出退勤の記録、名簿、予約、在庫、助成金や寄付の管理。要るものだけを選べます。</p></div>
+    <div><h3>追加　1つ <b>40,000</b>円から</h3><p>計画と進み具合、出退勤の記録、名簿、予約、在庫、助成金や寄付の管理。必要なものだけを選べます。</p></div>
     <div><h3>領収書を送って記帳　<b>60,000</b>円と、月 <b>5,000</b>円</h3><p>受け取り口、対応表、確かめの画面、会計ソフトに取り込める形での書き出し。月々の読み取りは、30件までです。</p></div>
   </div>
   <p>税は、決算や報告のもとになる数字まで。税の判断と申告は、ご本人または税理士が行います。消費税の申告が要る方は、ご相談ください。</p>
@@ -476,7 +476,7 @@ function render(){
   renderTodo(ck,"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件、出退勤 "+S.shifts.length+" 行を確かめました）。");
   return c;
 }
-var NAMES={dashboard:"全体",plan:"歩みと予定",deals:"案件",books:"帳簿",receipts:"領収書",people:"出退勤",kessan:"決算の見込み",check:"点検"};
+var NAMES={dashboard:"全体",plan:"計画と進み具合",deals:"案件",books:"帳簿",receipts:"領収書",people:"出退勤",kessan:"決算の見込み",check:"点検"};
 var TOUCH={soudan:["deals","dashboard"],seikyu:["deals","books","plan","kessan","dashboard"],nyukin:["deals","books","dashboard"],ryoshu:["receipts","books","kessan","dashboard"],taikin:["people","dashboard"],answer:["receipts","books","kessan","dashboard"]};
 var LAB=[["sales","売上","円"],["exp","経費","円"],["urikake","まだ入金のない額","円"],["yokin","口座の残高","円"],["hours","働いた時間","時間"]];
 function tell(msg,act,before,after){
