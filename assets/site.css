@@ -545,7 +545,7 @@ html{scroll-padding-top:20px}
 .flow4 b{display:block;font-family:var(--mincho);font-weight:700;font-size:1.050rem;line-height:1.500}
 .flow4 b::before{content:counter(f) "　";color:var(--brass);font-weight:500}
 .flow4 span{display:block;color:var(--soft);font-size:.82rem;line-height:1.600;margin-top:2px}
-@media (max-width:560px){.flow4{grid-template-columns:1fr 1fr;row-gap:var(--s3)}.flow4 li:nth-child(n+3){border-top:1px solid var(--line)}.flow4 li:nth-child(n+3)::before{display:none}}
+@media (max-width:560px){.flow4{grid-template-columns:1fr 1fr;row-gap:var(--s4)}.flow4 li:nth-child(n+3){border-top:1px solid var(--ink)}}
 .fine2{color:var(--soft);font-size:.9rem;margin-top:var(--s3);max-width:44rem}
 
 .hero.ab h1{font-size:clamp(1.450rem,6.600vw,3.100rem)}
@@ -559,3 +559,31 @@ html{scroll-padding-top:20px}
 
 .job .morel{grid-column:1 / -1;margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.95rem}
 .job .morel a{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1px;text-underline-offset:.5em}
+/* メニュー（スマホ）：開いたら画面いっぱいに */
+.menu[open] summary span:first-child{transform:translateY(5.250px) rotate(45deg)}
+.menu[open] summary span:last-child{transform:translateY(-5.250px) rotate(-45deg)}
+html.menu-open{overflow:hidden}
+html.menu-open .site-head.v9{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ground)}
+html.menu-open body{padding-top:var(--headh,80px)}
+.site-head.v9 .menu nav{position:fixed;left:0;right:0;top:var(--headh,80px);bottom:0;z-index:55;background:var(--ground);display:flex;flex-direction:column;align-items:stretch;gap:0;font-size:1rem;padding:0 var(--gutter) max(var(--s3),env(safe-area-inset-bottom));border:0;border-top:1px solid var(--ink);overflow-y:auto;overscroll-behavior:contain;animation:mn-in .28s ease-out both}
+@keyframes mn-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.site-head.v9 .menu nav{animation:none}}
+.site-head.v9 .menu nav .mn-main a{display:block;padding:18px 0 16px;border-top:0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--gothic);font-weight:400;letter-spacing:0;font-size:1rem}
+.menu nav .mn-main b{display:block;font-family:var(--mincho);font-weight:700;font-size:1.500rem;letter-spacing:.06em;line-height:1.4}
+.menu nav .mn-main small{display:block;margin-top:4px;font-size:.875rem;line-height:1.6;color:var(--soft)}
+.site-head.v9 .menu nav .button{flex:none;margin-top:var(--s3);width:100%;padding:17px 24px;background:var(--ink);color:var(--ground);border-radius:999px;font-size:1.063rem;font-weight:700;text-align:center}
+.site-head.v9 .menu nav .mn-sub{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3);margin-top:var(--s3)}
+.site-head.v9 .menu nav .mn-sub a{display:block;padding:10px 0;border:0;font-family:var(--gothic);font-weight:400;font-size:.938rem;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+.menu nav .mn-motto{margin-top:auto;padding-top:var(--s3);justify-content:center;display:flex;align-items:center;gap:12px;font-family:var(--mincho);font-size:.938rem;letter-spacing:.14em;color:var(--soft)}
+.menu nav .mn-motto img{width:29px;height:20px}
+@media (min-width:900px){html.menu-open{overflow:auto}html.menu-open .site-head.v9{position:relative}html.menu-open body{padding-top:0}}
+/* できること：困りごとを先に、大きく */
+.lead2.ask2{color:var(--ink);margin:0 0 var(--s3)}
+.lead2.ask2 b{display:block;font-family:var(--mincho);font-weight:700;font-size:clamp(1.250rem,2.600vw,1.625rem);letter-spacing:.06em;line-height:1.6}
+.lead2.ask2 span{display:block;margin-top:6px;color:var(--soft);font-size:.875rem;line-height:1.7}
+.job .nm.q b{font-size:clamp(1.125rem,2.200vw,1.375rem);line-height:1.6;letter-spacing:.02em}
+.job .nm.q small{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:8px;opacity:1;font-size:.813rem;line-height:1.6;color:var(--soft)}
+.job .nm.q small i{font-style:normal;font-weight:700;color:var(--ink)}
+.job summary:has(.nm.q){align-items:start}
+.job summary:has(.nm.q) .pm{margin-top:10px}
+@media (max-width:560px){.job summary:has(.nm.q){grid-template-columns:40px minmax(0,1fr) 20px;gap:14px}.job summary:has(.nm.q) .ic{width:40px;height:40px}}
