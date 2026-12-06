@@ -550,3 +550,12 @@ html{scroll-padding-top:20px}
 
 .hero.ab h1{font-size:clamp(1.450rem,6.600vw,3.100rem)}
 @media (min-width:900px){.hero.ab h1{font-size:clamp(2rem,3.600vw,3.100rem)}}
+
+/* ボタンの文字の位置をそろえる／標語の体裁 */
+.hero.ab .acts .button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;font-family:inherit;font-size:1rem;font-weight:700;line-height:1.2;letter-spacing:.02em;box-sizing:border-box}
+.hero.ab .motto{display:flex;align-items:center;gap:14px;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);max-width:22rem;font-family:var(--mincho);font-weight:700;font-size:1.200rem;letter-spacing:.16em;color:var(--ink);line-height:1.4}
+.hero.ab .motto img{width:44px;height:auto;flex:none;display:block}
+@media (min-width:900px){.hero.ab .motto{font-size:1.350rem;max-width:24rem}}
+
+.job .morel{grid-column:1 / -1;margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.95rem}
+.job .morel a{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1px;text-underline-offset:.5em}

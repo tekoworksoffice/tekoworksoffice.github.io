@@ -3,6 +3,9 @@
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTn5hYKEAZrx5kjPSyr3JmMmehF7utvAuqhnEqFuYkdES1syBRy2pf0kzVzSpmwqVc/exec';
   var MAIL = 'info@teko-works.jp';
+  /* 不在の期間は /assets/fuzai.json に [{"from":"2027-02-10","to":"2027-02-20","back":"2027-02-22"}] の形で書く。その期間だけ、お返事の案内が切り替わる。 */
+  var WHEN = '2営業日以内にお返事します。', WHEN_DONE = '2営業日以内に、ご記入のメールアドレスへお返事します。';
+  function md(s) { var p = s.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }
   var KINDS = [
     '職場のしおりを、母語とやさしい日本語でつくりたい',
     '手作業の仕事を、道具やアプリにしたい',
@@ -18,7 +21,7 @@
   d.innerHTML =
     '<form method="dialog" novalidate>' +
     '<h2 id="ask-title">相談を書く</h2>' +
-    '<p class="sub">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。2営業日以内にお返事します。ご依頼の条件は<a href="/terms/">ご依頼にあたって</a>にまとめています。</p>' +
+    '<p class="sub">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。<span class="when">' + WHEN + '</span>ご依頼の条件は<a href="/terms/">ご依頼にあたって</a>にまとめています。</p>' +
     '<label for="ask-kind">相談したいこと</label>' +
     '<select id="ask-kind" name="kind" required>' +
     KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
@@ -31,6 +34,18 @@
     '<div class="row"><button type="button" class="close">閉じる</button><button type="submit" class="button">送る</button></div>' +
     '</form>';
   document.body.appendChild(d);
+  try {
+    fetch('/assets/fuzai.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      (list || []).forEach(function (a) {
+        if (a && a.from && a.to && a.back && a.from <= today && today <= a.to) {
+          WHEN = md(a.from) + 'から' + md(a.to) + 'まで不在にしています。' + md(a.back) + '以降に、順にお返事します。';
+          WHEN_DONE = WHEN;
+          var w = d.querySelector('.when'); if (w) w.textContent = WHEN;
+        }
+      });
+    }).catch(function () {});
+  } catch (e) {}
 
   var form = d.querySelector('form'), msg = d.querySelector('.msg'), formHTML = null;
 
@@ -46,7 +61,7 @@
       '\nメールアドレス：' + v.email + '\n\n' + v.body;
   }
   function done() {
-    d.innerHTML = '<div class="done"><h2>受け取りました</h2><p>ご相談ありがとうございます。2営業日以内に、ご記入のメールアドレスへお返事します。</p>' +
+    d.innerHTML = '<div class="done"><h2>受け取りました</h2><p>ご相談ありがとうございます。' + WHEN_DONE + '</p>' +
       '<div class="row"><span></span><button type="button" class="button ok">閉じる</button></div></div>';
     d.querySelector('.ok').addEventListener('click', function () { d.close(); });
   }

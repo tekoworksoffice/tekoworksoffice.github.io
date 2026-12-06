@@ -36,9 +36,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand h1{font-size:26px;line-height:1.3}.brand p{margin:0;color:var(--soft);font-size:12.5px}
 .ctl{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
 .ctl select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--white)}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 26px;padding-top:14px;border-top:1px solid var(--ink)}
-nav a{padding:7px 14px;border-radius:99px;color:var(--soft);text-decoration:none;font-size:14px}
-nav a[aria-current=page]{background:var(--ink);color:var(--white)}
+nav{display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;margin:0 0 26px;border-bottom:1px solid var(--ink);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+nav a{flex:none;padding:12px 14px 10px;border-bottom:3px solid transparent;color:var(--soft);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a[aria-current=page]{color:var(--ink);font-weight:700;border-bottom-color:var(--brass)}
 .note{margin:0 0 22px;padding:10px 14px;background:var(--paper);font-size:13.5px;border-left:3px solid var(--brass)}
 .note[hidden]{display:none}
 section[hidden]{display:none}
@@ -94,17 +96,40 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
 .why dt{font-weight:700;padding-left:16px;position:relative}
 .why dt::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--brass);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .why dd{margin:2px 0 0 16px;color:var(--soft);font-size:14px}
-.try{margin:30px 0 34px;padding:20px 22px 22px;background:var(--paper)}
+.try{margin:26px 0 40px;padding:20px 22px 22px;background:var(--paper);border-radius:8px}
+.app{border:1px solid var(--ink);border-radius:10px;padding:4px 18px 26px;margin:0 0 20px;position:relative}
+.no{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.5em;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--gothic);font-size:.72em;font-weight:700;vertical-align:.12em}
+.apph{margin:16px 0 2px}
+.apps{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
+.flowto{margin:-26px 0 14px;text-align:center;font-size:12.5px;color:var(--soft);letter-spacing:.06em}
+.flowto::before{content:"";display:block;width:1px;height:22px;background:var(--brass);margin:0 auto 4px}
+.flowto::after{content:"";display:block;width:10px;height:10px;margin:6px auto 0;background:var(--brass);clip-path:polygon(0 0,100% 0,50% 100%)}
+#said:empty{display:none}
+#said{margin-top:16px;padding:14px 16px;background:#fff;border-left:3px solid var(--brass);border-radius:0 6px 6px 0;font-size:14px;min-height:0}
+#said .msg{margin:0;color:var(--ink);font-size:14px;max-width:none}
+.delta{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.delta li{font-size:13.5px;line-height:1.6}
+.delta span{display:block;color:var(--soft);font-size:12.5px}
+.delta s,.delta i{margin-right:8px}
+.delta s{color:var(--soft);text-decoration:none}
+.delta b{font-family:var(--mincho);font-size:17px}
+.delta i{font-style:normal;color:var(--brass)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--soft)}
+.chips button{min-height:34px;padding:2px 14px;border:1px solid var(--ink);border-radius:999px;font-size:13px;color:var(--ink);background:#fff}
+nav a.upd{position:relative;color:var(--ink)}
+nav a.upd::after{content:"";position:absolute;top:8px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--brass)}
+@media (max-width:560px){.app{padding:4px 12px 20px;margin-left:-8px;margin-right:-8px}}
 .try h2{margin:0 0 4px}
 .try p{margin:0;font-size:13.5px;color:var(--soft);max-width:44em}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .acts button{min-height:44px;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
 .acts button:disabled{background:none;color:var(--soft);border:1px solid #C9CEC9;cursor:default}
+.acts button:disabled::before{content:"済　";color:var(--brass);font-weight:700}
 .acts button.reset{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.4em;padding:8px 10px}
 #said{margin-top:12px;font-size:14px;color:var(--ink);min-height:1.8em}
 #said b{font-family:var(--mincho);font-size:16px}
 .kpi.chg{box-shadow:inset 0 3px 0 var(--brass)}
-.day{font-size:12.5px;color:var(--soft);margin:-14px 0 22px}
+.day{font-size:12.5px;color:var(--soft);margin:-12px 0 22px}
 .end{margin:56px 0 0;padding:26px 0 64px;border-top:1px solid var(--ink)}
 .end h2{margin:0 0 8px}
 .end p{margin:0 0 6px;max-width:42em}
@@ -164,23 +189,9 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <h1 class="ttl">事務を、<wbr>ひとつの台帳で</h1>
 <p class="intro">小さな事業や団体の、事務のための道具です。下の画面は、そのままさわれます。相手先も数字も、すべて架空のものです。</p>
 
-<div class="why">
-  <div>
-    <h2>なんのための道具か</h2>
-    <p>相談の一覧、見積書と請求書、入金の確認、領収書、帳簿、出退勤の記録、これからの予定。ひとりや数人の事業では、これらが別々の表やソフトに散らばり、同じことを何度も書き写すことになります。</p>
-    <p>この台帳は、それを一か所にまとめ、つくる仕事や人に会う仕事に時間を返すためのものです。</p>
-  </div>
-  <dl>
-    <div><dt>一度書けば、ぜんぶに届く</dt><dd>請求書を出すと、案件の状態、売上、未入金、月ごとのグラフが同時に変わります。書き写しがないので、表どうしの数字が食い違いません。</dd></div>
-    <div><dt>抜けや遅れを、台帳のほうから知らせる</dt><dd>入金の期限、返事のない見積もり、証憑のない記録。開くたびに確かめて、気にかけることだけを並べます。</dd></div>
-    <div><dt>仕事のほうに、道具を合わせる</dt><dd>既製の会計ソフトや管理ソフトは、項目や手順が決まっています。この台帳は、その事業の流れと言葉に合わせて、項目も画面も一からつくります。</dd></div>
-    <div><dt>決算のもとになる数字が、いつでも見える</dt><dd>帳簿は複式簿記の形で残り、科目ごとの合計までつながります。年度の終わりに、まとめて思い出す作業がなくなります。</dd></div>
-  </dl>
-</div>
-
 <div class="try">
-  <h2>動かしてみる</h2>
-  <p>実際には、相談フォームや見積書・請求書の発行に合わせて、書き写さずに記録が入ります。ここでは、ボタンで同じことを起こせます。</p>
+  <h2><span class="no">1</span>出来事を起こす</h2>
+  <p>ボタンを一つ押してみてください。何が変わったかを、すぐ下にお見せします。実際には、相談フォームや請求書の発行に合わせて、書き写さずに記録が入ります。</p>
   <div class="acts" id="acts">
     <button type="button" data-act="soudan">新しい相談が届く</button>
     <button type="button" data-act="seikyu">請求書を出す</button>
@@ -189,9 +200,13 @@ h3.sub{margin:26px 0 8px;font-size:15px}
     <button type="button" data-act="taikin">退勤の抜けを直す</button>
     <button type="button" class="reset" data-act="reset">はじめに戻す</button>
   </div>
-  <p id="said" role="status"></p>
+  <div id="said" role="status"></div>
 </div>
 
+<p class="flowto" aria-hidden="true">台帳に、そのまま反映されます</p>
+<div class="app">
+<h2 class="apph"><span class="no">2</span>台帳を見る</h2>
+<p class="apps">見たい画面を選べます。印のついた画面が、いま変わった所です。</p>
 <nav aria-label="表示の切り替え">
   <a href="#dashboard">全体</a><a href="#plan">歩みと予定</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
 </nav>
@@ -229,6 +244,22 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <section id="v-people" hidden><h2 style="margin-top:0">出退勤の記録 <span class="opt">追加できるもの</span></h2><p class="lead">だれが、いつ働いたかを、1日1行で残します。月ごとの合計は、書き写さずに出ます。記録と集計までの道具で、給与の計算や社会保険の手続きは含みません。</p><h3 class="sub">6月の合計</h3><div class="tbl" id="t-psum"></div><h3 class="sub">日ごとの記録</h3><div class="tbl" id="t-people"></div></section>
 <section id="v-kessan" hidden><h2 style="margin-top:0">決算の見込み</h2><p class="lead">科目ごとの合計です。個人事業の青色申告を例にしています。決算書に入れる数字のもとになるもので、税額の計算や申告そのものは含みません。</p><div class="tbl" id="t-kessan"></div></section>
 <section id="v-check" hidden><h2 style="margin-top:0">点検</h2><p class="lead">開くたびに、記録どうしのつじつまを確かめます。</p><ul class="todo" id="t-check"></ul></section>
+
+</div>
+
+<div class="why">
+  <div>
+    <h2>なんのための道具か</h2>
+    <p>相談の一覧、見積書と請求書、入金の確認、領収書、帳簿、出退勤の記録、これからの予定。ひとりや数人の事業では、これらが別々の表やソフトに散らばり、同じことを何度も書き写すことになります。</p>
+    <p>この台帳は、それを一か所にまとめ、つくる仕事や人に会う仕事に時間を返すためのものです。</p>
+  </div>
+  <dl>
+    <div><dt>一度書けば、ぜんぶに届く</dt><dd>請求書を出すと、案件の状態、売上、未入金、月ごとのグラフが同時に変わります。書き写しがないので、表どうしの数字が食い違いません。</dd></div>
+    <div><dt>抜けや遅れを、台帳のほうから知らせる</dt><dd>入金の期限、返事のない見積もり、証憑のない記録。開くたびに確かめて、気にかけることだけを並べます。</dd></div>
+    <div><dt>仕事のほうに、道具を合わせる</dt><dd>既製の会計ソフトや管理ソフトは、項目や手順が決まっています。この台帳は、その事業の流れと言葉に合わせて、項目も画面も一からつくります。</dd></div>
+    <div><dt>決算のもとになる数字が、いつでも見える</dt><dd>帳簿は複式簿記の形で残り、科目ごとの合計までつながります。年度の終わりに、まとめて思い出す作業がなくなります。</dd></div>
+  </dl>
+</div>
 
 <footer class="end">
   <h2>その事業のための一つを、つくります</h2>
@@ -445,10 +476,22 @@ function render(){
   renderTodo(ck,"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件、出退勤 "+S.shifts.length+" 行を確かめました）。");
   return c;
 }
+var NAMES={dashboard:"全体",plan:"歩みと予定",deals:"案件",books:"帳簿",receipts:"領収書",people:"出退勤",kessan:"決算の見込み",check:"点検"};
+var TOUCH={soudan:["deals","dashboard"],seikyu:["deals","books","plan","kessan","dashboard"],nyukin:["deals","books","dashboard"],ryoshu:["receipts","books","kessan","dashboard"],taikin:["people","dashboard"],answer:["receipts","books","kessan","dashboard"]};
+var LAB=[["sales","売上","円"],["exp","経費","円"],["urikake","まだ入金のない額","円"],["yokin","口座の残高","円"],["hours","働いた時間","時間"]];
+function tell(msg,act,before,after){
+  var s=$("said");s.textContent="";s.appendChild(el("p","msg",msg));
+  var ul=el("ul","delta");
+  LAB.forEach(function(l){if(before&&after&&before[l[0]]!==after[l[0]]){var li=el("li");li.appendChild(el("span","",l[1]));var f=l[2]==="円"?yen:hh;li.appendChild(el("s","",f(before[l[0]])+l[2]));li.appendChild(el("i","","→"));li.appendChild(el("b","",f(after[l[0]])+l[2]));ul.appendChild(li)}});
+  if(ul.children.length)s.appendChild(ul);
+  var t=TOUCH[act]||[],cur=(location.hash||"#dashboard").slice(1);
+  if(t.length){var c=el("div","chips");c.appendChild(el("span","","変わった画面を見る"));t.forEach(function(k){var b=el("button","",NAMES[k]);b.type="button";b.setAttribute("data-go",k);c.appendChild(b)});s.appendChild(c)}
+  document.querySelectorAll("nav a").forEach(function(a){var k=a.getAttribute("href").slice(1);if(t.indexOf(k)>=0&&k!==cur)a.classList.add("upd")});
+}
 function route(){
   var v=(location.hash||"#dashboard").slice(1);if(["dashboard","plan","deals","books","receipts","people","kessan","check"].indexOf(v)<0)v="dashboard";
   ["dashboard","plan","deals","books","receipts","people","kessan","check"].forEach(function(k){$("v-"+k).hidden=k!==v});
-  document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v){a.setAttribute("aria-current","page");a.classList.remove("upd")}else a.removeAttribute("aria-current")});
 }
 
 var ACC=[["普通預金","資産"],["売掛金","資産"],["開業費","資産"],["事業主借","負債・資本"],["売上高","収入"],["通信費","経費"],["消耗品費","経費"],["旅費交通費","経費"],["新聞図書費","経費"],["支払手数料","経費"],["会議費","経費"]].map(function(a){return {name:a[0],kind:a[1]}});
@@ -506,10 +549,10 @@ function mark(before,after){
 document.getElementById("acts").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b||b.disabled)return;
   var act=b.getAttribute("data-act"),said=document.getElementById("said");
-  if(act==="reset"){seed();render();document.querySelectorAll("#acts button").forEach(function(x){x.disabled=false});said.textContent="はじめの状態に戻しました。";return}
+  if(act==="reset"){seed();render();document.querySelectorAll("#acts button").forEach(function(x){x.disabled=false});document.querySelectorAll("nav a.upd").forEach(function(x){x.classList.remove("upd")});tell("はじめの状態に戻しました。","",null,null);return}
   var before=compute();
-  said.textContent=ACTS[act]();b.disabled=true;
-  var after=render();mark(before,after);
+  var msg=ACTS[act]();b.disabled=true;
+  var after=render();mark(before,after);tell(msg,act,before,after);
 });
 var vp=document.getElementById("v-plan");
 function task(node){var r=node.closest(".task");if(!r)return null;var id=Number(r.getAttribute("data-id"));for(var i=0;i<S.tasks.length;i++)if(S.tasks[i].id===id)return S.tasks[i];return null}
@@ -519,10 +562,11 @@ document.getElementById("p-add").addEventListener("submit",function(e){e.prevent
 document.getElementById("v-receipts").addEventListener("click",function(e){
   var b=e.target.closest(".ask2 button");if(!b)return;var id=Number(b.parentNode.getAttribute("data-id")),r=null;S.receipts.forEach(function(x){if(x.id===id)r=x});if(!r)return;
   var before=compute();
-  if(b.getAttribute("data-a")==="yes"){r.status="記帳済み";r.acc="会議費";jr([r.date,"打ち合わせの飲食",r.shop,"会議費","事業主借",r.amount,"20270617_喫茶店_1280円.jpg","ご本人の答えから"]);S.map.push([r.shop+"（打ち合わせ）","会議費"]);document.getElementById("said").textContent="お答えを受けて、帳簿に1行入りました。対応表にも足したので、次からはお尋ねしません。"}
-  else{r.status="記帳しない";document.getElementById("said").textContent="私用として、記帳しないことにしました。写しは残ります。"}
-  var after=render();mark(before,after);
+  if(b.getAttribute("data-a")==="yes"){r.status="記帳済み";r.acc="会議費";jr([r.date,"打ち合わせの飲食",r.shop,"会議費","事業主借",r.amount,"20270617_喫茶店_1280円.jpg","ご本人の答えから"]);S.map.push([r.shop+"（打ち合わせ）","会議費"]);var msg2="お答えを受けて、帳簿に1行入りました。対応表にも足したので、次からはお尋ねしません。"}
+  else{r.status="記帳しない";var msg2="私用として、記帳しないことにしました。写しは残ります。"}
+  var after=render();mark(before,after);tell(msg2,"answer",before,after);
 });
+document.getElementById("said").addEventListener("click",function(e){var g=e.target.getAttribute&&e.target.getAttribute("data-go");if(!g)return;location.hash="#"+g;var n=document.querySelector(".app");if(n)n.scrollIntoView({behavior:"smooth",block:"start"})});
 window.addEventListener("hashchange",route);
 seed();route();render();
 })();
