@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>案件と帳簿の台帳（見本）｜てこ</title>
+<title>事務をまとめる台帳（見本）｜てこ</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="てこ">
 <meta property="og:title" content="案件と帳簿の台帳（見本）｜てこ">
@@ -110,6 +110,49 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
 .end p{margin:0 0 6px;max-width:42em}
 .end .fine{font-size:12.5px;color:var(--soft);margin-top:18px}
 .end a{color:var(--ink);font-weight:700;text-underline-offset:.4em;text-decoration-thickness:1px}
+.opt{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--brass);border-radius:999px;color:var(--brass);font-size:12px;font-weight:400;font-family:var(--gothic,inherit);letter-spacing:.04em;vertical-align:middle}
+h3.sub{margin:26px 0 8px;font-size:15px}
+.ask2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ask2 button{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--ink);font-size:13px}.ask2 button:first-child{background:var(--ink);color:#fff}
+.qcard{background:var(--paper);border-left:3px solid var(--brass);padding:12px 14px;margin:0 0 16px;font-size:14px}.qcard b{display:block}.qcard p{margin:2px 0 4px;color:var(--warn);font-size:13.5px}
+.tolink{margin:6px 0 26px;font-size:13.5px}.tolink a{color:var(--ink);text-underline-offset:.4em}
+#d-pos p{font-size:15px}
+.pos{margin:6px 0 4px}
+.pos .rail{position:relative;height:10px;background:var(--paper);margin:34px 0 8px}
+.pos .rail i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.pos .rail b{position:absolute;top:-30px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.pos .rail b::after{content:"";position:absolute;left:50%;top:20px;margin-left:-6px;width:12px;height:12px;background:var(--brass);clip-path:polygon(50% 100%,0 0,100% 0)}
+.pos .ends{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--soft);white-space:pre-line}
+.pos .ends span:last-child{text-align:right}
+.pos p{margin:10px 0 0;font-family:var(--mincho);font-size:17px}
+.bars.wide .bar{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:6px}
+.bars.wide .bar span{display:flex;justify-content:space-between;gap:10px}
+.bars.wide .bar span em{color:var(--soft)}
+.miles{list-style:none;margin:0;padding:0 0 0 8px}
+.miles li{position:relative;padding:0 0 14px 22px;border-left:1px solid var(--line);font-size:14px}
+.miles li:last-child{border-left-color:transparent;padding-bottom:0}
+.miles li::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--soft)}
+.miles li.done::before{background:var(--ink);border-color:var(--ink)}
+.miles li.now{padding-bottom:14px;color:var(--brass);font-weight:700;font-size:12.5px}
+.miles li.now::before{border-radius:0;border:0;background:var(--brass);clip-path:polygon(0 0,100% 50%,0 100%);left:-3px}
+.miles small{display:block;color:var(--soft);font-size:12.5px;font-weight:400}
+.grp{margin:14px 0 4px;font-size:12.5px;color:var(--soft)}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.task .t{min-width:0}
+.task.done .t{color:var(--soft);text-decoration:line-through}
+.task.late .t::after{content:"期日を過ぎています";display:inline-block;margin-left:8px;font-size:12px;color:var(--warn)}
+.task .d{grid-column:2;display:flex;gap:10px;align-items:center}
+.task input[type=date],.addt input{font:inherit;font-size:13.5px;color:var(--ink);border:1px solid #C9CEC9;border-radius:6px;padding:5px 8px;background:#fff;min-height:36px}
+.task .rm{font-size:12.5px;color:var(--soft);text-decoration:underline;text-underline-offset:.3em;min-height:36px}
+.addt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:14px}
+.addt input[type=text]{min-width:0}
+.addt button{min-height:36px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px}
+@media (max-width:480px){.addt{grid-template-columns:minmax(0,1fr) auto}.addt input[type=text]{grid-column:1 / -1}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:10px 0 16px}
+.plans>div{border-top:1px solid var(--ink);padding-top:12px}
+.plans h3{margin:0 0 4px;font-size:15px}
+.plans h3 b{font-family:var(--mincho);font-size:26px;font-weight:500;margin:0 2px}
+.plans p{font-size:14px;color:var(--soft);margin:0}
 </style>
 </head>
 <body>
@@ -118,13 +161,13 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
   <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
   <span class="tag">見本</span>
 </header>
-<h1 class="ttl">案件と帳簿を、<wbr>ひとつの台帳で</h1>
+<h1 class="ttl">事務を、<wbr>ひとつの台帳で</h1>
 <p class="intro">小さな事業や団体の、事務のための道具です。下の画面は、そのままさわれます。相手先も数字も、すべて架空のものです。</p>
 
 <div class="why">
   <div>
     <h2>なんのための道具か</h2>
-    <p>相談の一覧、見積書と請求書、入金の確認、領収書、帳簿。ひとりや数人の事業では、これらが別々の表やソフトに散らばり、同じことを何度も書き写すことになります。</p>
+    <p>相談の一覧、見積書と請求書、入金の確認、領収書、帳簿、出退勤の記録、これからの予定。ひとりや数人の事業では、これらが別々の表やソフトに散らばり、同じことを何度も書き写すことになります。</p>
     <p>この台帳は、それを一か所にまとめ、つくる仕事や人に会う仕事に時間を返すためのものです。</p>
   </div>
   <dl>
@@ -142,18 +185,21 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
     <button type="button" data-act="soudan">新しい相談が届く</button>
     <button type="button" data-act="seikyu">請求書を出す</button>
     <button type="button" data-act="nyukin">入金を確かめる</button>
-    <button type="button" data-act="ryoshu">領収書を入れる</button>
+    <button type="button" data-act="ryoshu">領収書を送る</button>
+    <button type="button" data-act="taikin">退勤の抜けを直す</button>
     <button type="button" class="reset" data-act="reset">はじめに戻す</button>
   </div>
   <p id="said" role="status"></p>
 </div>
 
 <nav aria-label="表示の切り替え">
-  <a href="#dashboard">全体</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
+  <a href="#dashboard">全体</a><a href="#plan">歩みと予定</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
 </nav>
 <p class="day">2027年の記録　見本の日付は 2027年6月20日</p>
 
 <section id="v-dashboard">
+  <div class="pos" id="d-pos"></div>
+  <p class="tolink"><a href="#plan">歩みと予定を見る</a></p>
   <div class="kpis" id="kpis"></div>
   <h2>案件の流れ</h2>
   <div class="flow" id="flow"></div>
@@ -171,15 +217,31 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
   <h2>いま気にかけること</h2>
   <ul class="todo" id="todo"></ul>
 </section>
+<section id="v-plan" hidden><h2 style="margin-top:0">歩みと予定 <span class="opt">追加できるもの</span></h2><p class="lead">始めた日から目ざす日までの、いまの位置を見るための画面です。数字は帳簿と案件から出るので、書き写しません。期日は、その場で直せます。追い立てるためではなく、進み具合を忘れないための道具です。</p>
+<div class="pos" id="p-pos"></div>
+<h3 class="sub">数字で見る、いまの位置</h3><div class="bars wide" id="p-nums"></div>
+<h3 class="sub">節目</h3><ul class="miles" id="p-miles"></ul>
+<h3 class="sub">これからの予定</h3><div id="p-tasks"></div>
+<form class="addt" id="p-add"><input type="text" name="t" placeholder="予定を足す" aria-label="予定の内容" maxlength="40" required><input type="date" name="d" aria-label="期日" required><button type="submit">足す</button></form></section>
 <section id="v-deals" hidden><h2 style="margin-top:0">案件</h2><p class="lead">相談から入金までを、1件1行で追います。相談フォームや、見積書・請求書の発行とつながります。</p><div class="tbl" id="t-deals"></div></section>
 <section id="v-books" hidden><h2 style="margin-top:0">帳簿（仕訳）</h2><p class="lead">領収書や入金の記録を、複式簿記の形で1行ずつ残します。どの科目に入れたか、その理由もメモに残ります。</p><div class="tbl" id="t-books"></div></section>
+<section id="v-receipts" hidden><h2 style="margin-top:0">領収書を送る <span class="opt">追加できるもの</span></h2><p class="lead">スマホで撮って送ると、写しが保存され、読み取って帳簿に入ります。読めないもの、私用と分けられないものは、記帳せずにお尋ねします。写しは記帳の控えです。紙の原本は、月ごとの封筒で保管します。</p><div id="q-rcp"></div><div class="tbl" id="t-rcp"></div><h3 class="sub">支払先と科目の対応表</h3><p class="lead">振り分けは、この表に従います。初めての支払先だけ、お尋ねします。</p><div class="tbl" id="t-map"></div></section>
+<section id="v-people" hidden><h2 style="margin-top:0">出退勤の記録 <span class="opt">追加できるもの</span></h2><p class="lead">だれが、いつ働いたかを、1日1行で残します。月ごとの合計は、書き写さずに出ます。記録と集計までの道具で、給与の計算や社会保険の手続きは含みません。</p><h3 class="sub">6月の合計</h3><div class="tbl" id="t-psum"></div><h3 class="sub">日ごとの記録</h3><div class="tbl" id="t-people"></div></section>
 <section id="v-kessan" hidden><h2 style="margin-top:0">決算の見込み</h2><p class="lead">科目ごとの合計です。個人事業の青色申告を例にしています。決算書に入れる数字のもとになるもので、税額の計算や申告そのものは含みません。</p><div class="tbl" id="t-kessan"></div></section>
 <section id="v-check" hidden><h2 style="margin-top:0">点検</h2><p class="lead">開くたびに、記録どうしのつじつまを確かめます。</p><ul class="todo" id="t-check"></ul></section>
 
 <footer class="end">
   <h2>その事業のための一つを、つくります</h2>
-  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。会員の名簿、助成金や寄付の管理、予約や在庫など、扱うものが変わっても、考え方は同じです。</p>
-  <p><a href="/#contact">相談する</a></p>
+  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。この見本の「歩みと予定」「出退勤」のように、名簿、予約、在庫、助成金や寄付の管理など、要るものを足していけます。</p>
+  <h2 style="margin-top:34px">基本と、追加できるもの</h2>
+  <div class="plans">
+    <div><h3>基本　<b>200,000</b>円</h3><p>案件、帳簿、決算の見込み、点検。項目と言葉を、その事業に合わせてつくります。</p></div>
+    <div><h3>追加　1つ <b>40,000</b>円から</h3><p>歩みと予定、出退勤の記録、名簿、予約、在庫、助成金や寄付の管理。要るものだけを選べます。</p></div>
+    <div><h3>領収書を送って記帳　<b>60,000</b>円と、月 <b>5,000</b>円</h3><p>受け取り口、対応表、確かめの画面、会計ソフトに取り込める形での書き出し。月々の読み取りは、30件までです。</p></div>
+  </div>
+  <p>税は、決算や報告のもとになる数字まで。税の判断と申告は、ご本人または税理士が行います。消費税の申告が要る方は、ご相談ください。</p>
+  <p>料金は、つくる内容で決まります。使う人数では変わりません。納めたあとの直しと保守は、年単位でお引き受けします（年60,000円が目安です）。</p>
+  <p><a href="/#contact">相談する</a>　<a href="/ryokin/">料金の目安</a></p>
   <p class="fine">この見本の相手先、金額、日付は、すべて架空のものです。ボタンで起こした変化はこの画面の中だけのもので、どこにも送りません。画面を閉じると、はじめの状態に戻ります。</p>
 </footer>
 </div>
@@ -188,7 +250,7 @@ h1.ttl{word-break:keep-all;font-size:clamp(26px,4.4vw,36px);line-height:1.5;marg
 "use strict";
 var TODAY="2027-06-20";
 var STAGES=["相談","見積済","受注","制作中","納品済","請求済","入金済"];
-var S={deals:[],journal:[],accounts:[],state:{},ready:{deals:false,journal:false,meta:false},err:null};
+var S={deals:[],journal:[],shifts:[],miles:[],tasks:[],receipts:[],map:[],goal:{},accounts:[],state:{},ready:{deals:false,journal:false,meta:false},err:null};
 var $=function(id){return document.getElementById(id)};
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function yen(n){n=Math.round(Number(n)||0);return (n<0?"−":"")+Math.abs(n).toLocaleString("ja-JP")}
@@ -213,8 +275,12 @@ function compute(){
     if(r.dr==="開業費")kaigyo+=a;
   });
   var bal=function(name){var t=0;S.journal.forEach(function(r){if(ymd(r.date)&&ymd(r.date).slice(0,4)<=String(year())){if(r.dr===name)t+=num(r.amount);if(r.cr===name)t-=num(r.amount)}});return t};
-  return {sales:sales,exp:exp,kaigyo:kaigyo,byAcc:byAcc,month:month,urikake:bal("売掛金"),yokin:bal("普通預金"),count:j.length};
+  var hours=0;S.shifts.forEach(function(r){if(ymd(r.date).slice(0,7)===TODAY.slice(0,7))hours+=hrs(r)});
+  return {sales:sales,exp:exp,kaigyo:kaigyo,byAcc:byAcc,month:month,urikake:bal("売掛金"),yokin:bal("普通預金"),count:j.length,hours:hours};
 }
+function mins(t){var m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?Number(m[1])*60+Number(m[2]):null}
+function hrs(r){var a=mins(r.in),b=mins(r.out);if(a==null||b==null||b<=a)return 0;return Math.max(0,b-a-num(r.rest))/60}
+function hh(n){return (Math.round(n*10)/10).toLocaleString("ja-JP",{minimumFractionDigits:1})}
 function checks(){
   var out=[],t=today(),names=S.accounts.map(function(a){return a.name});
   S.journal.forEach(function(r){
@@ -235,6 +301,11 @@ function checks(){
     if(d.status==="見積済"&&ymd(d.received)){var days=(new Date(t)-new Date(d.received))/864e5;if(days>30)out.push({bad:true,text:"案件："+lab+" は、見積もりから30日以上たっています。"})}
     if((d.status==="受注"||d.status==="制作中")&&ymd(d.due)&&d.due<t)out.push({bad:true,text:"案件："+lab+" の納期（"+d.due+"）を過ぎています。"});
   });
+  S.receipts.forEach(function(r){if(r.status==="問い")out.push({bad:true,text:"領収書："+r.shop+" "+yen(r.amount)+"円 に、確かめが要ります。"})});
+  S.tasks.forEach(function(k){if(!k.done&&ymd(k.due)&&k.due<t)out.push({bad:true,text:"予定：「"+k.title+"」の期日（"+k.due+"）を過ぎています。"})});
+  S.shifts.forEach(function(r){
+    if(r.in&&!r.out&&ymd(r.date)<t)out.push({bad:true,text:"出退勤："+r.date+" "+r.name+" の退勤の記録がありません。"});
+  });
   return out;
 }
 
@@ -242,6 +313,7 @@ function renderKpis(c){
   var k=$("kpis");k.textContent="";
   var items=[["売上（請求した額）",yen(c.sales),"円","main"],["経費",yen(c.exp),"円",""],["差し引き",yen(c.sales-c.exp),"円　青色申告の控除前",""],["まだ入金のない額",yen(c.urikake),"円",""],["口座の残高",yen(c.yokin),"円　帳簿上",""]];
   if(c.kaigyo>0)items.push(["開業までの準備の費用",yen(c.kaigyo),"円　開業費",""]);
+  items.push(["6月に働いた時間（手伝いの2人）",hh(c.hours),"時間　出退勤の記録から","hrs"]);
   items.forEach(function(i){var d=el("div","kpi "+i[3]);d.appendChild(el("span","",i[0]));d.appendChild(el("b","",i[1]));d.appendChild(el("small","",i[2]));k.appendChild(d)});
 }
 function renderFlow(){
@@ -301,6 +373,54 @@ function renderBooks(){
     return {cells:[r.date,r.desc,r.party,r.dr,r.cr,yen(r.amount),r.voucher,r.memo]}});
   table("t-books",[["日付","s"],["内容","w"],["相手先","s"],["借方","s"],["貸方","s"],["金額","n"],["証憑","w"],["メモ","w"]],rows,year()+"年の記録は、まだありません。");
 }
+function jp(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?m[1]+"年"+Number(m[2])+"月"+Number(m[3])+"日":""}
+function delivered(){return S.deals.filter(function(d){return ["納品済","請求済","入金済"].indexOf(d.status)>=0}).length}
+function renderPlan(c){
+  var g=S.goal,a=new Date(g.start),z=new Date(g.end),n=new Date(TODAY),pct=Math.max(0,Math.min(100,(n-a)/(z-a)*100));
+["d-pos","p-pos"].forEach(function(pid){
+    var box=$(pid);box.textContent="";
+    var rail=el("div","rail"),fill=el("i"),mk=el("b","","いま");fill.style.width=pct+"%";mk.style.left=Math.max(6,Math.min(94,pct))+"%";rail.appendChild(fill);rail.appendChild(mk);box.appendChild(rail);
+    var ends=el("div","ends");ends.appendChild(el("span","",g.from+"\n"+jp(g.start)));ends.appendChild(el("span","",g.to+"\n"+jp(g.end)));box.appendChild(ends);
+    var left=Math.round((z-n)/864e5/30.4);box.appendChild(el("p","","道のりの "+Math.round(pct)+"％ まで来ました。目ざす日まで、あと "+left+" か月ほどです。"));
+  });
+  var nums=$("p-nums");nums.textContent="";
+  [["今年の売上",c.sales,g.sales,"円"],["納めた仕事",delivered(),g.works,"件"]].forEach(function(r){
+    var w=el("div","bar"),sp=el("span","",r[0]);sp.appendChild(el("em","",(r[3]==="円"?yen(r[1]):r[1])+r[3]+" ／ 目標 "+(r[3]==="円"?yen(r[2]):r[2])+r[3]));w.appendChild(sp);
+    var d=el("div"),i=el("i");i.style.width=Math.max(2,Math.min(100,r[1]/r[2]*100))+"%";d.appendChild(i);w.appendChild(d);nums.appendChild(w)});
+  var ml=$("p-miles");ml.textContent="";var put=false;
+  S.miles.forEach(function(m){
+    if(!put&&m.date>TODAY){ml.appendChild(el("li","now","いま（"+jp(TODAY)+"）"));put=true}
+    var li=el("li",m.done?"done":"",m.title);li.appendChild(el("small","",jp(m.date)+(m.done?"　済":"")));ml.appendChild(li)});
+  var tk=$("p-tasks");tk.textContent="";
+  var open=S.tasks.filter(function(k){return !k.done}).sort(function(x,y){return String(x.due).localeCompare(String(y.due))}),done=S.tasks.filter(function(k){return k.done});
+  var lim=new Date(n.getTime()+60*864e5).toISOString().slice(0,10);
+  function row(k){
+    var r=el("div","task"+(k.done?" done":"")+(!k.done&&k.due<TODAY?" late":""));r.setAttribute("data-id",k.id);
+    var cb=el("input");cb.type="checkbox";cb.checked=!!k.done;cb.setAttribute("aria-label","「"+k.title+"」を済ませた");r.appendChild(cb);r.appendChild(el("span","t",k.title));
+    var d=el("div","d"),di=el("input");di.type="date";di.value=k.due;di.setAttribute("aria-label","「"+k.title+"」の期日");d.appendChild(di);var rm=el("button","rm","消す");rm.type="button";d.appendChild(rm);r.appendChild(d);return r}
+  function group(name,list){if(!list.length)return;tk.appendChild(el("p","grp",name));list.forEach(function(k){tk.appendChild(row(k))})}
+  group("直近（60日のうち）",open.filter(function(k){return k.due<=lim}));
+  group("その先",open.filter(function(k){return k.due>lim}));
+  group("済ませたもの",done);
+  if(!S.tasks.length)tk.appendChild(el("p","empty","予定は、まだありません。"));
+}
+function renderRcp(){
+  var q=$("q-rcp");q.textContent="";
+  S.receipts.filter(function(r){return r.status==="問い"}).forEach(function(r){
+    var c=el("div","qcard");c.appendChild(el("b","",r.date+"　"+r.shop+"　"+yen(r.amount)+"円"));c.appendChild(el("p","",r.q));
+    var bx=el("div","ask2");bx.setAttribute("data-id",r.id);var y=el("button","","打ち合わせ（会議費）");y.type="button";y.setAttribute("data-a","yes");var n=el("button","","私用（記帳しない）");n.type="button";n.setAttribute("data-a","no");bx.appendChild(y);bx.appendChild(n);c.appendChild(bx);q.appendChild(c)});
+  var rows=S.receipts.slice().sort(function(a,z){return String(z.date).localeCompare(String(a.date))}).map(function(r){
+    return {cells:[r.date,r.shop,yen(r.amount),r.acc||"—",r.status==="問い"?"お尋ね中":r.status]}});
+  table("t-rcp",[["日付","s"],["支払先","s"],["金額","n"],["科目","s"],["状態","s"]],rows,"領収書は、まだありません。");
+  table("t-map",[["支払先","s"],["科目","s"]],S.map.map(function(m){return {cells:[m[0],m[1]]}}),"");
+}
+function renderPeople(){
+  var by={},order=[];
+  S.shifts.forEach(function(r){if(!by[r.name]){by[r.name]={d:0,h:0,miss:0};order.push(r.name)}var h=hrs(r);if(h>0){by[r.name].d++;by[r.name].h+=h}else by[r.name].miss++});
+  table("t-psum",[["名前","s"],["働いた日","n"],["時間の合計","n"],["記録の抜け","n"]],order.map(function(n){return {cells:[n,by[n].d+"日",hh(by[n].h)+"時間",by[n].miss?by[n].miss+"件":"なし"]}}),"記録は、まだありません。");
+  var rows=S.shifts.slice().sort(function(a,z){return String(z.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(z.name))}).map(function(r){var h=hrs(r);return {cells:[r.date,r.name,r.in,r.out||"—",num(r.rest)?num(r.rest)+"分":"なし",h?hh(h):"—",r.memo]}});
+  table("t-people",[["日付","s"],["名前","s"],["出勤","s"],["退勤","s"],["休憩","s"],["時間","n"],["メモ","w"]],rows,"記録は、まだありません。");
+}
 function renderKessan(c){
   var rows=[];
   rows.push({cls:"grp",cells:["収入"],span:2});
@@ -321,17 +441,17 @@ function render(){
   var c=compute(),ck=checks();
   renderKpis(c);renderFlow();renderChart(c);renderBars(c);
   renderTodo(ck.slice(0,8),"todo","いま、急いで対応することはありません。");
-  renderDeals();renderBooks();renderKessan(c);
-  renderTodo(ck,"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件を確かめました）。");
+  renderDeals();renderBooks();renderRcp();renderPeople();renderPlan(c);renderKessan(c);
+  renderTodo(ck,"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件、出退勤 "+S.shifts.length+" 行を確かめました）。");
   return c;
 }
 function route(){
-  var v=(location.hash||"#dashboard").slice(1);if(["dashboard","deals","books","kessan","check"].indexOf(v)<0)v="dashboard";
-  ["dashboard","deals","books","kessan","check"].forEach(function(k){$("v-"+k).hidden=k!==v});
+  var v=(location.hash||"#dashboard").slice(1);if(["dashboard","plan","deals","books","receipts","people","kessan","check"].indexOf(v)<0)v="dashboard";
+  ["dashboard","plan","deals","books","receipts","people","kessan","check"].forEach(function(k){$("v-"+k).hidden=k!==v});
   document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
 
-var ACC=[["普通預金","資産"],["売掛金","資産"],["開業費","資産"],["事業主借","負債・資本"],["売上高","収入"],["通信費","経費"],["消耗品費","経費"],["旅費交通費","経費"],["新聞図書費","経費"],["支払手数料","経費"]].map(function(a){return {name:a[0],kind:a[1]}});
+var ACC=[["普通預金","資産"],["売掛金","資産"],["開業費","資産"],["事業主借","負債・資本"],["売上高","収入"],["通信費","経費"],["消耗品費","経費"],["旅費交通費","経費"],["新聞図書費","経費"],["支払手数料","経費"],["会議費","経費"]].map(function(a){return {name:a[0],kind:a[1]}});
 function seed(){
   S.accounts=ACC;
   S.deals=[
@@ -360,6 +480,14 @@ function seed(){
   ];
   for(var m=1;m<=6;m++){var mm=String(m).padStart(2,"0");J.push(["2027-"+mm+"-27","サーバーと通信の利用料 "+m+"月分","通信会社","通信費","普通預金",4800,"2027"+mm+"27_利用料_4800円.pdf",""])}
   S.journal=J.map(function(r){return {date:r[0],desc:r[1],party:r[2],dr:r[3],cr:r[4],amount:r[5],voucher:r[6],memo:r[7]}});
+  S.goal={start:"2027-01-10",from:"開業",end:"2029-03-31",to:"この仕事を本業に",sales:1000000,works:8};
+  S.miles=[{date:"2027-01-10",title:"開業する",done:true},{date:"2027-02-26",title:"はじめての納品",done:true},{date:"2027-05-20",title:"納めた仕事が4件に",done:true},{date:"2027-09-30",title:"事例を3つ、紹介できるようにする"},{date:"2027-12-31",title:"1年目の売上 100万円"},{date:"2028-06-30",title:"続けてお預かりする先を5件に"},{date:"2029-03-31",title:"この仕事を本業にする"}];
+  S.tasks=[{id:1,title:"見本を一つ足す",due:"2027-06-15"},{id:2,title:"G学童クラブと30分の相談",due:"2027-06-24"},{id:3,title:"D協同組合の入金を確かめる",due:"2027-06-30"},{id:4,title:"E工務店へ納品する",due:"2027-07-10"},{id:5,title:"事例の紹介ページをつくる",due:"2027-09-30"},{id:6,title:"料金を見直す",due:"2027-12-20"},{id:7,title:"確定申告の準備",due:"2028-02-15"}];
+  S.map=[["通信会社","通信費"],["鉄道","旅費交通費"],["文具の店","消耗品費"],["家電の店","消耗品費"],["印刷の店","消耗品費"],["書店","新聞図書費"],["銀行","支払手数料"]];
+  S.receipts=[{id:1,date:"2027-02-14",shop:"書店",amount:9600,acc:"新聞図書費",status:"記帳済み"},{id:2,date:"2027-03-10",shop:"家電の店",amount:18400,acc:"消耗品費",status:"記帳済み"},{id:3,date:"2027-04-05",shop:"文具の店",amount:13600,acc:"消耗品費",status:"記帳済み"},{id:4,date:"2027-05-14",shop:"鉄道",amount:6800,acc:"旅費交通費",status:"記帳済み"},{id:5,date:"2027-06-17",shop:"喫茶店",amount:1280,acc:"",status:"問い",q:"初めての支払先です。打ち合わせの費用ですか、私用ですか。"}];
+  S.shifts=[];
+  [2,4,7,9,11,14,16,18].forEach(function(d){S.shifts.push({date:"2027-06-"+String(d).padStart(2,"0"),name:"Iさん（事務）",in:"09:30",out:"15:30",rest:60,memo:""})});
+  [1,3,8,10,15,17,18].forEach(function(d){S.shifts.push({date:"2027-06-"+String(d).padStart(2,"0"),name:"Jさん（制作の手伝い）",in:"13:00",out:d===18?"":"17:30",rest:0,memo:d===18?"退勤の記録がない":""})});
 }
 function deal(no){for(var i=0;i<S.deals.length;i++)if(S.deals[i].no===no)return S.deals[i]}
 function jr(a){S.journal.push({date:a[0],desc:a[1],party:a[2],dr:a[3],cr:a[4],amount:a[5],voucher:a[6],memo:a[7]||""})}
@@ -367,11 +495,12 @@ var ACTS={
   soudan:function(){S.deals.push({no:"2027-008",client:"H介護事業所",title:"夜勤の手順を、働く人の言葉で",status:"相談",amount:0,received:TODAY,referrer:"サイトの相談フォーム",check:"",quoteNo:"",due:"",invoiceNo:"",payBy:"",paidDate:"",memo:"フォームから届いた内容を、そのまま登録"});return "相談フォームに届いた内容が、案件の一覧に1行で入りました。「案件の流れ」の相談が1件ふえています。"},
   seikyu:function(){var d=deal("2027-005");d.status="請求済";d.invoiceNo="I-2027-005";d.payBy="2027-07-31";jr([TODAY,"くらしのしおり 納品・請求","E工務店","売掛金","売上高",150000,"I-2027-005 請求書","納品の日に計上"]);return "E工務店への請求書を出しました。案件は「請求済」に移り、帳簿に1行、売上と未入金に15万円が入りました。"},
   nyukin:function(){var d=deal("2027-003");d.status="入金済";d.paidDate=TODAY;d.paidAmount=120000;jr([TODAY,"入金","D協同組合","普通預金","売掛金",120000,"通帳の明細 6月"]);return "D協同組合からの入金を確かめました。案件は「入金済」に移り、未入金が12万円へり、口座の残高がふえました。"},
-  ryoshu:function(){jr([TODAY,"見本の印刷代","印刷の店","消耗品費","普通預金",6800,"20270620_印刷代_6800円.pdf","領収書の内容から科目を判断"]);return "領収書を1枚入れました。科目を決めて帳簿に1行入り、経費と内訳、口座の残高が変わりました。"}
+  taikin:function(){S.shifts.forEach(function(r){if(r.date==="2027-06-18"&&!r.out){r.out="17:30";r.memo="本人に確かめて、あとから記録"}});return "Jさんの6月18日の退勤を入れました。「いま気にかけること」が一つ減り、6月に働いた時間の合計が変わりました。"},
+  ryoshu:function(){jr([TODAY,"見本の印刷代","印刷の店","消耗品費","普通預金",6800,"20270620_印刷代_6800円.pdf","支払先と科目の対応表から"]);S.receipts.push({id:9,date:TODAY,shop:"印刷の店",amount:6800,acc:"消耗品費",status:"記帳済み"});return "領収書を1枚、スマホから送りました。対応表にある支払先なので、そのまま帳簿に1行入り、経費と内訳、口座の残高が変わりました。"}
 };
-var KEYS=["sales","exp","urikake","yokin"];
+var KEYS=["sales","exp","urikake","yokin","hours"];
 function mark(before,after){
-  var ks=document.querySelectorAll("#kpis .kpi"),idx={sales:[0,2],exp:[1,2],urikake:[3],yokin:[4]};
+  var ks=document.querySelectorAll("#kpis .kpi"),idx={sales:[0,2],exp:[1,2],urikake:[3],yokin:[4],hours:[document.querySelectorAll("#kpis .kpi").length-1]};
   KEYS.forEach(function(k){if(before[k]!==after[k])idx[k].forEach(function(i){if(ks[i])ks[i].classList.add("chg")})});
 }
 document.getElementById("acts").addEventListener("click",function(e){
@@ -380,6 +509,18 @@ document.getElementById("acts").addEventListener("click",function(e){
   if(act==="reset"){seed();render();document.querySelectorAll("#acts button").forEach(function(x){x.disabled=false});said.textContent="はじめの状態に戻しました。";return}
   var before=compute();
   said.textContent=ACTS[act]();b.disabled=true;
+  var after=render();mark(before,after);
+});
+var vp=document.getElementById("v-plan");
+function task(node){var r=node.closest(".task");if(!r)return null;var id=Number(r.getAttribute("data-id"));for(var i=0;i<S.tasks.length;i++)if(S.tasks[i].id===id)return S.tasks[i];return null}
+vp.addEventListener("change",function(e){var k=task(e.target);if(!k)return;if(e.target.type==="checkbox")k.done=e.target.checked;else if(e.target.type==="date"&&ymd(e.target.value))k.due=e.target.value;render()});
+vp.addEventListener("click",function(e){if(!e.target.classList.contains("rm"))return;var k=task(e.target);if(!k)return;S.tasks.splice(S.tasks.indexOf(k),1);render()});
+document.getElementById("p-add").addEventListener("submit",function(e){e.preventDefault();var f=e.target,t=f.t.value.trim(),d=f.d.value;if(!t||!ymd(d))return;var id=S.tasks.reduce(function(m,k){return Math.max(m,k.id)},0)+1;S.tasks.push({id:id,title:t,due:d});f.reset();render()});
+document.getElementById("v-receipts").addEventListener("click",function(e){
+  var b=e.target.closest(".ask2 button");if(!b)return;var id=Number(b.parentNode.getAttribute("data-id")),r=null;S.receipts.forEach(function(x){if(x.id===id)r=x});if(!r)return;
+  var before=compute();
+  if(b.getAttribute("data-a")==="yes"){r.status="記帳済み";r.acc="会議費";jr([r.date,"打ち合わせの飲食",r.shop,"会議費","事業主借",r.amount,"20270617_喫茶店_1280円.jpg","ご本人の答えから"]);S.map.push([r.shop+"（打ち合わせ）","会議費"]);document.getElementById("said").textContent="お答えを受けて、帳簿に1行入りました。対応表にも足したので、次からはお尋ねしません。"}
+  else{r.status="記帳しない";document.getElementById("said").textContent="私用として、記帳しないことにしました。写しは残ります。"}
   var after=render();mark(before,after);
 });
 window.addEventListener("hashchange",route);

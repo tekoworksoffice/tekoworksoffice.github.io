@@ -20,161 +20,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261205r">
+<link rel="stylesheet" href="/assets/site.css?v=20261206">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"てこ","alternateName":"TEKO WORKS","url":"https://teko-works.jp/","email":"info@teko-works.jp","description":"母語とやさしい日本語で読めて聴ける資料や、仕事を助ける道具をつくります。","areaServed":"JP","founder":{"@type":"Person","name":"関 尚士"},"address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"東久留米市","addressCountry":"JP"}}</script>
 </head>
-<body>
-<header class="site-head">
+<body class="home">
+<header class="site-head v9">
   <a class="logo" href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ TEKO WORKS" width="194" height="68"></a>
-  <nav aria-label="サイト内">
-    <a href="#for">だれに、なにを</a>
-    <a href="#about">てこについて</a>
-    <a href="#can">できること</a>
-    <a href="#made">創ったもの</a>
-    <a class="keep" href="/ryokin/">料金</a>
-    <button type="button" class="ask" data-ask="">相談する</button>
-  </nav>
+  <nav class="pc" aria-label="サイト内"><a href="#works">できること</a><a href="#plan">料金</a><a href="/about/">てこについて</a><button type="button" class="ask" data-ask="">相談する</button></nav>
+  <details class="menu"><summary aria-label="メニュー"><span></span><span></span></summary><nav aria-label="サイト内"><a href="#works">できること</a><a href="#plan">料金と進め方</a><a href="#contact">相談する</a><a href="/about/">てこについて</a></nav></details>
 </header>
+<script>document.addEventListener('click',function(e){var m=document.querySelector('.menu');if(m&&m.open&&(e.target.closest('.menu nav a')||!e.target.closest('.menu')))m.open=false})</script>
 <main>
-  <section class="hero">
-    <svg class="lever" viewBox="0 0 120 104" role="img" aria-label="小さな力で、重いものが持ち上がるてこ"><g class="arm"><path d="M14 82 L106 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="100" cy="31" r="11" fill="currentColor"/></g><path class="pivot" d="M65 92 L78 63 L91 92 Z"/></svg>
-    <h1>人の力に、<br>てこを。</h1>
-    <p class="lead"><span>小さな力が、大きく働く仕組みをつくる。</span><span>伝わらなかったことを、伝わる形に。</span><span>手でやっていたことを、仕組みに。</span><span class="what">外国から来た人と働く職場、園や学校、小さな組織のために、伝えるための資料と、仕事を助ける道具をつくっています。</span></p>
-  </section>
-
-  <section id="for" class="block">
-    <h2>だれに、なにを</h2>
-    <div class="whom">
-      <a href="/multilingual/">
-        <h3>外国から来た人と働く会社、<br>受け入れを支える機関へ</h3>
-        <p>説明が伝わらない。案内や面談に、人手と時間がかかる。</p>
-        <p class="give">伝える、確かめる、記録する。その職場の困りごとに合わせて、道具をつくります。母語で読めて聴ける「しおり」や、面談を記録にまとめる道具は、その一例です。</p>
-        <span class="go">くわしく見る</span>
-      </a>
-      <a href="/family/">
-        <h3>外国から来た保護者がいる、<br>幼稚園・保育園・学校へ</h3>
-        <p>入園のしおりやお知らせを渡しても、読んでもらえているかわからない。</p>
-        <p class="give">園や学校の事情に合わせて、伝えるための道具をつくります。保護者の言葉で読めて聴ける「園のしおり」は、その一例です。</p>
-        <span class="go">くわしく見る</span>
-      </a>
-      <a href="#can">
-        <h3>手が足りない小さな組織、<br>これから始める人へ</h3>
-        <p>手作業に追われている。考えはあるのに、形になっていない。</p>
-        <p class="give">その仕事のためだけの道具やアプリ、名前やロゴ、ウェブサイトを、一からつくります。</p>
-        <span class="go">できることを見る</span>
-      </a>
+  <section id="top" class="hero ab">
+    <div class="say">
+      <h1><span>人に合わせた仕組みを、</span><span>小さな職場や園に。</span></h1>
+      <p class="what">多言語の案内から、仕事を助ける道具まで。現場のお話を伺い、その現場のための一つをつくります。</p>
+      <p class="st">既製の道具に人を合わせるのではなく、道具を人に合わせます。</p>
+      <p class="acts"><a class="button" href="#works">できることを見る</a><button type="button" class="button ghost" data-ask="">相談する</button></p>
+      <p class="motto">人の力に、てこを。</p>
     </div>
-    <p class="whom-note">ここに挙げたものは、これまでに形にした例です。決まった商品を当てはめるのではなく、困りごとを伺い、その目的に合う道具を考えるところから始めます。</p>
+    <a class="stage" href="/multilingual/" aria-label="職場のしおりの見本にさわる">
+      <span class="shot"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280"><img src="/assets/sample-phone-vi.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"><img src="/assets/sample-phone-ne.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span>
+      <span class="langs"><i>やさしい日本語</i><i lang="vi">Tiếng Việt</i><i lang="ne">नेपाली</i></span>
+      <span class="cap"><b>職場のしおり</b><em>見本にさわる</em></span>
+    </a>
   </section>
 
-  <section id="about" class="block tale">
-    <h2>てこについて</h2>
-    <p class="lines"><span>力がないのではない。</span><span>まだ、届いていないだけ。</span></p>
-    <p class="lines"><span>言葉が通じない。手が足りない。やり方がわからない。</span><span>ほんの小さなことで、人の力は埋もれてしまう。</span></p>
-    <p class="lines"><span>重い石も、一本の棒と、ひとつの支えがあれば動く。</span><span>力を足すのではない。</span><span>力の伝わり方を、変える。</span><span>それが、てこ。</span></p>
-    <p class="lines"><span>伝わらなかったことを、伝わる形に。</span><span>手でやっていたことを、仕組みに。</span><span>あなたの力が、そのまま大きく働くように。</span></p>
-  </section>
-
-  <section id="can" class="block">
+  <section id="works" class="sec">
     <h2>できること</h2>
-    <div class="three">
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path d="M12 20 H70 M12 40 H58 M12 60 H44" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M84 24 L110 40 L84 56 Z"/></svg><h3>伝わる形にする</h3><p>読まれない資料、通じない説明、言葉の壁。相手に合わせて、言葉と見せ方を組み直します。母語、やさしい日本語、声での読み上げにも応じます。</p></article>
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="18" cy="22" r="9" fill="currentColor"/><path d="M36 22 H74" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="22" r="9" fill="currentColor"/><path d="M92 38 V50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M78 54 H106 L92 76 Z"/><path d="M18 40 V58 H60" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><h3>仕組みにする</h3><p>受付、名簿、記録、集計。手でやっている仕事を、今の環境のまま使える道具やアプリにします。</p></article>
-      <article><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="8"/><path d="M54 66 L104 46" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M70 12 L88 40 H52 Z"/></svg><h3>かたちにする</h3><p>まだ言葉になっていない考えを、名前、ロゴ、ウェブサイトなど、目に見えるものにします。</p></article>
+    <p class="lead2">こんなことで、困っていませんか。押すと、見本が見られます。</p>
+    <div class="jobs">
+      <details class="job">
+        <summary><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="28" height="48" rx="5" fill="#fff" stroke="currentColor" stroke-width="2.500"/><path d="M21 21h14M21 28h14M21 35h9" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M48 25c3 2.500 3 11.500 0 14M53 20c6 5 6 19 0 24" stroke="#A9823F" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span class="nm"><b>多言語のしおり・案内</b><small>説明や案内が、外国から来た人に伝わらない</small></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="in"><p class="hit">伝えたはずが、伝わっていなかった。その行き違いを減らします。</p><div class="exs"><a class="sm" href="/multilingual/"><span class="fg"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>職場のしおり</b><span class="w">外国から来た人と働く職場に</span><em>見本にさわる</em></a><a class="sm" href="/family/"><span class="fg"><img src="/assets/en-phone-zh.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>園のしおり</b><span class="w">保護者が、自分で受け取れるように</span><em>見本にさわる</em></a><a class="sm" href="/kurashi/"><span class="fg"><img src="/assets/kurashi-phone-ne.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>くらしのしおり</b><span class="w">病院、ゴミ出し、地震のとき</span><em>見本にさわる</em></a></div><ul class="can"><li>母語と、やさしい日本語で読める</li><li>字が苦手な人も、声で聴ける</li><li>アプリは要らず、スマホでそのまま開ける</li></ul><p class="diff"><b>ほかとのちがい</b>訳して終わりにしません。いまの資料を、伝わる順番と言葉に組み直すところから始めます。</p></div>
+      </details>
+      <details class="job">
+        <summary><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#fff" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><path d="M12 20h20M12 26h13" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M32 41h22a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2v6l-7-6H32a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="#A9823F"/></svg><span class="nm"><b>面談の記録</b><small>面談のたびに、通訳の手配と記録に追われる</small></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="in"><p class="hit">本人の言葉で聞き、記録は日本語で残します。</p><div class="exs"><a class="sm" href="/mendan/"><span class="fg"><img src="/assets/mendan-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>面談のきろく</b><span class="w">質問を母語で見せ、答えから記録をつくる</span><em>見本にさわる</em></a></div><ul class="can"><li>質問が、本人の母語で出る</li><li>答えは、選ぶだけ</li><li>確かめる点を添えた、日本語の記録ができる</li></ul><p class="diff"><b>ほかとのちがい</b>通訳の手配を待たずに、定期の面談ができます。気がかりを、早くつかめます。</p></div>
+      </details>
+      <details class="job">
+        <summary><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.500"/><path d="M8 22h48M8 33h48M8 44h48M26 22v32" stroke="currentColor" stroke-width="2"/><rect x="30" y="36" width="22" height="5" rx="1" fill="#A9823F"/></svg><span class="nm"><b>事務をまとめる台帳</b><small>同じことを、いくつもの表に書き写している</small></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="in"><p class="hit">案件、お金、人の動き。ばらばらだった記録を、一つの台帳にまとめます。</p><div class="exs"><a class="sm" href="/daicho/"><span class="fg"><img src="/assets/daicho-phone.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>案件と帳簿の台帳</b><span class="w">相談、帳簿、出退勤まで、さわって確かめる</span><em>見本にさわる</em></a></div><ul class="can"><li>全体を、一つの画面でひと目で見渡せる</li><li>一度書けば、関係する表やグラフに同時に届く</li><li>帳簿は複式簿記で残り、決算や報告のもとになる</li><li>領収書をスマホで送る、歩みと予定、出退勤など、要るものを足せる</li></ul><p class="diff"><b>ほかとのちがい</b>既製のソフトに仕事を合わせるのではなく、その仕事の流れと言葉に合わせてつくります。料金はつくる内容で決まり、使う人数では変わりません。</p></div>
+      </details>
+      <details class="job">
+        <summary><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.500"/><path d="M6 22h52" stroke="currentColor" stroke-width="2.500"/><circle cx="22" cy="37" r="7" fill="#A9823F"/><path d="M34 33h16M34 41h11" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg><span class="nm"><b>屋号・ロゴ・ウェブサイト</b><small>始めたいことを、まだ言葉にできていない</small></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="in"><p class="hit">何のために、だれに、何を。言葉にするところから始めます。</p><div class="exs"><a class="sm fit" href="/identity/"><span class="fg"><img src="/assets/teko-logo-square-paper.png?v=20261205r" alt="" width="720" height="1280" loading="lazy"></span><b>「てこ」ができるまで</b><span class="w">理念から屋号、ロゴ、このサイトまで</span><em>道すじを見る</em></a></div><ul class="can"><li>考えを聞き取り、理念を言葉にする</li><li>屋号とロゴをつくる</li><li>ウェブサイトまで、一つながりで仕上げる</li></ul><p class="diff"><b>ほかとのちがい</b>見た目からではなく、考えの整理から。てこ自身の屋号とこのサイトが、その見本です。</p></div>
+      </details>
     </div>
+    <p class="else">ここにない道具も、ご相談ください。現場のお話を伺って、要るものを考えるところから始めます。</p>
   </section>
 
-  <section id="made" class="block">
-    <h2>創ったもの</h2>
-    <div class="works">
-      <a class="work" href="/multilingual/">
-        <figure class="rv"><img src="/assets/sample-phone.png?v=20261205r" alt="" width="720" height="1280"></figure>
-        <div>
-          <span class="kind">伝わる形にする</span>
-          <h3>職場のしおりを、<br>母語とやさしい日本語で</h3>
-          <p>外国から来て働く人がいる職場へ。はたらく時間、安全、困ったときの伝え方を、読めて、聴ける形にしました。</p>
-          <span class="go">くわしく見る</span>
-        </div>
-      </a>
-      <a class="work flip" href="/mendan/">
-        <figure class="rv"><img src="/assets/mendan-phone.png?v=20261205r" alt="" width="720" height="1280"></figure>
-        <div>
-          <span class="kind">仕組みにする</span>
-          <h3>面談を、本人の言葉で聞き、<br>日本語の記録にまとめる</h3>
-          <p>定期の面談のための道具です。質問を母語で見せ、答えを選んでもらうと、確かめるべき点を添えた記録ができあがります。</p>
-          <span class="go">見本にさわる</span>
-        </div>
-      </a>
-      <a class="work" href="/daicho/">
-        <figure class="rv"><img src="/assets/daicho-phone.png?v=20261205r" alt="" width="720" height="1280"></figure>
-        <div>
-          <span class="kind">仕組みにする</span>
-          <h3>案件と帳簿を、<br>ひとつの台帳で</h3>
-          <p>小さな事業や団体の、事務のための道具です。相談、見積もり、請求、入金、経費が別々の表に散らばり、同じことを何度も書き写す。その手間をなくすためにつくりました。</p>
-          <ul class="pts">
-            <li>一度書けば、売上、未入金、決算の見込みまで同じ数字が届く</li>
-            <li>入金の遅れや記録の抜けを、台帳のほうから知らせる</li>
-            <li>既製のソフトに仕事を合わせず、その事業の流れに合わせてつくる</li>
-          </ul>
-          <span class="go">見本にさわる</span>
-        </div>
-      </a>
-      <a class="work flip" href="/identity/">
-        <figure class="rv fit"><img src="/assets/teko-logo-square-paper.png" alt="" width="1024" height="1024"></figure>
-        <div>
-          <span class="kind">かたちにする</span>
-          <h3>てこのロゴと、<br>このウェブサイト</h3>
-          <p>考えを言葉にするところから、名前、ロゴ、ウェブサイトまで。一つの屋号の顔を、一つながりでつくりました。</p>
-          <span class="go">道すじを見る</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="block more">
-    <h2>ほかの見本と、かたちの断片</h2>
-    <p class="strip-hint">横に送ると、ほかの見本も見られます。</p>
-    <div class="strip" role="region" aria-label="ほかの見本と、かたちの断片" tabindex="0">
-      <figure><div class="tile shot"><a href="/family/"><img src="/assets/en-phone-zh.png?v=20261205r" alt="園のしおりの見本。中国語の画面" width="720" height="1280" loading="lazy"></a></div><figcaption><a href="/family/">園のしおり</a>　保護者の言葉で読めて聴ける、入園のしおり</figcaption></figure>
-      <figure><div class="tile dark"><img src="/assets/teko-logo-horizontal-reverse.svg" alt="墨の地に置いた、てこのロゴ" width="408" height="208"></div><figcaption>ロゴ　墨の地での使い方</figcaption></figure>
-      <figure><div class="tile shot"><a href="/kurashi/"><img src="/assets/kurashi-phone-ne.png?v=20261205r" alt="くらしのしおりの見本。ネパール語の画面" width="720" height="1280" loading="lazy"></a></div><figcaption><a href="/kurashi/">くらしのしおり</a>　病院、ゴミ出し、地震のときの案内</figcaption></figure>
-      <figure><div class="tile tint"><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path d="M12 20 H70 M12 40 H58 M12 60 H44" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M84 24 L110 40 L84 56 Z"/></svg><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="18" cy="22" r="9" fill="currentColor"/><path d="M36 22 H74" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="22" r="9" fill="currentColor"/><path d="M92 38 V50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M78 54 H106 L92 76 Z"/><path d="M18 40 V58 H60" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="8"/><path d="M54 66 L104 46" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="b" d="M70 12 L88 40 H52 Z"/></svg></div><figcaption>絵文字　できることを表す三つのしるし</figcaption></figure>
-      <figure><div class="tile paper"><img src="/assets/teko-mark.svg" alt="てこのマーク「支点」" width="120" height="104"></div><figcaption>マーク「支点」</figcaption></figure>
-      <figure><div class="tile shot"><a href="/daicho/"><img src="/assets/daicho-phone-kessan.png?v=20261205r" alt="台帳の見本。科目ごとの合計が並ぶ、決算の見込みの画面" width="720" height="1280" loading="lazy"></a></div><figcaption><a href="/daicho/">台帳</a>　帳簿から、決算の見込みまで（数字は見本）</figcaption></figure>
-    </div>
-  </section>
-
-
-  <section class="block">
-    <h2>進め方</h2>
-    <ol class="steps">
-      <li><h3>お話を伺う</h3><p>オンラインで30分ほど、無料です。困っていることと、今のやり方を伺い、数日のうちにお見積もりをお出しします。</p></li>
-      <li><h3>見本をつくる</h3><p>ご依頼から1週間ほどで、一部分だけ先に形にします。使えそうかどうかを、さわって確かめてください。</p></li>
-      <li><h3>使える形で納める</h3><p>ご依頼から3週間ほどが目安です。納める日は、ご相談のうえで決めます。手順書や置き場所も含めて、明日から使える状態でお渡しします。</p></li>
-      <li><h3>必要なときに、直す</h3><p>納めてから30日のあいだの、てこの側の誤りは無償で直します。その後の内容の変更は、その都度か、年単位でお引き受けします。</p></li>
-    </ol>
-    <p class="after"><a href="/ryokin/">料金の目安と、よくある質問</a></p>
-  </section>
-
-  <section class="block">
-    <h2>お知らせ</h2>
-    <ul class="news" data-news data-limit="5">
-      <li><time datetime="2026-12-05">2026年12月5日</time><a href="/ryokin/">料金の目安と、よくある質問を載せました</a></li>
-      <li><time datetime="2026-12-04">2026年12月4日</time><a href="/yomimono/seikatsu-orientation/">読みもの「特定技能の生活オリエンテーション資料を、本人に伝わる形でつくる」</a></li>
-      <li><time datetime="2026-12-04">2026年12月4日</time><a href="/daicho/">見本「案件と帳簿を、ひとつの台帳で」を加えました</a></li>
-    </ul>
-    <p class="after"><a href="/oshirase/">お知らせの一覧</a></p>
-  </section>
-
-  <section class="block">
-    <h2>大切にしていること</h2>
-    <dl class="values">
-      <div><dt>道具のほうを、人に合わせる。</dt><dd>既製の型に人をはめ込むのではなく、その人のためだけの一つをつくります。</dd></div>
-      <div><dt>新しい技術は、いちばん遠くにいる人から。</dt><dd>後回しにされがちな人にこそ、技術はよく効きます。だから、そこから始めます。</dd></div>
-      <div><dt>語るより先に、動くものを。</dt><dd>言葉を重ねるより、まず触れられるものを差し出します。話は、そこから始まります。</dd></div>
-      <div><dt>手を離れても、動きつづけるものを。</dt><dd>渡したあとも、てこの手を借りずに回る。そこまでを、仕事と考えます。</dd></div>
+  <section id="plan" class="sec">
+    <h2>料金と進め方</h2>
+    <div class="lead-price"><h3 class="pl">お試し</h3><p class="lbl">しおり・案内を、まず1点だけ</p><p class="num"><b>50,000</b>円</p><p class="desc">いまお使いのお知らせや案内を1点。やさしい日本語と、もう一つの言葉で、読めて聴ける形にします。使えるかどうかを、小さく確かめるための入口です。</p><p class="credit">このあと一式をご依頼の場合は、この50,000円を一式の額から差し引きます。</p></div>
+    <h3 class="pl second">しっかり頼むときの目安</h3>
+    <dl class="fees">
+      <div><dt>多言語のしおり・案内</dt><dd>一式で 350,000円ほど<small>原稿8,000字ほど、4つの言葉、声つきの例</small></dd></div>
+      <div><dt>面談の記録</dt><dd>150,000円ほどから</dd></div>
+      <div><dt>事務をまとめる台帳</dt><dd>基本 200,000円<small>追加は、1つ 40,000円から</small></dd></div>
+      <div><dt>屋号・ロゴ・ウェブサイト</dt><dd>屋号とロゴ 200,000円<small>サイトまで一式で 450,000円ほどから</small></dd></div>
     </dl>
+    <h3 class="pl second">頼み方の流れ</h3>
+    <ol class="flow4">
+      <li><b>ご相談</b><span>30分、無料</span></li>
+      <li><b>見本</b><span>1週間ほどで、一部分を</span></li>
+      <li><b>納品</b><span>3週間ほどが目安</span></li>
+      <li><b>直し・更新</b><span>年単位でもお受けします</span></li>
+    </ol>
+    <p class="fine2">納める日は、ご相談のうえで決めます。ご用意いただくのは、いまお使いの資料だけです。</p>
+    <p class="more"><a href="/ryokin/">内訳と進め方、よくある質問</a></p>
   </section>
 
   <section id="contact" class="band close">
@@ -182,13 +97,24 @@
     <div class="wrap">
       <p class="sig">人の力に、<br>てこを。</p>
       <h2>相談する</h2>
-      <p class="note">はじめのご相談は、30分まで無料です。困っていることを、そのままお書きください。</p>
+      <p class="note">何をつくるか、決まっていなくても構いません。まずは、現場のお困りごとをお聞かせください。はじめのご相談は、30分まで無料です。全国から、オンラインでお受けします。</p>
       <button type="button" class="button" data-ask="">相談を書く</button>
       <div class="profile">
         <p class="name">てこ　代表　関 尚士<span>せき ひさし</span></p>
         <p class="bio">国際協力の現場で30年あまり、子どもたちの学びの環境づくりに携わってきました。言葉や障害が壁になる場面で、技術がその壁を低くするのを見てきました。その経験を、身近な職場や暮らしに生かすために、「てこ」を始めました。</p>
+        <p class="bio"><a href="/about/">てこについて、もっと知る</a></p>
       </div>
     </div>
+  </section>
+
+  <section class="sec tail">
+    <h2>お知らせと読みもの</h2>
+    <ul class="news" data-news data-limit="3">
+      <li><time datetime="2026-12-06">2026年12月6日</time><a href="/daicho/">トップページを新しくし、台帳の見本に「歩みと予定」「領収書を送る」「出退勤」を加えました</a></li>
+      <li><time datetime="2026-12-05">2026年12月5日</time><a href="/ryokin/">料金の目安と、よくある質問を載せました</a></li>
+      <li><time datetime="2026-12-04">2026年12月4日</time><a href="/yomimono/seikatsu-orientation/">読みもの「特定技能の生活オリエンテーション資料を、本人に伝わる形でつくる」</a></li>
+    </ul>
+    <p class="after"><a href="/oshirase/">お知らせの一覧</a></p>
   </section>
 </main>
 
