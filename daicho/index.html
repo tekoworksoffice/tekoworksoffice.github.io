@@ -178,6 +178,50 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 .plans h3{margin:0 0 4px;font-size:15px}
 .plans h3 b{font-family:var(--mincho);font-size:26px;font-weight:500;margin:0 2px}
 .plans p{font-size:14px;color:var(--soft);margin:0}
+.todo li.soon::before{background:var(--brass)}
+.todo li .jump{margin-left:10px;font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;white-space:nowrap;min-height:28px}
+.todo li .left{display:inline-block;margin-left:8px;padding:0 8px;border-radius:99px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.todo li .left.over{border-color:var(--warn);color:var(--warn)}
+.save{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-10px 0 20px;font-size:12.5px;color:var(--soft)}
+.save button{min-height:38px;padding:4px 16px;border:1px solid var(--ink);border-radius:999px;font-size:13px;background:#fff}
+.save button.dirty{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);font-weight:700}
+.save button.dirty::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brass);margin-right:8px;vertical-align:1px}
+.tbl select{font:inherit;font-size:13px;color:var(--ink);border:1px solid #C9CEC9;border-radius:6px;padding:4px 6px;background:#fff;min-height:34px}
+.lead b{color:var(--ink)}.lead a{color:var(--ink);text-underline-offset:.3em}
+.inv-no{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk{display:inline-block;padding:0 9px;border-radius:99px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.mk.ok{border-color:var(--ok);color:var(--ok)}.mk.ng{border-color:var(--warn);color:var(--warn)}.mk.kk{background:var(--paper);border-color:var(--paper)}
+.sanko{display:block;font-size:12px;color:var(--soft);min-width:15em}
+.nots{margin:0;padding:0 0 0 1.2em;font-size:14px;color:var(--soft)}
+.nots li{margin:2px 0}
+.must{margin:14px 0 0;padding:12px 14px;border:1px solid var(--ink);font-size:14px;max-width:46em}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.exp button{min-height:40px;padding:4px 16px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;background:#fff}
+#exp-said{margin:10px 0 0;font-size:13.5px;color:var(--soft);max-width:46em;min-height:1.8em}
+.bill{border:1px solid var(--line);padding:18px 18px 14px;max-width:560px;font-size:13.5px;background:#fff}
+.bill h4{margin:0 0 2px;font-family:var(--mincho);font-size:18px;letter-spacing:.2em}
+.bill .who{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:12.5px;margin-bottom:10px}
+.bill table{font-size:13px}.bill td,.bill th{padding:6px 8px}
+.bill .tot{margin-top:10px;display:grid;gap:2px;justify-content:end;text-align:right;font-variant-numeric:tabular-nums}
+.bill .tot b{font-family:var(--mincho);font-size:18px}
+.bill mark{background:#F4EBD7;color:inherit;padding:0 3px}
+.more{margin:44px 0 0;padding:6px 0 0;border-top:1px solid var(--line)}
+.more h2{margin:34px 0 12px}
+.menu4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 26px}
+.menu4>div{border-top:1px solid var(--ink);padding-top:12px}
+.menu4 h3{font-size:15px;margin:0 0 6px}
+.menu4 ul{margin:0;padding:0;list-style:none;font-size:14px}
+.menu4 li{padding:3px 0 3px 16px;position:relative}
+.menu4 li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:7px;background:var(--brass);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.menu4 p{margin:6px 0 0;font-size:12.5px;color:var(--soft)}
+.faq{border-top:1px solid var(--ink);max-width:46em}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:13px 28px 13px 0;cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:4px;top:12px;font-weight:400;color:var(--brass)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.faq a{color:var(--ink);text-underline-offset:.3em}
 </style>
 </head>
 <body>
@@ -198,6 +242,7 @@ h3.sub{margin:26px 0 8px;font-size:15px}
     <button type="button" data-act="nyukin">入金を確かめる</button>
     <button type="button" data-act="ryoshu">領収書を送る</button>
     <button type="button" data-act="taikin">退勤の抜けを直す</button>
+    <button type="button" data-act="saitaku">助成金の採択を入れる</button>
     <button type="button" class="reset" data-act="reset">はじめに戻す</button>
   </div>
   <div id="said" role="status"></div>
@@ -208,9 +253,10 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <h2 class="apph"><span class="no">2</span>台帳を見る</h2>
 <p class="apps">見たい画面を選べます。印のついた画面が、いま変わった所です。</p>
 <nav aria-label="表示の切り替え">
-  <a href="#dashboard">全体</a><a href="#plan">計画と進み具合</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
+  <a href="#dashboard">全体</a><a href="#plan">計画と進み具合</a><a href="#deals">案件</a><a href="#books">帳簿</a><a href="#receipts">領収書</a><a href="#people">出退勤</a><a href="#grants">助成金や寄付</a><a href="#invoice">インボイス</a><a href="#kessan">決算の見込み</a><a href="#check">点検</a>
 </nav>
 <p class="day">2027年の記録　見本の日付は 2027年6月20日</p>
+<p class="save"><button type="button" id="savebtn">手元に控えを保存</button><span id="savestat" role="status">記録は、お手元のファイルに残せます。</span></p>
 
 <section id="v-dashboard">
   <div class="pos" id="d-pos"></div>
@@ -242,6 +288,23 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <section id="v-books" hidden><h2 style="margin-top:0">帳簿（仕訳）</h2><p class="lead">領収書や入金の記録を、複式簿記の形で1行ずつ残します。どの科目に入れたか、その理由もメモに残ります。</p><div class="tbl" id="t-books"></div></section>
 <section id="v-receipts" hidden><h2 style="margin-top:0">領収書を送る <span class="opt">追加できるもの</span></h2><p class="lead">スマホで撮って送ると、写しが保存され、読み取って帳簿に入ります。読めないもの、私用と分けられないものは、記帳せずにお尋ねします。写しは記帳の控えです。紙の原本は、月ごとの封筒で保管します。</p><div id="q-rcp"></div><div class="tbl" id="t-rcp"></div><h3 class="sub">支払先と科目の対応表</h3><p class="lead">振り分けは、この表に従います。初めての支払先だけ、お尋ねします。</p><div class="tbl" id="t-map"></div></section>
 <section id="v-people" hidden><h2 style="margin-top:0">出退勤の記録 <span class="opt">追加できるもの</span></h2><p class="lead">だれが、いつ働いたかを、1日1行で残します。月ごとの合計は、書き写さずに出ます。記録と集計までの道具で、給与の計算や社会保険の手続きは含みません。</p><h3 class="sub">6月の合計</h3><div class="tbl" id="t-psum"></div><h3 class="sub">日ごとの記録</h3><div class="tbl" id="t-people"></div></section>
+<section id="v-grants" hidden><h2 style="margin-top:0">助成金や寄付の管理 <span class="opt">追加できるもの</span></h2><p class="lead">小さな団体での例です。どの事業に、どこから、いくら入る見込みかを、1件1行で追います。採択の額を入れると、事業ごとの「目標までの不足」がその場で変わります。報告や入金の確認の期限は、「いま気にかけること」に出ます。申請の管理までの道具で、申請書づくりは含みません。</p>
+<div class="kpis" id="g-kpis"></div>
+<h3 class="sub">事業ごとの資金</h3><div class="bars wide" id="g-bars"></div>
+<h3 class="sub">助成元・寄付元</h3><div class="tbl" id="t-grants"></div></section>
+<section id="v-invoice" hidden><h2 style="margin-top:0">インボイスの記録 <span class="opt">基本に含みます</span></h2><p class="lead">消費税の課税事業者の方の例です。1行ごとに、税率、税込の額、消費税の額、相手の登録番号と、番号を確かめた結果を残します。<b>税率と、番号の確かめは、この表の中でいつでも直せます。</b>迷う行には「税理士に確かめる」の印をつけて、税理士にお渡しする一覧に出せます。税理士とのご相談は、お客さまのほうでお願いします。</p><p class="lead">相手の登録番号は、<a href="https://www.invoice-kohyo.nta.go.jp/" rel="noopener">国税庁の公表サイト</a>で確かめられます。確かめた結果を、行ごとに残します。</p>
+<div id="q-inv"></div>
+<div class="tbl" id="t-inv"></div>
+<h3 class="sub">税率ごとの、記録の合計</h3><p class="lead">読み取った記録を、税率ごとに足したものです。納める税額の計算ではありません。</p><div class="tbl" id="t-invsum"></div>
+<h3 class="sub">会計ソフトに合わせて書き出す</h3><p class="lead">お使いの会計ソフトの税区分に合わせた形で、書き出します。税区分の名前は、対応表で、お客さまが直せます。</p>
+<div class="exp" id="exp"><button type="button" data-soft="freee">freee 向け</button><button type="button" data-soft="マネーフォワード">マネーフォワード 向け</button><button type="button" data-soft="弥生">弥生 向け</button></div><p id="exp-said" role="status"></p>
+<h3 class="sub">請求書に、登録番号と、税率ごとの合計を</h3><p class="lead">売る側の請求書にも、登録番号と、税率ごとの合計・消費税の額の欄を入れます。印をつけた所が、その欄です。</p>
+<div class="bill"><h4>請求書</h4><div class="who"><span>N商店 御中</span><span>発行：見本の事業所　登録番号 <mark>T90●●●●●●●●●21</mark></span></div>
+<div class="tbl"><table><thead><tr><th>内容</th><th class="n">税率</th><th class="n">金額（税込）</th></tr></thead><tbody><tr><td>店内の案内の制作</td><td class="n">10％</td><td class="n">132,000</td></tr><tr><td>試食用の菓子（見本市で配る分）</td><td class="n">8％</td><td class="n">10,800</td></tr></tbody></table></div>
+<div class="tot"><span><mark>10％対象　132,000円（うち消費税 12,000円）</mark></span><span><mark>8％対象　10,800円（うち消費税 800円）</mark></span><span>ご請求額　<b>142,800</b>円</span></div></div>
+<h3 class="sub">この道具が、しないこと</h3>
+<ul class="nots"><li>税率の区分を、てこが決めること（読み取りは案です。決めるのは、ご本人か税理士です）</li><li>納める消費税の額の計算</li><li>本則・簡易・2割特例・3割特例の、どれを選ぶかの判断</li><li>申告書の作成</li></ul>
+<p class="must">インボイスの記録は、読み取りと番号の確かめまで。区分の最終判断と申告は、税理士またはご本人が行います。</p></section>
 <section id="v-kessan" hidden><h2 style="margin-top:0">決算の見込み</h2><p class="lead">科目ごとの合計です。個人事業の青色申告を例にしています。決算書に入れる数字のもとになるもので、税額の計算や申告そのものは含みません。</p><div class="tbl" id="t-kessan"></div></section>
 <section id="v-check" hidden><h2 style="margin-top:0">点検</h2><p class="lead">開くたびに、記録どうしのつじつまを確かめます。</p><ul class="todo" id="t-check"></ul></section>
 
@@ -258,22 +321,50 @@ h3.sub{margin:26px 0 8px;font-size:15px}
     <div><dt>抜けや遅れを、台帳のほうから知らせる</dt><dd>入金の期限、返事のない見積もり、証憑のない記録。開くたびに確かめて、気にかけることだけを並べます。</dd></div>
     <div><dt>仕事のほうに、道具を合わせる</dt><dd>既製の会計ソフトや管理ソフトは、項目や手順が決まっています。この台帳は、その事業の流れと言葉に合わせて、項目も画面も一からつくります。</dd></div>
     <div><dt>決算のもとになる数字が、いつでも見える</dt><dd>帳簿は複式簿記の形で残り、科目ごとの合計までつながります。年度の終わりに、まとめて思い出す作業がなくなります。</dd></div>
+    <div><dt>記録は、お客さまの手元に</dt><dd>基本の台帳は、月々の利用料がかかりません。記録は、お客さまのパソコンや共有フォルダのファイルに残ります。てこがお預かりすることはありません。</dd></div>
   </dl>
 </div>
 
+<div class="more">
+  <h2>何が入っていて、何を足せるか</h2>
+  <div class="menu4">
+    <div><h3>基本に入っているもの</h3><ul><li>全体（主な数字、月ごとのグラフ、いま気にかけること）</li><li>案件（相談から入金まで）</li><li>帳簿（複式簿記の形）と、決算の見込み</li><li>点検（記録どうしのつじつま）</li><li>インボイスの記録（課税事業者の方）</li><li>手元のファイルへの保存と読み込み</li></ul></div>
+    <div><h3>足せるもの</h3><ul><li>計画と進み具合</li><li>出退勤の記録</li><li>助成金や寄付の管理</li><li>名簿、予約、在庫 など</li></ul></div>
+    <div><h3>月々の費用があるもの</h3><ul><li>領収書を送って記帳（スマホで撮って送ると、読み取って帳簿に入る）</li></ul><p>これだけが、月々の費用のあるものです。</p></div>
+    <div><h3>この道具が、しないこと</h3><ul><li>税の判断と申告、納める税額の計算</li><li>給与の計算、社会保険の手続き</li><li>補助金や助成金の申請書づくり</li><li>お客さまの記録や鍵を、てこが預かること</li></ul></div>
+  </div>
+  <h2>たとえば、こんな組み合わせ</h2>
+  <div class="plans">
+    <div><h3>ひとりの事業　<b>260,000</b>円と、月 <b>5,000</b>円</h3><p>基本と、領収書を送って記帳。相談から入金、経費、決算の見込みまでを、ひとつの画面で。</p></div>
+    <div><h3>小さな団体　<b>300,000</b>円</h3><p>基本と、助成金や寄付の管理、計画と進み具合。月々の利用料はかかりません。報告や入金の確認の期限を、台帳のほうから知らせます。</p></div>
+    <div><h3>手伝いの人がいる事業所　<b>240,000</b>円</h3><p>基本と、出退勤の記録。だれがいつ働いたかと、月ごとの合計を、書き写さずに出します。月々の利用料はかかりません。</p></div>
+  </div>
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details><summary>これは、アプリですか</summary><p>ブラウザで開いて使う道具です。インストールは要りません。ストアから入れるアプリではなく、パソコンのブラウザでそのまま動きます。</p></details>
+    <details><summary>記録は、どこに残りますか</summary><p>基本の台帳では、お客さまのパソコンや共有フォルダのファイルに残ります。てこがお預かりすることはありません。「領収書を送って記帳」をお使いの場合は、お客さまの名義の置き場に残します。</p></details>
+    <details><summary>スマホでも使えますか</summary><p>基本の台帳は、パソコンで使う道具です。スマホから領収書を撮って送る使い方は、「領収書を送って記帳」でお受けします。</p></details>
+    <details><summary>いまの会計ソフトや、税理士との関係は</summary><p>置きかえるものではありません。日々の記録を一か所にまとめ、会計ソフトに取り込める形で書き出します。税の判断と申告は、これまでどおり、ご本人または税理士が行います。</p></details>
+    <details><summary>インボイスには、どこまで対応していますか</summary><p>1行ごとに、税率、消費税の額、相手の登録番号と、番号を確かめた結果を残せます。記録は、いつでも直せます。迷う行は「税理士に確かめる」の印をつけて、一覧で出せます。区分の最終判断と申告は、税理士またはご本人が行います。</p></details>
+    <details><summary>何人で使えますか。人数で料金は変わりますか</summary><p>料金は、人数では変わりません。基本の台帳は、1人か、交代で使う形に向いています。同じ時に2人が保存すると、あとの保存が残ります。</p></details>
+    <details><summary>てこが続けられなくなったら、使えなくなりますか</summary><p>基本の台帳は、お客さまの手元で動くので、そのまま使いつづけられます。納める時に、手順書と一式をお渡しします。くわしくは<a href="/terms/">ご依頼にあたって</a>をご覧ください。</p></details>
+    <details><summary>あとから、画面を足せますか</summary><p>足せます。使いはじめてから、要るものだけを、1つずつ足していけます。</p></details>
+  </div>
+</div>
 <footer class="end">
   <h2>その事業のための一つを、つくります</h2>
-  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。この見本の「計画と進み具合」「出退勤」のように、名簿、予約、在庫、助成金や寄付の管理など、必要なものを足していけます。</p>
+  <p>この見本は、てこが自分の事務のためにつくった台帳をもとにしています。この見本の「計画と進み具合」「出退勤」「助成金や寄付」のように、名簿、予約、在庫など、必要なものを足していけます。</p>
   <h2 style="margin-top:34px">基本と、追加できるもの</h2>
   <div class="plans">
-    <div><h3>基本　<b>200,000</b>円</h3><p>案件、帳簿、決算の見込み、点検。項目と言葉を、その事業に合わせてつくります。</p></div>
-    <div><h3>追加　1つ <b>40,000</b>円から</h3><p>計画と進み具合、出退勤の記録、名簿、予約、在庫、助成金や寄付の管理。必要なものだけを選べます。</p></div>
-    <div><h3>領収書を送って記帳　<b>60,000</b>円と、月 <b>5,000</b>円</h3><p>受け取り口、対応表、確かめの画面、会計ソフトに取り込める形での書き出し。月々の読み取りは、30件までです。</p></div>
+    <div><h3>基本　<b>200,000</b>円</h3><p>案件、帳簿、決算の見込み、点検。消費税の課税事業者の方には、インボイスの記録の欄も含みます。項目と言葉を、その事業に合わせてつくります。月々の利用料は、かかりません。</p></div>
+    <div><h3>追加　1つ <b>40,000</b>円から</h3><p>計画と進み具合、出退勤の記録、名簿、予約、在庫は、1つ 40,000円。助成金や寄付の管理は、60,000円。必要なものだけを選べます。</p></div>
+    <div><h3>領収書を送って記帳　<b>60,000</b>円と、月 <b>5,000</b>円</h3><p>受け取り口、対応表、確かめの画面、会計ソフトに取り込める形での書き出し。月々の読み取りは、30件までです。超えた月は、10件ごとに 1,000円です。</p></div>
   </div>
-  <p>税は、決算や報告のもとになる数字まで。税の判断と申告は、ご本人または税理士が行います。消費税の申告が要る方は、ご相談ください。</p>
-  <p>料金は、つくる内容で決まります。使う人数では変わりません。納めたあとの直しと保守は、年単位でお引き受けします（年60,000円が目安です）。</p>
+  <p>税は、決算や報告のもとになる数字まで。税の判断と申告は、ご本人または税理士が行います。</p>
+  <p>インボイスの記録は、読み取りと番号の確かめまで。区分の最終判断と申告は、税理士またはご本人が行います。記録は、お客さまがいつでも直せます。納める消費税の額の計算、本則・簡易・2割特例・3割特例の選択、申告書の作成は、いたしません。</p>
+  <p>料金は、つくる内容で決まります。使う人数では変わりません。基本の台帳は、月々の利用料がかかりません。納めたあとの直しと保守は、年単位でお引き受けします（年60,000円が目安。年4回までの小さな直し、ブラウザの変化への対応、年2回・30分のご相談を含みます）。</p>
   <p><a href="/#contact">相談する</a>　<a href="/ryokin/">料金の目安</a></p>
-  <p class="fine">この見本の相手先、金額、日付は、すべて架空のものです。ボタンで起こした変化はこの画面の中だけのもので、どこにも送りません。画面を閉じると、はじめの状態に戻ります。</p>
+  <p class="fine">この見本の相手先、金額、日付は、すべて架空のものです。ボタンで起こした変化はこの画面の中だけのもので、どこにも送りません。登録番号も架空のもので、一部を伏せています。画面を閉じると、はじめの状態に戻ります。「手元に控えを保存」で書き出されるファイルも、お使いの端末の中にだけ保存されます。</p>
 </footer>
 </div>
 <script>
@@ -281,7 +372,7 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 "use strict";
 var TODAY="2027-06-20";
 var STAGES=["相談","見積済","受注","制作中","納品済","請求済","入金済"];
-var S={deals:[],journal:[],shifts:[],miles:[],tasks:[],receipts:[],map:[],goal:{},accounts:[],state:{},ready:{deals:false,journal:false,meta:false},err:null};
+var S={deals:[],journal:[],projects:[],grants:[],inv:[],shifts:[],miles:[],tasks:[],receipts:[],map:[],goal:{},accounts:[],state:{},ready:{deals:false,journal:false,meta:false},err:null};
 var $=function(id){return document.getElementById(id)};
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function yen(n){n=Math.round(Number(n)||0);return (n<0?"−":"")+Math.abs(n).toLocaleString("ja-JP")}
@@ -307,8 +398,14 @@ function compute(){
   });
   var bal=function(name){var t=0;S.journal.forEach(function(r){if(ymd(r.date)&&ymd(r.date).slice(0,4)<=String(year())){if(r.dr===name)t+=num(r.amount);if(r.cr===name)t-=num(r.amount)}});return t};
   var hours=0;S.shifts.forEach(function(r){if(ymd(r.date).slice(0,7)===TODAY.slice(0,7))hours+=hrs(r)});
-  return {sales:sales,exp:exp,kaigyo:kaigyo,byAcc:byAcc,month:month,urikake:bal("売掛金"),yokin:bal("普通預金"),count:j.length,hours:hours};
+  var fusoku=0;S.projects.forEach(function(p){fusoku+=Math.max(0,gShort(p))});
+  return {sales:sales,exp:exp,kaigyo:kaigyo,byAcc:byAcc,month:month,urikake:bal("売掛金"),yokin:bal("普通預金"),count:j.length,hours:hours,fusoku:fusoku};
 }
+function gConf(p){var t=num(p.confirmed);S.grants.forEach(function(g){if(g.proj===p.id&&g.result==="採択")t+=num(g.adopted)});return t}
+function gShort(p){return num(p.target)-gConf(p)}
+function gProj(id){for(var i=0;i<S.projects.length;i++)if(S.projects[i].id===id)return S.projects[i];return null}
+function dayDiff(d){return Math.round((new Date(d)-new Date(TODAY))/864e5)}
+function md(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?Number(m[2])+"月"+Number(m[3])+"日":""}
 function mins(t){var m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?Number(m[1])*60+Number(m[2]):null}
 function hrs(r){var a=mins(r.in),b=mins(r.out);if(a==null||b==null||b<=a)return 0;return Math.max(0,b-a-num(r.rest))/60}
 function hh(n){return (Math.round(n*10)/10).toLocaleString("ja-JP",{minimumFractionDigits:1})}
@@ -337,7 +434,26 @@ function checks(){
   S.shifts.forEach(function(r){
     if(r.in&&!r.out&&ymd(r.date)<t)out.push({bad:true,text:"出退勤："+r.date+" "+r.name+" の退勤の記録がありません。"});
   });
-  return out;
+  S.grants.forEach(function(g){
+    if(!gProj(g.proj))out.push({bad:true,text:"助成金："+g.name+" の事業が、事業の一覧にありません。"});
+    if(g.result==="採択"&&!(num(g.adopted)>0))out.push({bad:true,text:"助成金："+g.name+" は採択なのに、採択の額が入っていません。"});
+    if(ymd(g.due)&&g.due<t)out.push({bad:true,left:dayDiff(g.due),text:"助成金："+g.name+" の"+g.dueType+"（"+md(g.due)+"）を過ぎています。"});
+  });
+  S.inv.forEach(function(r){
+    if(r.ask)out.push({bad:true,quiet:true,text:"インボイス："+md(r.date)+" "+r.shop+" の税率の区分に、確かめが要ります。"});
+    if(r.no&&r.chk==="見つからない")out.push({bad:true,quiet:true,text:"インボイス："+md(r.date)+" "+r.shop+" の登録番号が、公表サイトで見つかりません。"});
+    if(!r.ask&&!r.zei&&r.rate==null)out.push({bad:true,quiet:true,text:"インボイス："+md(r.date)+" "+r.shop+" の税率が、まだ決まっていません。"});
+  });
+  var soon=[];
+  S.grants.forEach(function(g){var n=dayDiff(g.due);if(ymd(g.due)&&n>=0&&n<=28)soon.push({left:n,text:"助成金："+g.name+" の"+g.dueType+"は "+md(g.due)+" です。"+(g.dueType==="申請の締切"?"内部の締切は "+md(new Date(new Date(g.due)-14*864e5).toISOString().slice(0,10))+"。":"")})});
+  S.deals.forEach(function(d){
+    var lab=String(d.no)+" "+String(d.client||"");
+    if(d.status==="請求済"&&ymd(d.payBy)&&dayDiff(d.payBy)>=0&&dayDiff(d.payBy)<=14)soon.push({left:dayDiff(d.payBy),text:"案件："+lab+" の入金期限は "+md(d.payBy)+" です。"});
+    if((d.status==="受注"||d.status==="制作中")&&ymd(d.due)&&dayDiff(d.due)>=0&&dayDiff(d.due)<=28)soon.push({left:dayDiff(d.due),text:"案件："+lab+" の納期は "+md(d.due)+" です。"});
+  });
+  S.tasks.forEach(function(k){var n=dayDiff(k.due);if(!k.done&&ymd(k.due)&&n>=0&&n<=7)soon.push({left:n,text:"予定：「"+k.title+"」の期日は "+md(k.due)+" です。"})});
+  soon.sort(function(a,z){return a.left-z.left});
+  return out.concat(soon);
 }
 
 function renderKpis(c){
@@ -382,7 +498,13 @@ function renderBars(c){
 function renderTodo(list,target,okText){
   var u=$(target);u.textContent="";
   if(!list.length){u.appendChild(el("li","fine",okText));return}
-  list.forEach(function(i){u.appendChild(el("li","",i.text))});
+  var GO={"インボイス":"invoice","帳簿":"books","案件":"deals","領収書":"receipts","予定":"plan","出退勤":"people","助成金":"grants"};
+  list.forEach(function(i){
+    var li=el("li",i.bad?"":"soon",i.text);
+    if(typeof i.left==="number")li.appendChild(el("span","left"+(i.left<0?" over":""),i.left<0?(-i.left)+"日過ぎています":i.left===0?"今日":"残り"+i.left+"日"));
+    var go=GO[String(i.text).split("：")[0]];
+    if(go){var b=el("button","jump","この記録を見る");b.type="button";b.setAttribute("data-go",go);li.appendChild(b)}
+    u.appendChild(li)});
 }
 function table(target,heads,rows,emptyText){
   var box=$(target);box.textContent="";
@@ -468,17 +590,65 @@ function renderKessan(c){
   rows.push({cells:["年末の売掛金（請求済みで未入金）",yen(c.urikake)]});
   table("t-kessan",[["科目",""],["金額（円）","n"]],rows,"");
 }
+function renderGrants(c){
+  var tgt=0,cf=0;S.projects.forEach(function(p){tgt+=num(p.target);cf+=gConf(p)});
+  var k=$("g-kpis");k.textContent="";
+  var pend=S.grants.filter(function(g){return g.result==="申請中"}).length;
+  [["確定した資金",yen(cf),"円　目標 "+yen(tgt)+"円","main"],["目標に対して",String(tgt?Math.round(cf/tgt*100):0),"％",""],["目標までの不足",yen(c.fusoku),"円",""],["結果を待っている申請",String(pend),"件",""]].forEach(function(i){var d=el("div","kpi "+i[3]);d.appendChild(el("span","",i[0]));d.appendChild(el("b","",i[1]));d.appendChild(el("small","",i[2]));k.appendChild(d)});
+  var b=$("g-bars");b.textContent="";
+  S.projects.forEach(function(p){var cv=gConf(p),sh=gShort(p),w=el("div","bar"),sp=el("span","",p.name);sp.appendChild(el("em","",yen(cv)+"円 ／ 目標 "+yen(p.target)+"円　"+(sh>0?"不足 "+yen(sh)+"円":"目標に届きました")));w.appendChild(sp);var d=el("div"),i=el("i");i.style.width=Math.max(2,Math.min(100,cv/num(p.target)*100))+"%";d.appendChild(i);w.appendChild(d);b.appendChild(w)});
+  var rows=S.grants.map(function(g){var p=gProj(g.proj),n=ymd(g.due)?dayDiff(g.due):null;
+    return {cells:[g.name,p?p.name:"—",el("span","pill "+(g.result==="採択"?"b":g.result==="申請中"?"c":"a"),g.result),g.applied?yen(g.applied):"—",g.adopted?yen(g.adopted):"—",ymd(g.due)?md(g.due)+(n<0?"（"+(-n)+"日過ぎ）":"（残り"+n+"日）"):"—",g.dueType||"—",g.progress||""]}});
+  table("t-grants",[["助成元・寄付元","s"],["事業","s"],["状態","s"],["申請の額","n"],["採択の額","n"],["次の期限","s"],["期限の種類","s"],["進み具合","w"]],rows,"助成元は、まだありません。");
+}
+function taxOf(r){return r.rate===10?Math.floor(r.amount*10/110):r.rate===8?Math.floor(r.amount*8/108):0}
+function renderInv(){
+  var q=$("q-inv");q.textContent="";
+  S.inv.filter(function(r){return r.ask}).forEach(function(r){
+    var c=el("div","qcard");c.appendChild(el("b","",md(r.date)+"　"+r.shop+"　"+yen(r.amount)+"円"));c.appendChild(el("p","",r.ask));
+    var bx=el("div","ask2");bx.setAttribute("data-id",r.id);var y=el("button","","すべて 8％ と書いてある");y.type="button";y.setAttribute("data-a","8");var n=el("button","","税理士に確かめる");n.type="button";n.setAttribute("data-a","zei");bx.appendChild(y);bx.appendChild(n);c.appendChild(bx);q.appendChild(c)});
+  var rows=S.inv.map(function(r){
+    function sel(kind,opts,cur,label){var x=document.createElement("select");x.setAttribute("data-id",r.id);x.setAttribute("data-k",kind);x.setAttribute("aria-label",label);opts.forEach(function(o){var p=document.createElement("option");p.value=o[0];p.textContent=o[1];x.appendChild(p)});x.value=cur;return x}
+    var rate=sel("rate",[["10","10％"],["8","8％"],["0","対象外"],["z","税理士に確かめる"],["","まだ決めていない"]],r.zei?"z":r.rate==null?"":String(r.rate),md(r.date)+" "+r.shop+" の税率");
+    var no=el("span","inv-no",r.no||"—");
+    var ck=r.no?sel("chk",[["確かめ済み","確かめ済み"],["見つからない","見つからない"],["まだ","まだ確かめていない"]],r.chk,md(r.date)+" "+r.shop+" の番号の確かめ"):el("span","","—");
+    var mk=document.createElement("span");
+    if(r.none){mk.appendChild(el("span","mk kk","インボイスなし（経過措置の対象）"));mk.appendChild(el("span","sanko","参考：控除できる割合 70％（令和8年10月〜令和10年9月）"))}
+    else if(r.zei){mk.appendChild(el("span","mk ng","税理士に確かめる"))}
+    else if(r.hold){mk.appendChild(el("span","mk ng",r.hold))}
+    else if(r.memo){mk.textContent=r.memo}
+    return {cells:[md(r.date),r.shop,rate,yen(r.amount),(r.rate===10||r.rate===8)&&!r.none?yen(taxOf(r)):"—",no,ck,mk]}});
+  table("t-inv",[["日付","s"],["支払先","s"],["税率","s"],["税込の額","n"],["消費税の額","n"],["相手の登録番号","s"],["番号の確かめ","s"],["印","w"]],rows,"");
+  var sum={10:[0,0,0],8:[0,0,0]},out=0,none=[0,0],wait=0,zei=0;
+  S.inv.forEach(function(r){if(r.none){none[0]++;none[1]+=r.amount}else if(r.zei){zei++}else if(r.no&&r.chk!=="確かめ済み"){wait++}else if(r.rate===10||r.rate===8){sum[r.rate][0]++;sum[r.rate][1]+=r.amount;sum[r.rate][2]+=taxOf(r)}else if(r.rate===0)out+=r.amount;else wait++});
+  var sr=[{cells:["10％（インボイスあり）",sum[10][0]+"件",yen(sum[10][1]),yen(sum[10][2])]},{cells:["8％（インボイスあり）",sum[8][0]+"件",yen(sum[8][1]),yen(sum[8][2])]},{cells:["インボイスなし（経過措置の対象）",none[0]+"件",yen(none[1]),"—"]},{cells:["対象外","",yen(out),"—"]}];
+  if(wait)sr.push({cells:["確かめ中（区分や番号が決まっていない）",wait+"件","—","—"]});
+  if(zei)sr.push({cells:["税理士に確かめる（お渡しする一覧に出します）",zei+"件","—","—"]});
+  table("t-invsum",[["区分",""],["件数","n"],["税込の額（円）","n"],["消費税の額（円）","n"]],sr,"");
+}
+var SAVED=null;
+function snap(){return JSON.stringify([S.inv,S.deals,S.journal,S.projects,S.grants,S.shifts,S.tasks,S.receipts,S.map])}
+function dirtyUI(){var b=$("savebtn");if(!b)return;var d=SAVED!==null&&snap()!==SAVED;b.classList.toggle("dirty",d);b.textContent=d?"手元に控えを保存（未保存の変更あり）":"手元に控えを保存";if(d)$("savestat").textContent="変更は、まだファイルに残していません。"}
+function saveLocal(){
+  try{
+    var data={version:"1.0",savedAt:new Date().toISOString(),note:"見本の架空のデータです",deals:S.deals,journal:S.journal,projects:S.projects,grants:S.grants,invoice:S.inv,shifts:S.shifts,tasks:S.tasks,receipts:S.receipts,map:S.map};
+    var url=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json;charset=utf-8"})),a=document.createElement("a");
+    a.href=url;a.download="daicho-mihon.json";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    SAVED=snap();dirtyUI();$("savestat").textContent="保存しました。ファイル（daicho-mihon.json）は、お使いの端末のダウンロードの場所にあります。";
+  }catch(e){$("savestat").textContent="保存できませんでした。お使いのブラウザでは、この見本の書き出しが使えないようです。"}
+}
 function render(){
   var c=compute(),ck=checks();
   renderKpis(c);renderFlow();renderChart(c);renderBars(c);
-  renderTodo(ck.slice(0,8),"todo","いま、急いで対応することはありません。");
-  renderDeals();renderBooks();renderRcp();renderPeople();renderPlan(c);renderKessan(c);
-  renderTodo(ck,"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件、出退勤 "+S.shifts.length+" 行を確かめました）。");
+  renderTodo(ck.filter(function(i){return !i.quiet}).slice(0,9),"todo","いま、急いで対応することはありません。");
+  renderDeals();renderBooks();renderRcp();renderPeople();renderPlan(c);renderKessan(c);renderGrants(c);renderInv();
+  renderTodo(ck.filter(function(i){return i.bad}),"t-check","記録どうしのつじつまは合っています（帳簿 "+S.journal.length+" 行、案件 "+S.deals.length+" 件、出退勤 "+S.shifts.length+" 行、助成元 "+S.grants.length+" 件を確かめました）。");
+  dirtyUI();
   return c;
 }
-var NAMES={dashboard:"全体",plan:"計画と進み具合",deals:"案件",books:"帳簿",receipts:"領収書",people:"出退勤",kessan:"決算の見込み",check:"点検"};
-var TOUCH={soudan:["deals","dashboard"],seikyu:["deals","books","plan","kessan","dashboard"],nyukin:["deals","books","dashboard"],ryoshu:["receipts","books","kessan","dashboard"],taikin:["people","dashboard"],answer:["receipts","books","kessan","dashboard"]};
-var LAB=[["sales","売上","円"],["exp","経費","円"],["urikake","まだ入金のない額","円"],["yokin","口座の残高","円"],["hours","働いた時間","時間"]];
+var NAMES={dashboard:"全体",plan:"計画と進み具合",deals:"案件",books:"帳簿",receipts:"領収書",people:"出退勤",grants:"助成金や寄付",invoice:"インボイス",kessan:"決算の見込み",check:"点検"};
+var TOUCH={soudan:["deals","dashboard"],seikyu:["deals","books","plan","kessan","dashboard"],nyukin:["deals","books","dashboard"],ryoshu:["receipts","books","kessan","dashboard"],taikin:["people","dashboard"],saitaku:["grants","dashboard"],inv:["invoice","check"],answer:["receipts","books","kessan","dashboard"]};
+var LAB=[["sales","売上","円"],["exp","経費","円"],["urikake","まだ入金のない額","円"],["yokin","口座の残高","円"],["hours","働いた時間","時間"],["fusoku","助成金や寄付：目標までの不足","円"]];
 function tell(msg,act,before,after){
   var s=$("said");s.textContent="";s.appendChild(el("p","msg",msg));
   var ul=el("ul","delta");
@@ -489,8 +659,8 @@ function tell(msg,act,before,after){
   document.querySelectorAll("nav a").forEach(function(a){var k=a.getAttribute("href").slice(1);if(t.indexOf(k)>=0&&k!==cur)a.classList.add("upd")});
 }
 function route(){
-  var v=(location.hash||"#dashboard").slice(1);if(["dashboard","plan","deals","books","receipts","people","kessan","check"].indexOf(v)<0)v="dashboard";
-  ["dashboard","plan","deals","books","receipts","people","kessan","check"].forEach(function(k){$("v-"+k).hidden=k!==v});
+  var v=(location.hash||"#dashboard").slice(1);if(["dashboard","plan","deals","books","receipts","people","grants","invoice","kessan","check"].indexOf(v)<0)v="dashboard";
+  ["dashboard","plan","deals","books","receipts","people","grants","invoice","kessan","check"].forEach(function(k){$("v-"+k).hidden=k!==v});
   document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v){a.setAttribute("aria-current","page");a.classList.remove("upd")}else a.removeAttribute("aria-current")});
 }
 
@@ -528,6 +698,23 @@ function seed(){
   S.tasks=[{id:1,title:"見本を一つ足す",due:"2027-06-15"},{id:2,title:"G学童クラブと30分の相談",due:"2027-06-24"},{id:3,title:"D協同組合の入金を確かめる",due:"2027-06-30"},{id:4,title:"E工務店へ納品する",due:"2027-07-10"},{id:5,title:"事例の紹介ページをつくる",due:"2027-09-30"},{id:6,title:"料金を見直す",due:"2027-12-20"},{id:7,title:"確定申告の準備",due:"2028-02-15"}];
   S.map=[["通信会社","通信費"],["鉄道","旅費交通費"],["文具の店","消耗品費"],["家電の店","消耗品費"],["印刷の店","消耗品費"],["書店","新聞図書費"],["銀行","支払手数料"]];
   S.receipts=[{id:1,date:"2027-02-14",shop:"書店",amount:9600,acc:"新聞図書費",status:"記帳済み"},{id:2,date:"2027-03-10",shop:"家電の店",amount:18400,acc:"消耗品費",status:"記帳済み"},{id:3,date:"2027-04-05",shop:"文具の店",amount:13600,acc:"消耗品費",status:"記帳済み"},{id:4,date:"2027-05-14",shop:"鉄道",amount:6800,acc:"旅費交通費",status:"記帳済み"},{id:5,date:"2027-06-17",shop:"喫茶店",amount:1280,acc:"",status:"問い",q:"初めての支払先です。打ち合わせの費用ですか、私用ですか。"}];
+  S.projects=[{id:"p1",name:"子ども食堂（月2回）",target:600000,confirmed:150000},{id:"p2",name:"放課後の学びの場",target:900000,confirmed:300000},{id:"p3",name:"多言語の入会案内づくり",target:250000,confirmed:0}];
+  S.grants=[
+   {id:"g1",name:"市の市民活動の助成",proj:"p2",applied:400000,adopted:400000,result:"採択",due:"2027-07-15",dueType:"中間の報告",progress:"報告の下書きをつくっている"},
+   {id:"g2",name:"L財団の助成",proj:"p1",applied:250000,adopted:0,result:"申請中",due:"2027-05-31",dueType:"結果の確認",progress:"通知がまだ届いていない"},
+   {id:"g3",name:"地域の共同募金",proj:"p1",applied:200000,adopted:200000,result:"採択",due:"2027-06-30",dueType:"入金の確認",progress:""},
+   {id:"g4",name:"M信用金庫の地域の助成",proj:"p3",applied:250000,adopted:0,result:"準備中",due:"2027-07-08",dueType:"申請の締切",progress:"見積もりを集めている"},
+   {id:"g5",name:"個人の方からの寄付（今年）",proj:"p2",applied:0,adopted:120000,result:"採択",due:"",dueType:"",progress:"お礼状を送った"}
+  ];
+  S.inv=[
+   {id:1,date:"2027-06-03",shop:"文具の店",rate:10,amount:13200,no:"T10●●●●●●●●●03",chk:"確かめ済み"},
+   {id:2,date:"2027-06-05",shop:"通信会社",rate:10,amount:4800,no:"T20●●●●●●●●●17",chk:"確かめ済み"},
+   {id:3,date:"2027-06-08",shop:"弁当の店（会議の昼食）",rate:8,amount:2160,no:"T30●●●●●●●●●42",chk:"確かめ済み",memo:"領収書の表示どおり 8％"},
+   {id:4,date:"2027-06-10",shop:"個人の翻訳者（謝礼）",rate:10,amount:22000,no:"",chk:"",none:true},
+   {id:5,date:"2027-06-12",shop:"スーパー",rate:null,amount:3240,no:"T40●●●●●●●●●58",chk:"確かめ済み",ask:"税率ごとの内訳が、写しから読み取れませんでした。領収書には、どう書いてありますか。",hold:"お尋ね中"},
+   {id:6,date:"2027-06-14",shop:"印刷の店",rate:10,amount:6800,no:"T50●●●●●●●●●66",chk:"見つからない"},
+   {id:7,date:"2027-06-15",shop:"郵便局（切手）",rate:0,amount:840,no:"",chk:"",memo:"切手（非課税）"}
+  ];
   S.shifts=[];
   [2,4,7,9,11,14,16,18].forEach(function(d){S.shifts.push({date:"2027-06-"+String(d).padStart(2,"0"),name:"Iさん（事務）",in:"09:30",out:"15:30",rest:60,memo:""})});
   [1,3,8,10,15,17,18].forEach(function(d){S.shifts.push({date:"2027-06-"+String(d).padStart(2,"0"),name:"Jさん（制作の手伝い）",in:"13:00",out:d===18?"":"17:30",rest:0,memo:d===18?"退勤の記録がない":""})});
@@ -539,6 +726,7 @@ var ACTS={
   seikyu:function(){var d=deal("2027-005");d.status="請求済";d.invoiceNo="I-2027-005";d.payBy="2027-07-31";jr([TODAY,"くらしのしおり 納品・請求","E工務店","売掛金","売上高",150000,"I-2027-005 請求書","納品の日に計上"]);return "E工務店への請求書を出しました。案件は「請求済」に移り、帳簿に1行、売上と未入金に15万円が入りました。"},
   nyukin:function(){var d=deal("2027-003");d.status="入金済";d.paidDate=TODAY;d.paidAmount=120000;jr([TODAY,"入金","D協同組合","普通預金","売掛金",120000,"通帳の明細 6月"]);return "D協同組合からの入金を確かめました。案件は「入金済」に移り、未入金が12万円へり、口座の残高がふえました。"},
   taikin:function(){S.shifts.forEach(function(r){if(r.date==="2027-06-18"&&!r.out){r.out="17:30";r.memo="本人に確かめて、あとから記録"}});return "Jさんの6月18日の退勤を入れました。「いま気にかけること」が一つ減り、6月に働いた時間の合計が変わりました。"},
+  saitaku:function(){S.grants.forEach(function(g){if(g.id==="g2"){g.result="採択";g.adopted=250000;g.due="2027-07-31";g.dueType="入金の確認";g.progress="採択の通知が届いた"}});return "L財団の助成に、採択の額を入れました。子ども食堂の資金が目標に届き、「目標までの不足」が25万円へりました。過ぎていた「結果の確認」は消え、次の期限は「入金の確認」になりました。"},
   ryoshu:function(){jr([TODAY,"見本の印刷代","印刷の店","消耗品費","普通預金",6800,"20270620_印刷代_6800円.pdf","支払先と科目の対応表から"]);S.receipts.push({id:9,date:TODAY,shop:"印刷の店",amount:6800,acc:"消耗品費",status:"記帳済み"});return "領収書を1枚、スマホから送りました。対応表にある支払先なので、そのまま帳簿に1行入り、経費と内訳、口座の残高が変わりました。"}
 };
 var KEYS=["sales","exp","urikake","yokin","hours"];
@@ -549,7 +737,7 @@ function mark(before,after){
 document.getElementById("acts").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b||b.disabled)return;
   var act=b.getAttribute("data-act"),said=document.getElementById("said");
-  if(act==="reset"){seed();render();document.querySelectorAll("#acts button").forEach(function(x){x.disabled=false});document.querySelectorAll("nav a.upd").forEach(function(x){x.classList.remove("upd")});tell("はじめの状態に戻しました。","",null,null);return}
+  if(act==="reset"){seed();SAVED=snap();$("savestat").textContent="記録は、お手元のファイルに残せます。";render();document.querySelectorAll("#acts button").forEach(function(x){x.disabled=false});document.querySelectorAll("nav a.upd").forEach(function(x){x.classList.remove("upd")});tell("はじめの状態に戻しました。","",null,null);return}
   var before=compute();
   var msg=ACTS[act]();b.disabled=true;
   var after=render();mark(before,after);tell(msg,act,before,after);
@@ -567,8 +755,26 @@ document.getElementById("v-receipts").addEventListener("click",function(e){
   var after=render();mark(before,after);tell(msg2,"answer",before,after);
 });
 document.getElementById("said").addEventListener("click",function(e){var g=e.target.getAttribute&&e.target.getAttribute("data-go");if(!g)return;location.hash="#"+g;var n=document.querySelector(".app");if(n)n.scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("v-invoice").addEventListener("change",function(e){
+  var x=e.target;if(!x.getAttribute||!x.getAttribute("data-k"))return;var id=Number(x.getAttribute("data-id")),r=null;S.inv.forEach(function(v){if(v.id===id)r=v});if(!r)return;
+  var before=compute(),msg;
+  if(x.getAttribute("data-k")==="rate"){r.zei=x.value==="z";r.rate=x.value===""||x.value==="z"?null:Number(x.value);r.ask="";r.hold="";if(!r.none)r.memo=r.zei?"":"ご本人が直した";msg=r.zei?"「税理士に確かめる」の印をつけました。区分は決めずに、税理士にお渡しする一覧に出します。":"税率を直しました。税率ごとの合計にも、すぐに入ります。"}
+  else{r.chk=x.value;msg=x.value==="確かめ済み"?"番号を「確かめ済み」にしました。合計に入ります。":"番号の確かめを直しました。確かめ済みになるまで、合計には入れません。"}
+  var after=render();tell(msg,"inv",before,after);
+});
+document.getElementById("v-invoice").addEventListener("click",function(e){
+  var x=e.target.closest("#exp button");
+  if(x){$("exp-said").textContent=x.getAttribute("data-soft")+" の税区分の名前に合わせて、日付・相手先・金額・税率・登録番号の有無を1行ずつ並べたファイルを書き出します。「インボイスなし」の行は、経過措置の区分で出します。確かめ中の行と、「税理士に確かめる」の行は、書き出しに入れず、別の一覧に出します。この見本では、書き出しは行いません。";return}
+  var b=e.target.closest(".ask2 button");if(!b)return;var id=Number(b.parentNode.getAttribute("data-id")),r=null;S.inv.forEach(function(v){if(v.id===id)r=v});if(!r)return;
+  var before=compute(),msg;
+  if(b.getAttribute("data-a")==="8"){r.rate=8;r.ask="";r.hold="";r.memo="ご本人の答えから（領収書の表示は 8％）";msg="お答えを受けて、スーパーの行を 8％ として残しました。税率ごとの合計にも入りました。"}
+  else{r.ask="";r.hold="";r.zei=true;msg="この行は、区分を決めずに「税理士に確かめる」の印をつけて残しました。書き出しには入れず、税理士にお渡しする一覧に載せます。"}
+  var after=render();tell(msg,"inv",before,after);
+});
+document.querySelector(".app").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".todo .jump");if(!b)return;location.hash="#"+b.getAttribute("data-go");document.querySelector(".app nav").scrollIntoView({behavior:"smooth",block:"start"})});
+$("savebtn").addEventListener("click",saveLocal);
 window.addEventListener("hashchange",route);
-seed();route();render();
+seed();SAVED=snap();route();render();
 })();
 </script>
 </body>
