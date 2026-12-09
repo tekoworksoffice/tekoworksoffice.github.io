@@ -17,15 +17,15 @@
 .t2-art .wide{display:none;position:relative;max-width:var(--wide);margin:0 auto}
 .t2-art .wide span{position:absolute;top:86%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:700;font-size:clamp(.95rem,1.7vw,1.25rem);letter-spacing:.12em;white-space:nowrap}
 @media(min-width:760px){.hero.t2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}.hero.t2 .tx{display:block}.t2-art{margin:0;border-radius:6px;overflow:hidden}.t2-art .narrow{max-width:none}.hero.t2 h1{font-size:clamp(1.9rem,3.6vw,3rem)}}
-.t2-art.b .pan{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t2-art.b .pan::-webkit-scrollbar{display:none}
-.t2-art.b .in{position:relative;height:clamp(250px,74vw,330px);aspect-ratio:2172/604}
-.t2-art.b .in img{display:block;height:100%;width:auto;max-width:none}
-.t2-art.b .in span{position:absolute;top:88%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:700;font-size:1.05rem;letter-spacing:.12em;white-space:nowrap}
-@media(min-width:760px){.hero.t2.b{display:flex;align-items:stretch;gap:0}.hero.t2.b .tx{display:contents}.hero.t2.b h1{font-size:clamp(1.9rem,4.6vw,3.4rem)}.t2-art.b{margin:var(--s4) 0 0;border-radius:6px;overflow:hidden}.t2-art.b .in{height:clamp(380px,36vw,470px)}.t2-art.b .in span{font-size:clamp(1.1rem,1.6vw,1.3rem)}}
+.t2-art.b .sl{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t2-art.b .sl::-webkit-scrollbar{display:none}
+.t2-art.b figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start}
+.t2-art.b figure img{display:block;width:100%;height:auto}
+.t2-art.b figcaption{padding:6px 0 16px;text-align:center;font-family:var(--mincho);font-weight:700;font-size:1.15rem;letter-spacing:.14em}
+@media(min-width:760px){.hero.t2.b{display:flex;align-items:stretch;gap:0}.hero.t2.b .tx{display:contents}.hero.t2.b h1{font-size:clamp(1.9rem,4.6vw,3.4rem)}.t2-art.b{margin:var(--s4) 0 0;border-radius:6px;overflow:hidden}.t2-art.b figure{flex-basis:50%}.t2-art.b figcaption{font-size:1.3rem}}
 .lev{position:relative;overflow:hidden}.lev img{position:absolute;left:0;top:0;width:100%;height:100%}.lev .base{position:relative;height:auto}
-.lev .hito{transform-origin:16.36% 94.3%;animation:lev-h 1.6s cubic-bezier(.25,.8,.25,1) .7s both}
-.lev .arm{transform-origin:52% 65.45%;animation:lev-a 1.6s cubic-bezier(.25,.8,.25,1) .7s both}
-@keyframes lev-h{from{transform:rotate(-4deg)}to{transform:none}}@keyframes lev-a{from{transform:rotate(5deg)}to{transform:none}}
+.lev .hito{transform-origin:9.09% 94.43%;animation:lev-h 1.6s cubic-bezier(.25,.8,.25,1) .7s both}
+.lev .arm{transform-origin:70.55% 75.23%;animation:lev-a 1.6s cubic-bezier(.25,.8,.25,1) .7s both}
+@keyframes lev-h{from{transform:rotate(-6deg)}to{transform:none}}@keyframes lev-a{from{transform:rotate(4deg)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.lev .hito,.lev .arm{animation:none}}
 .t2-cards{display:grid;gap:var(--s5);margin-top:var(--s4)}
 @media(min-width:760px){.t2-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
@@ -60,8 +60,8 @@
 .more a,.after a,.band .profile .bio a{display:inline-block;padding:12px 0}
 .news a{display:inline-block;padding:6px 0}
 .site-foot a{display:inline-block;padding:9px 0}
-.site-head .logo svg{display:block;width:auto;height:64px}
-@media(max-width:600px){.site-head .logo svg{height:52px}}
+.site-head .logo svg{display:block;width:auto;height:66px;margin-left:-11px}
+@media(max-width:600px){.site-head .logo svg{height:56px;margin-left:-9px}}
 
 /* ── 2026-12 作り直し：カードから入るページ ── */
 .t2-ph{max-width:var(--wide);margin:0 auto;padding:var(--s2) 0 0;display:grid;gap:var(--s4)}
