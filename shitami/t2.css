@@ -1,19 +1,27 @@
 
 /* ── 2026-12 作り直し：トップ ── */
 .ph span{display:inline-block}
-.hero.t2{min-height:0;display:block;padding:var(--s3) 0 0;max-width:var(--wide);margin:0 auto}
+.hero.t2{min-height:0;display:flex;flex-direction:column;padding:var(--s2) 0 0;max-width:var(--wide);margin:0 auto}
+.hero.t2 .tx{display:contents}.hero.t2 .dare{order:1}.hero.t2 h1{order:2}.hero.t2 .t2-art{order:3}.hero.t2 .what{order:4}.hero.t2 .acts{order:5}
 .hero.t2 h1{font-size:clamp(1.9rem,7.6vw,3.5rem);line-height:1.45;letter-spacing:.03em;margin:0;white-space:normal}
 .hero.t2 h1 span{display:inline-block}
+.hero.t2 .dare{position:relative;margin:0 0 var(--s3);padding-left:24px;font-family:var(--mincho);font-weight:700;font-size:clamp(1rem,1.7vw,1.35rem);line-height:1.7;letter-spacing:.04em}
+.hero.t2 .dare::before{content:"";position:absolute;left:0;top:.52em;width:13px;height:13px;background:var(--brass);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .hero.t2 .what{margin-top:var(--s3);font-size:1rem;line-height:1.9;color:var(--ink)}
 .hero.t2 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
 .hero.t2 .acts .button{margin-top:0;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;font-family:inherit;font-size:1rem;font-weight:700;line-height:1.2;text-decoration:none;box-sizing:border-box}
 .hero.t2 .acts .button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.t2-art{margin:var(--s4) calc(-1 * var(--gutter)) 0;background:var(--paper)}
+.t2-art{margin:var(--s3) calc(-1 * var(--gutter)) 0;background:var(--paper)}
 .t2-art img{display:block;width:100%;height:auto}
 .t2-art .narrow{max-width:520px;margin:0 auto}
 .t2-art .wide{display:none;position:relative;max-width:var(--wide);margin:0 auto}
 .t2-art .wide span{position:absolute;top:86%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:700;font-size:clamp(.95rem,1.7vw,1.25rem);letter-spacing:.12em;white-space:nowrap}
-@media(min-width:760px){.hero.t2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}.t2-art{margin:0;border-radius:6px;overflow:hidden}.t2-art .narrow{max-width:none}.hero.t2 h1{font-size:clamp(1.9rem,3.6vw,3rem)}}
+@media(min-width:760px){.hero.t2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}.hero.t2 .tx{display:block}.t2-art{margin:0;border-radius:6px;overflow:hidden}.t2-art .narrow{max-width:none}.hero.t2 h1{font-size:clamp(1.9rem,3.6vw,3rem)}}
+.t2-art.b .pan{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t2-art.b .pan::-webkit-scrollbar{display:none}
+.t2-art.b .in{position:relative;height:clamp(250px,74vw,330px);aspect-ratio:2172/604}
+.t2-art.b .in img{display:block;height:100%;width:auto;max-width:none}
+.t2-art.b .in span{position:absolute;top:88%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:700;font-size:1.05rem;letter-spacing:.12em;white-space:nowrap}
+@media(min-width:760px){.hero.t2.b{display:flex}.hero.t2.b .tx{display:contents}.hero.t2.b h1{font-size:clamp(1.9rem,4.6vw,3.4rem)}.t2-art.b{margin:var(--s4) 0 0}.t2-art.b .pan{overflow:hidden}.t2-art.b .in{height:auto;width:100%}.t2-art.b .in img{width:100%;height:auto}.t2-art.b .in span{font-size:clamp(.95rem,1.7vw,1.25rem)}}
 .t2-cards{display:grid;gap:var(--s5);margin-top:var(--s4)}
 @media(min-width:760px){.t2-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 .t2-card{position:relative;display:block;text-decoration:none;color:inherit}
@@ -72,7 +80,8 @@
 @media(min-width:760px){.t2-fuda{grid-template-columns:.8fr .8fr 1.5fr 1.1fr}}
 .t2-mihons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin-top:var(--s3);max-width:44rem}
 @media(min-width:760px){.t2-mihons{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.t2-mihon{display:block;text-decoration:none;color:inherit}
+.t2-mihon{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit}
+.t2-mihon .fg{width:100%;box-sizing:border-box}.t2-mihon .s{flex:1}
 .t2-mihon .fg{display:block;background:var(--paper);border-radius:6px;padding:14% 16% 0;overflow:hidden;aspect-ratio:1/1.05}
 .t2-mihon .fg img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px #D9DDD9}
 .t2-mihon .fg.pcshot{padding:5% 5% 0;aspect-ratio:auto}.t2-mihon .fg.pcshot img{border-radius:6px 6px 0 0}
