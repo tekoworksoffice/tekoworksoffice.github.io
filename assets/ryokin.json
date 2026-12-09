@@ -1,0 +1,21 @@
+{
+  "_note": "料金の数字は、この1か所に置く。トップ、料金のページ、問いのシートが、ここを読む。額を変える時は、ここだけを直す（決めるのは方針と関さん）。",
+  "updated": "2026-12-09",
+  "otameshi": 50000,
+  "shiori_isshiki_rei": 350000,
+  "mendan_kara": 150000,
+  "daicho": {
+    "kihon": 200000,
+    "tsuika": {
+      "keikaku": 40000,
+      "shuttaikin": 40000,
+      "meibo": 40000,
+      "yoyaku": 40000,
+      "zaiko": 40000,
+      "josei": 60000
+    },
+    "hoshu_nen": 60000
+  },
+  "yago_logo": 200000,
+  "site_made_kara": 450000
+}

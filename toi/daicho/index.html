@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>問いのシート（てこ台帳）｜てこ</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#fff;--ink:#23302B;--soft:#66706B;--line:#D9DDD9;--brass:#A9823F;--paper:#F4F1EA;--mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--gothic:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);font-size:1rem;line-height:1.8;line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2,p,ul,ol{margin:0}
+h1,h2,.mi{font-family:var(--mincho);font-weight:700;letter-spacing:.04em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:34rem;margin:0 auto;padding:20px 22px 56px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .name{font-size:.82rem;color:var(--soft)}
+.top svg{height:38px;width:auto;display:block}
+.prog[hidden]{display:none}
+.ph{display:inline-block}
+.prog{display:flex;align-items:center;gap:12px;margin:18px 0 6px;min-height:44px}
+.prog svg{width:72px;height:44px;flex:none}
+.prog .bar{transition:transform .5s ease;transform-origin:36px 34px}
+@media (prefers-reduced-motion:reduce){.prog .bar{transition:none}}
+.prog .left{font-size:.82rem;color:var(--soft)}
+main{flex:1;padding-top:14px}
+.why{font-size:.84rem;color:var(--soft);line-height:1.7;margin:0 0 10px}
+h1{font-size:1.5rem;line-height:1.5}
+h2{font-size:1.32rem;line-height:1.55;margin-bottom:6px}
+.hint{font-size:.84rem;color:var(--soft);margin-bottom:18px}
+.opts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;text-align:left;background:var(--ground);border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.5}
+.opt .mk{flex:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.opt.multi .mk{border-radius:5px}
+.opt[aria-pressed="true"],.opt[aria-checked="true"]{border-color:var(--ink);background:var(--paper)}
+.opt[aria-pressed="true"] .mk::after,.opt[aria-checked="true"] .mk::after{content:"";width:10px;height:10px;background:var(--ink);border-radius:inherit}
+.opt.later{border-style:dashed;color:var(--soft)}
+.grp{margin-top:22px}.grp>p{font-size:.9rem;font-weight:700;margin-bottom:8px}
+.grp .opts{margin-top:0}
+label.f{display:block;font-size:.9rem;font-weight:700;margin:20px 0 6px}
+input.t,textarea.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--ground);min-height:52px}
+textarea.t{min-height:96px;resize:vertical}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.btn{min-height:52px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink)}
+.back{background:none;border:0;padding:12px 4px;min-height:48px;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:.3em}
+.lead{margin-top:12px;color:var(--ink)}
+.small{font-size:.84rem;color:var(--soft);line-height:1.7;margin-top:12px}
+.sum{margin-top:18px;border-top:1.5px solid var(--ink)}
+.sum .r{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sum .r small{display:block;color:var(--soft);font-size:.8rem;line-height:1.5}
+.sum .r b{font-weight:400;white-space:nowrap}
+.sum .tot{border-bottom:1.5px solid var(--ink)}
+.sum .tot b{font-family:var(--mincho);font-weight:700;font-size:1.5rem}
+.tag{display:inline-block;font-size:.78rem;color:var(--brass);border:1px solid var(--brass);border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
+.box{background:var(--paper);padding:16px 18px;border-radius:10px;margin-top:16px}
+.box p+p{margin-top:6px}
+.map{margin-top:18px;display:grid;gap:14px}
+.map section{border-top:1.5px solid var(--ink);padding-top:10px}
+.map h3{font-family:var(--mincho);font-size:1.05rem;margin:0 0 6px;letter-spacing:.04em}
+.map ul{padding-left:1.1em;margin:0;font-size:.92rem;line-height:1.75}
+.err{color:#8a3b12;font-size:.86rem;margin-top:8px;min-height:1.4em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-height:1.7;background:var(--paper);padding:14px 16px;border-radius:10px;margin-top:14px;max-height:40svh;overflow:auto}
+@media print{.nav,.top,.prog{display:none}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/" aria-label="てこ トップへ"><svg viewBox="0 0 120 60" role="img" aria-label="てこ"><g transform="translate(4 6) scale(.42)"><path d="M14 82 L106 46" stroke="#23302B" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M66 89 L78 62 L90 89 Z" fill="#A9823F"/><circle cx="100" cy="30" r="11" fill="#23302B"/></g><text x="58" y="40" font-family="'Zen Old Mincho',serif" font-weight="700" font-size="24" fill="#23302B" letter-spacing="2">てこ</text></svg></a>
+    <span class="name">問いのシート｜「てこ台帳」</span>
+  </div>
+  <div class="prog" id="prog" hidden>
+    <svg viewBox="0 0 72 44" aria-hidden="true"><g class="bar" id="bar"><path d="M8 34 H64" stroke="#23302B" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="60" cy="26" r="5.5" fill="#23302B"/></g><path d="M29 44 L36 30 L43 44 Z" fill="#A9823F"/></svg>
+    <span class="left" id="left" role="status"></span>
+  </div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTn5hYKEAZrx5kjPSyr3JmMmehF7utvAuqhnEqFuYkdES1syBRy2pf0kzVzSpmwqVc/exec';
+  var MAIL = 'info@teko-works.jp';
+  var PREVIEW = false;            /* 下見では true にし、送らない */
+  var RYOKIN = null;              /* /assets/ryokin.json から読む。下見では組み込む */
+  var KEY = 'teko-toi-daicho-v1';
+  var SHIKEN = /[?&]k=s(&|$)/.test(location.search);   /* 試していただく方の版（層3まで続けて。目安に札） */
+  var LATER = 'わからない・あとで';
+
+  var Q = [
+    { id: 'katachi', label: '事業の形', layer: 1, type: 'one', q: '事業の形を、|教えてください。', why: '台帳の言葉と項目を、|その形に|合わせるためです。',
+      opts: ['個人事業', '法人', '任意団体・NPO'],
+      note: '「てこ台帳」は、|日々の記録を|整える道具です。|経費になるかどうかの判断と、|申告書の作成は|行いません。' },
+    { id: 'ninzu', label: '使う人数', layer: 1, type: 'one', q: '台帳を使うのは、|何人ですか。', why: '保存のしかたが、|人数で変わるためです。',
+      opts: ['自分だけ', '2〜3人', 'それ以上'] },
+    { id: 'yatteiru', label: 'していること', layer: 1, type: 'multi', q: 'いま、していることを|選んでください。', hint: 'いくつでも選べます。', why: '要る表だけを|付けるためです。',
+      opts: ['請求書を出す', '源泉徴収される仕事がある', '手伝いの人の時間を記録する', '助成金や寄付を受けている', '予約や在庫を扱う'] },
+    { id: 'tema', label: '手間のかかること', layer: 1, type: 'multi', q: '手間がかかっているのは、|どれですか。', hint: 'いくつでも選べます。|ひとこと書き足すことも|できます。', why: 'いちばん効く所から、|つくるためです。',
+      opts: ['領収書の整理', '入金の確かめ', '支払調書との照らし合わせ', '減価償却', '申告前のまとめ'], text: 'ほかに、手間のかかること（なくても構いません）' },
+
+    { id: 'gyoshu', label: 'お仕事', layer: 2, type: 'text', q: 'お仕事を、|ひとことで|教えてください。', why: '科目と言葉を、|お仕事に合わせるためです。', ph: '例：映像の制作、ウェブサイトの設計' },
+    { id: 'tsukekata', label: 'いまの付け方', layer: 2, type: 'one', q: 'いま、記録は|何で付けていますか。', why: 'いまのやり方から、|無理なく移れる形に|するためです。',
+      opts: ['表計算', '会計ソフト', '紙', '人に任せている', '付けていない'] },
+    { id: 'jiki', label: '付ける時期', layer: 2, type: 'one', q: '付けるのは、|いつですか。', why: '台帳を開く頻度に合わせて、|画面をつくるためです。',
+      opts: ['申告の前にまとめて', '月ごと', 'そのつど'] },
+    { id: 'soft', layer: 2, type: 'group', q: '会計ソフトと税理士について、|教えてください。', why: '最後に渡す形（書き出し）を|合わせるためです。',
+      groups: [{ id: 'soft_a', label: '会計ソフト', opts: ['使っている', '使っていない'], text: 'ソフトの名前（分かれば）' }, { id: 'soft_b', label: '税理士', opts: ['お願いしている', 'お願いしていない'] }] },
+    { id: 'invoice', label: 'インボイスの登録番号', layer: 2, type: 'one', q: 'インボイスの登録番号|（Tで始まる番号）を、|持っていますか。', why: '請求書と記録に、|番号の欄が要るかが|決まるためです。|番号そのものは、|ここでは伺いません。',
+      opts: ['はい', 'いいえ'] },
+    { id: 'kiki', label: '開く機器', layer: 2, type: 'one', q: '台帳は、|何で開きますか。', why: '画面の大きさに合わせて|つくるためです。',
+      opts: ['パソコン', 'スマホ', '両方'] },
+
+    { id: 'pc', layer: 3, type: 'group', q: '使うパソコンとブラウザを、|教えてください。', why: '保存の動きが、|機種とブラウザで|変わるためです。',
+      groups: [{ id: 'pc_a', label: 'パソコン', opts: ['Mac', 'Windows'] }, { id: 'pc_b', label: 'ブラウザ', opts: ['Safari', 'Chrome', 'Edge', 'そのほか'] }] },
+    { id: 'koza', label: '口座とカードの呼び名', layer: 3, type: 'text', long: true, q: '仕事で使う|口座とカードを、|呼び名で教えてください。', why: '台帳の中の呼び名を、|先に入れておくためです。|番号や残高は、|書かないでください。', ph: '例：事業用の口座、事業用のカード、個人のカード' },
+    { id: 'csv', label: '明細のファイル', layer: 3, type: 'one', q: 'カードや口座の明細を、|ファイル（CSV）で|取り出せますか。', why: '明細を読み込む形にするかを|決めるためです。',
+      opts: ['取り出せる', '一部は取り出せる', '取り出せない'] },
+    { id: 'tatekae', label: '立て替え', layer: 3, type: 'one', q: '個人のカードや財布で、|仕事の費用を|立て替えることが|ありますか。', why: '立て替えを記録する欄が|要るかが決まるためです。',
+      opts: ['よくある', 'たまにある', 'ない'] },
+    { id: 'gensen', label: '源泉徴収される取引先', layer: 3, type: 'one', q: '源泉徴収される取引先は、|およそ何社ですか。', why: '支払調書と見比べる表の|大きさを決めるためです。',
+      opts: ['ない', '1〜3社', '4〜10社', '11社以上'] },
+    { id: 'maisu', label: '領収書（月）', layer: 3, type: 'one', q: '領収書は、|月におよそ何枚ですか。', why: '入力の手数を|見積もるためです。',
+      opts: ['10枚まで', '11〜30枚', '31枚以上'] },
+    { id: 'shinkoku', label: '申告の種類', layer: 3, type: 'one', q: '申告の種類を、|教えてください。', why: '帳簿の形を|合わせるためです。',
+      opts: ['青色', '白色'] },
+    { id: 'shisan', label: '続きの資産', layer: 3, type: 'one', q: '減価償却の途中の資産|（パソコン、機材など）は、|ありますか。', why: '資産の一覧の欄が|要るかが決まるためです。|金額は、ご自分で|台帳に入れます。',
+      opts: ['ある', 'ない'] },
+    { id: 'hajime', label: '始めたい時期', layer: 3, type: 'text', q: 'いつから、|使い始めたいですか。', why: '始める日を、|台帳に入れておくためです。', ph: '例：2027年1月から' },
+    { id: 'hikae', label: 'これまでの控えの場所', layer: 3, type: 'text', long: true, q: 'これまでの記録や領収書は、|どこに置いていますか。', why: '引き継ぎの控えを|つくるためです。|中身は伺いません。', ph: '例：表計算のファイルと、月ごとの封筒' }
+  ];
+
+  var S = load();
+  function load() { try { var j = JSON.parse(localStorage.getItem(KEY) || '{}'); return { a: j.a || {}, i: j.i || 'intro' }; } catch (e) { return { a: {}, i: 'intro' }; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function qs(layer) { return Q.filter(function (x) { return x.layer === layer; }); }
+  function seq() {
+    var s = ['intro'].concat(qs(1).map(function (x) { return x.id; }), ['meyasu'], qs(2).map(function (x) { return x.id; }), ['mitori']);
+    if (SHIKEN) s = s.concat(qs(3).map(function (x) { return x.id; }));
+    return s.concat(['renraku', 'kakunin', 'owari']);
+  }
+  function byId(id) { return Q.filter(function (x) { return x.id === id; })[0]; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ph(s) { return String(s == null ? '' : s).split('|').map(function (x) { return '<span class="ph">' + esc(x) + '</span>'; }).join(''); }
+  function pl(s) { return String(s == null ? '' : s).replace(/\|/g, ''); }
+  function yen(n) { return Number(n).toLocaleString('ja-JP') + '円'; }
+  var main = document.getElementById('main'), prog = document.getElementById('prog'), bar = document.getElementById('bar'), left = document.getElementById('left');
+
+  function go(id) { S.i = id; save(); render(); try { window.scrollTo(0, 0); main.focus({ preventScroll: true }); } catch (e) {} }
+  function step(d) { var s = seq(), k = s.indexOf(S.i); go(s[Math.max(0, Math.min(s.length - 1, k + d))]); }
+
+  function progress() {
+    var s = seq(), k = s.indexOf(S.i), ids = s.filter(function (x) { return byId(x); });
+    var done = ids.filter(function (x) { return s.indexOf(x) < k; }).length, rest = ids.length - done;
+    var on = !!byId(S.i);
+    prog.hidden = !(on || S.i === 'meyasu' || S.i === 'mitori' || S.i === 'renraku' || S.i === 'kakunin');
+    var t = ids.length ? done / ids.length : 0;
+    bar.style.transform = 'rotate(' + (14 - 28 * t).toFixed(1) + 'deg)';
+    left.textContent = on ? 'あと ' + rest + ' 問' : '';
+  }
+
+  function nav(nextLabel, canBack) {
+    return '<div class="nav">' + (canBack === false ? '<span></span>' : '<button type="button" class="back" data-act="back">もどる</button>') +
+      (nextLabel ? '<button type="button" class="btn" data-act="next">' + nextLabel + '</button>' : '<span></span>') + '</div>';
+  }
+  function optBtn(qid, label, kind, sel) {
+    var multi = kind === 'multi', later = label === LATER;
+    return '<li><button type="button" class="opt' + (multi ? ' multi' : '') + (later ? ' later' : '') + '" data-q="' + qid + '" data-v="' + esc(label) + '" ' +
+      (multi ? 'aria-pressed="' + (sel ? 'true' : 'false') + '"' : 'role="radio" aria-checked="' + (sel ? 'true' : 'false') + '"') + '><span class="mk" aria-hidden="true"></span><span>' + esc(label) + '</span></button></li>';
+  }
+
+  function render() {
+    var id = S.i, q = byId(id), a = S.a, h = '';
+    if (id === 'intro') {
+      h = '<h1>いまのやり方を、<br>教えてください。</h1>' +
+        '<p class="lead">' + ph('「てこ台帳」は、|あなたのやり方に|合わせてつくります。|そのために、|先にいくつか伺います。') + '</p>' +
+        '<div class="box"><p>' + ph('選ぶだけの問いが、|ほとんどです。|2分ほどで、|費用の目安が出ます。') + '</p><p>' + ph('金額、残高、|口座やカードの番号は、|伺いません。') + '</p><p>' + ph('途中で閉じても、|答えはこの端末に|残ります。') + '</p></div>' +
+        (SHIKEN ? '<p class="small">' + ph('試していただく方の版です。|目安の金額は|「通常の場合」のもので、|検証のあいだの費用は|0円です。') + '</p>' : '') +
+        '<div class="nav"><span></span><button type="button" class="btn" data-act="next">はじめる</button></div>';
+    } else if (q) {
+      h = '<p class="why">' + ph(q.why) + '</p><h2>' + ph(q.q) + '</h2>' + (q.hint ? '<p class="hint">' + ph(q.hint) + '</p>' : '');
+      if (q.type === 'one') {
+        h += '<ul class="opts" role="radiogroup" aria-label="' + esc(pl(q.q)) + '">' + q.opts.concat([LATER]).map(function (o) { return optBtn(q.id, o, 'one', a[q.id] === o); }).join('') + '</ul>' +
+          (q.note ? '<p class="small">' + ph(q.note) + '</p>' : '') + nav(a[q.id] ? 'つぎへ' : '');
+      } else if (q.type === 'multi') {
+        var cur = a[q.id] || [];
+        h += '<ul class="opts">' + q.opts.concat([LATER]).map(function (o) { return optBtn(q.id, o, 'multi', cur.indexOf(o) >= 0); }).join('') + '</ul>' +
+          (q.text ? '<label class="f" for="x-' + q.id + '">' + esc(q.text) + '</label><input class="t" id="x-' + q.id + '" data-t="' + q.id + '_memo" value="' + esc(a[q.id + '_memo']) + '">' : '') + nav('つぎへ');
+      } else if (q.type === 'text') {
+        h += (q.long ? '<textarea class="t" id="x-' + q.id + '" data-t="' + q.id + '" placeholder="' + esc(q.ph) + '" aria-label="' + esc(pl(q.q)) + '">' + esc(a[q.id]) + '</textarea>'
+          : '<input class="t" id="x-' + q.id + '" data-t="' + q.id + '" value="' + esc(a[q.id]) + '" placeholder="' + esc(q.ph) + '" aria-label="' + esc(pl(q.q)) + '">') +
+          '<p class="small">空のままでも、進めます。</p>' + nav('つぎへ');
+      } else if (q.type === 'group') {
+        h += q.groups.map(function (g) {
+          return '<div class="grp"><p>' + esc(g.label) + '</p><ul class="opts" role="radiogroup" aria-label="' + esc(g.label) + '">' + g.opts.concat([LATER]).map(function (o) { return optBtn(g.id, o, 'grp', a[g.id] === o); }).join('') + '</ul>' +
+            (g.text ? '<label class="f" for="x-' + g.id + '">' + esc(g.text) + '</label><input class="t" id="x-' + g.id + '" data-t="' + g.id + '_memo" value="' + esc(a[g.id + '_memo']) + '">' : '') + '</div>';
+        }).join('') + nav('つぎへ');
+      }
+    } else if (id === 'meyasu') { h = meyasu(); }
+    else if (id === 'mitori') { h = mitori(); }
+    else if (id === 'renraku') {
+      h = '<h2>' + ph('お名前と、ご連絡先を|教えてください。') + '</h2>' +
+        '<label class="f" for="r-name">お名前</label><input class="t" id="r-name" data-t="name" autocomplete="name" value="' + esc(a.name) + '">' +
+        '<label class="f" for="r-mail">メールアドレス</label><input class="t" id="r-mail" data-t="email" type="email" autocomplete="email" inputmode="email" value="' + esc(a.email) + '">' +
+        '<input class="hp" data-t="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<div class="box"><p>' + ph('答えは、|てこの関に届きます。|見るのは、関だけです。') + '</p><p>' + ph('お見積もりと、|台帳づくりにだけ使います。|ご依頼に進まなかった場合は、|3か月で消します。') + '</p></div>' +
+        '<p class="err" id="err" role="alert"></p>' + nav('答えを確かめる');
+    } else if (id === 'kakunin') {
+      h = '<h2>この内容で、送ります。</h2><p class="small">直したい所は、「もどる」で戻れます。</p><pre class="copy" id="copy">' + esc(bodyText()) + '</pre>' +
+        '<p class="err" id="err" role="alert"></p>' +
+        '<div class="nav"><button type="button" class="back" data-act="back">もどる</button><button type="button" class="btn" data-act="send">送る</button></div>';
+    } else if (id === 'owari') {
+      h = '<h1>受け取りました。</h1><p class="lead">ありがとうございます。2営業日以内に、ご記入のメールアドレスへお返事します。</p>' +
+        '<p class="small">答えの控えを、手元に残せます。</p><pre class="copy" id="copy">' + esc(bodyText()) + '</pre>' +
+        '<div class="nav"><button type="button" class="btn ghost" data-act="copy">控えをコピーする</button><button type="button" class="btn ghost" data-act="print">印刷する</button></div><p class="err" id="err" role="status"></p>';
+    }
+    main.innerHTML = h; progress();
+  }
+
+  function parts() {
+    var a = S.a, y = a.yatteiru || [], P = RYOKIN && RYOKIN.daicho, rows = [], notes = [];
+    if (!P) return null;
+    var inc = ['案件と入金の控え', '帳簿と、科目ごとの合計'];
+    if (y.indexOf('請求書を出す') >= 0) inc.push('請求の控え');
+    if (y.indexOf('源泉徴収される仕事がある') >= 0) inc.push('源泉徴収された額の控え');
+    rows.push({ n: '「てこ台帳」基本', s: inc.join('、'), v: P.kihon });
+    if (y.indexOf('手伝いの人の時間を記録する') >= 0) rows.push({ n: '出退勤の記録', s: '手伝いの人の時間', v: P.tsuika.shuttaikin });
+    if (y.indexOf('助成金や寄付を受けている') >= 0) rows.push({ n: '助成金や寄付の記録', s: '期限と進み具合', v: P.tsuika.josei });
+    if (y.indexOf('予約や在庫を扱う') >= 0) rows.push({ n: '予約、または在庫の表', s: '1つの場合。両方なら、もう1つ分', v: P.tsuika.yoyaku });
+    if (a.ninzu && a.ninzu !== '自分だけ' && a.ninzu !== LATER) notes.push('何人かで同じ時に使う形は、いま試しているところです。ご相談のときに、使い方を伺います。');
+    var tot = rows.reduce(function (t, r) { return t + r.v; }, 0);
+    return { rows: rows, total: tot, notes: notes };
+  }
+  function meyasu() {
+    var p = parts();
+    if (!p) return '<h2>費用の目安</h2><p class="lead">いま、金額を読み込めませんでした。目安は、<a href="/ryokin/">料金のページ</a>でご覧いただけます。</p>' + nav('つづける');
+    return '<h2>費用の目安です。</h2>' +
+      (SHIKEN ? '<p><span class="tag">通常の場合の目安</span><span class="tag">検証のあいだは0円</span></p>' : '') +
+      '<div class="sum">' + p.rows.map(function (r) { return '<div class="r"><span>' + esc(r.n) + '<small>' + ph(r.s.split('、').join('、|')) + '</small></span><b>' + yen(r.v) + '</b></div>'; }).join('') +
+      '<div class="r tot"><span>合わせて</span><b>' + yen(p.total) + '</b></div></div>' +
+      p.notes.map(function (n) { return '<p class="small">' + esc(n) + '</p>'; }).join('') +
+      '<p class="small">' + ph('つくる時に|一度だけの費用です。|月々の利用料は、|かかりません。|目安なので、|正式な金額は|見積書でお伝えします。') + '</p>' +
+      '<div class="box"><p>' + ph('つづけて、|いまのやり方を|教えてください。|3分ほどです。') + '</p><p>' + ph('答えると、|「あなたの事務の|見取り図」が1枚、|手元に残ります。') + '</p></div>' +
+      '<div class="nav"><button type="button" class="back" data-act="back">もどる</button><button type="button" class="btn" data-act="next">つづける</button></div>' +
+      '<div class="nav" style="margin-top:8px"><span></span><button type="button" class="back" data-act="skip2">ここまでで、送る</button></div>';
+  }
+  function mitoriData() {
+    var a = S.a, t = a.tema || [], ima = [], kawaru = [], jibun = [], kaenai = [];
+    if (a.gyoshu) ima.push('お仕事：' + a.gyoshu);
+    if (a.tsukekata && a.tsukekata !== LATER) ima.push('記録：' + a.tsukekata + (a.jiki && a.jiki !== LATER ? '（' + a.jiki + '）' : ''));
+    if (a.soft_a === '使っている') ima.push('会計ソフト：' + (a.soft_a_memo || '使っている'));
+    if (a.soft_b === 'お願いしている') ima.push('税理士：お願いしている');
+    var tt = t.filter(function (x) { return x !== LATER; }); if (a.tema_memo) tt.push(a.tema_memo);
+    if (tt.length) ima.push('手間のかかること：' + tt.join('、'));
+    if (!ima.length) ima.push('（まだ伺っていません）');
+    if (a.jiki === '申告の前にまとめて') kawaru.push('まとめてではなく、月ごとに少しずつ済ませる形に');
+    if (t.indexOf('領収書の整理') >= 0) kawaru.push('支払いを、一つの画面に記録する。カードや銀行の明細は、ファイルで読み込める');
+    if (t.indexOf('入金の確かめ') >= 0) kawaru.push('請求と入金を並べて控える。まだの入金が、ひと目で分かる');
+    if (t.indexOf('支払調書との照らし合わせ') >= 0) kawaru.push('源泉徴収された額を取引先ごとに控え、支払調書と見比べる');
+    if (t.indexOf('減価償却') >= 0) kawaru.push('資産の一覧を、台帳の中に持つ（減価償却費の計算は、ご自分か税理士で）');
+    if (t.indexOf('申告前のまとめ') >= 0) kawaru.push('科目ごとの合計と仕訳の一覧を、会計ソフトに渡せる形で出す');
+    if (!kawaru.length) kawaru.push('日々の入金と支払いを、一つの画面に記録する', '科目ごとの合計と、仕訳の一覧を出す');
+    jibun.push('屋号と、使い始める日', '口座とカードの呼び名、年初の残高', '日々の金額');
+    if (t.indexOf('減価償却') >= 0 || a.shisan === 'ある') jibun.push('続きの資産（名前、取得した年月、金額）');
+    if (a.soft_a === '使っている') kaenai.push('申告は、これまでどおり会計ソフトで');
+    if (a.soft_b === 'お願いしている') kaenai.push('税の判断は、これまでどおり税理士と');
+    kaenai.push('経費になるかどうかの判断と、申告書の作成は、ご自分（または税理士）で');
+    return { ima: ima, kawaru: kawaru, jibun: jibun, kaenai: kaenai };
+  }
+  function mitori() {
+    var m = mitoriData();
+    function ul(x) { return '<ul>' + x.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'; }
+    return '<h2>' + ph('あなたの事務の|見取り図です。') + '</h2><p class="small">' + ph('答えから、つくりました。|あとで直せます。|数字は入っていません。') + '</p>' +
+      '<div class="map"><section><h3>いまのやり方</h3>' + ul(m.ima) + '</section><section><h3>「てこ台帳」で、こう変わる</h3>' + ul(m.kawaru) + '</section>' +
+      '<section><h3>ご自分で入れるもの</h3>' + ul(m.jibun) + '<p class="small">数字は、てこは見ません。預かりません。</p></section><section><h3>変えないもの</h3>' + ul(m.kaenai) + '</section></div>' +
+      nav(SHIKEN ? 'つづける' : '連絡先へ');
+  }
+  function ans(id) { var v = S.a[id]; if (Array.isArray(v)) v = v.join('、'); return v || '（まだ）'; }
+  function bodyText() {
+    var a = S.a, L = [], p = parts(), m = mitoriData();
+    L.push('問いのシート（てこ台帳）' + (SHIKEN ? '｜試していただく方の版' : ''), '');
+    L.push('お名前：' + (a.name || ''), 'メールアドレス：' + (a.email || ''), '');
+    [1, 2, 3].forEach(function (ly) {
+      if (ly === 3 && !SHIKEN) return;
+      L.push(['', '■ 目安まで', '■ いまのやり方', '■ つくる前に'][ly]);
+      qs(ly).forEach(function (q) {
+        if (q.type === 'group') q.groups.forEach(function (g) { L.push(g.label + '：' + ans(g.id) + (a[g.id + '_memo'] ? '（' + a[g.id + '_memo'] + '）' : '')); });
+        else L.push((q.label || pl(q.q).replace(/[。、]$/, '')) + '：' + ans(q.id) + (a[q.id + '_memo'] ? '／' + a[q.id + '_memo'] : ''));
+      });
+      L.push('');
+    });
+    if (p) { L.push('■ 費用の目安' + (SHIKEN ? '（通常の場合。検証のあいだは0円）' : '')); p.rows.forEach(function (r) { L.push(r.n + '：' + yen(r.v)); }); L.push('合わせて：' + yen(p.total), ''); }
+    L.push('■ 見取り図', '［いまのやり方］' + m.ima.join('／'), '［こう変わる］' + m.kawaru.join('／'), '［ご自分で入れるもの］' + m.jibun.join('／'), '［変えないもの］' + m.kaenai.join('／'));
+    return L.join('\n');
+  }
+  function setErr(t) { var e = document.getElementById('err'); if (e) e.textContent = t; }
+  function send(btn) {
+    var a = S.a;
+    if (a.website) { go('owari'); return; }
+    if (PREVIEW) { go('owari'); return; }
+    btn.disabled = true; btn.textContent = '送っています';
+    fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ subject: '【てこ 問いのシート】てこ台帳｜' + a.name + ' 様', kind: '問いのシート（てこ台帳）', name: a.name, org: '', email: a.email, body: bodyText(), page: location.pathname + location.search }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) go('owari'); else throw new Error(); })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = '送る';
+        var e = document.getElementById('err'); if (e) e.innerHTML = '送れませんでした。答えは、この端末に残っています。もう一度お試しいただくか、上の内容をコピーして <a href="mailto:' + MAIL + '">' + MAIL + '</a> へお送りください。';
+      });
+  }
+
+  main.addEventListener('click', function (e) {
+    var o = e.target.closest('.opt'), b = e.target.closest('[data-act]');
+    if (o) {
+      var qid = o.getAttribute('data-q'), v = o.getAttribute('data-v'), q = byId(S.i);
+      if (q && q.type === 'multi') {
+        var cur = (S.a[qid] || []).slice(), k = cur.indexOf(v);
+        if (v === LATER) cur = k >= 0 ? [] : [LATER]; else { cur = cur.filter(function (x) { return x !== LATER; }); k = cur.indexOf(v); if (k >= 0) cur.splice(k, 1); else cur.push(v); }
+        S.a[qid] = cur; save(); keep(); render();
+      } else if (q && q.type === 'group') { S.a[qid] = v; save(); keep(); render(); }
+      else { S.a[qid] = v; save(); if (q && q.note) render(); else step(1); }
+      return;
+    }
+    if (!b) return;
+    var act = b.getAttribute('data-act'); keep();
+    if (act === 'next') {
+      if (S.i === 'renraku') {
+        var a = S.a;
+        if (!a.name || !a.email) { setErr('お名前とメールアドレスを、ご記入ください。'); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email)) { setErr('メールアドレスの形を、ご確認ください。'); return; }
+      }
+      step(1);
+    } else if (act === 'back') step(-1);
+    else if (act === 'skip2') go('renraku');
+    else if (act === 'send') send(b);
+    else if (act === 'print') window.print();
+    else if (act === 'copy') {
+      var t = bodyText();
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { setErr('コピーしました。'); }, function () { setErr('コピーできませんでした。上の文を選んで、コピーしてください。'); });
+    }
+  });
+  function keep() { Array.prototype.forEach.call(main.querySelectorAll('[data-t]'), function (el) { S.a[el.getAttribute('data-t')] = el.value.trim(); }); save(); }
+  main.addEventListener('input', function (e) { if (e.target.matches('[data-t]')) { S.a[e.target.getAttribute('data-t')] = e.target.value.trim(); save(); if (S.i === 'renraku') setErr(''); } });
+
+  if (S.i === 'owari') S.i = 'intro';
+  if (seq().indexOf(S.i) < 0) S.i = 'intro';
+  function start() { render(); }
+  if (RYOKIN) start();
+  else fetch('/assets/ryokin.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { RYOKIN = j; start(); }).catch(function () { start(); });
+})();
+</script>
+</body>
+</html>
