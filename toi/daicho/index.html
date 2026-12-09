@@ -263,7 +263,7 @@ pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-he
     if (t.indexOf('入金の確かめ') >= 0) kawaru.push('請求と入金を並べて控える。まだの入金が、ひと目で分かる');
     if (t.indexOf('支払調書との照らし合わせ') >= 0) kawaru.push('源泉徴収された額を取引先ごとに控え、支払調書と見比べる');
     if (t.indexOf('減価償却') >= 0) kawaru.push('資産の一覧を、台帳の中に持つ（減価償却費の計算は、ご自分か税理士で）');
-    if (t.indexOf('申告前のまとめ') >= 0) kawaru.push('科目ごとの合計と仕訳の一覧を、会計ソフトに渡せる形で出す');
+    if (t.indexOf('申告前のまとめ') >= 0) kawaru.push('科目ごとの合計を出す。仕訳の一覧を、ファイル（CSV）で出す（形は、お使いのソフトに合わせて整えます）');
     if (!kawaru.length) kawaru.push('日々の入金と支払いを、一つの画面に記録する', '科目ごとの合計と、仕訳の一覧を出す');
     jibun.push('屋号と、使い始める日', '口座とカードの呼び名、年初の残高', '日々の金額');
     if (t.indexOf('減価償却') >= 0 || a.shisan === 'ある') jibun.push('続きの資産（名前、取得した年月、金額）');
