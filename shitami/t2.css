@@ -13,7 +13,7 @@
 .t2-art .narrow{max-width:520px;margin:0 auto}
 .t2-art .wide{display:none;position:relative;max-width:var(--wide);margin:0 auto}
 .t2-art .wide span{position:absolute;top:86%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:700;font-size:clamp(.95rem,1.7vw,1.25rem);letter-spacing:.12em;white-space:nowrap}
-@media(min-width:760px){.t2-art{margin-left:0;margin-right:0;border-radius:6px;overflow:hidden}.t2-art .wide{display:block}.t2-art .narrow{display:none}}
+@media(min-width:760px){.hero.t2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}.t2-art{margin:0;border-radius:6px;overflow:hidden}.t2-art .narrow{max-width:none}.hero.t2 h1{font-size:clamp(1.9rem,3.6vw,3rem)}}
 .t2-cards{display:grid;gap:var(--s5);margin-top:var(--s4)}
 @media(min-width:760px){.t2-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 .t2-card{position:relative;display:block;text-decoration:none;color:inherit}
