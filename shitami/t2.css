@@ -24,7 +24,7 @@
 .sx .fx{position:relative;overflow:hidden}
 .sx .fx figure{position:absolute;left:0;top:0;width:100%;transform:translateX(100%);visibility:hidden}
 .sx .fx figure.on{position:relative;transform:none;visibility:visible}
-.sx .fx figure.in,.sx .fx figure.out{visibility:visible;transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.sx .fx figure.in,.sx .fx figure.out{visibility:visible;transition:transform .6s cubic-bezier(.65,0,.35,1)}
 .sx .fx figure.out{transform:translateX(-100%)}
 .sx .cause,.sx .fx{transition:opacity .6s ease}
 .sx[data-s="0"] .fx{opacity:0;pointer-events:none}

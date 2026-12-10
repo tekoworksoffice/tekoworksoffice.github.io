@@ -7,7 +7,7 @@
 <title>てこ ｜ ひとりの力が届くと、現場が動く。（下見）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261206h"><link rel="stylesheet" href="/shitami/t2.css?v=20261210b">
+<link rel="stylesheet" href="/assets/site.css?v=20261206h"><link rel="stylesheet" href="/shitami/t2.css?v=20261210c">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
@@ -19,7 +19,7 @@
 <main data-page="daicho">
 <section class="t2-ph">
 <p class="crumb" style="word-break:keep-all;overflow-wrap:anywhere"><a href="/shitami/">て​こ</a>　／　まとまる</p>
-<div class="pa"><img alt="" class="art" height="912" src="/shitami/e/b-matomaru.webp?v=20261210b" width="1140"/><span class="pk"><svg aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" viewbox="0 0 48 48"><rect height="30" rx="4" width="34" x="7" y="9"></rect><path d="M14,17.5 H34 M14,30.5 H27"></path><path d="M14,24 H34" stroke="#A9823F" stroke-width="4.6"></path></svg></span></div>
+<div class="pa"><img alt="" class="art" height="912" src="/shitami/e/b-matomaru.webp?v=20261210c" width="1140"/><span class="pk"><svg aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" viewbox="0 0 48 48"><rect height="30" rx="4" width="34" x="7" y="9"></rect><path d="M14,17.5 H34 M14,30.5 H27"></path><path d="M14,24 H34" stroke="#A9823F" stroke-width="4.6"></path></svg></span></div>
 <div class="tx"><p class="q" style="word-break:keep-all;overflow-wrap:anywhere">同じ​ことを、​何度も​書き写している。</p>
 <h1>まとまる</h1>
 <p class="lead ph"><span>仕事とお金の事務を、</span><span>一つの画面に</span></p></div>
@@ -37,7 +37,7 @@
 <section class="sec">
 <h2>さわれる見本</h2>
 <p class="memo2" style="word-break:keep-all;overflow-wrap:anywhere">相手先も​数字も、​すべて​架空の​ものです。</p>
-<a class="t2-mihon wide" href="/daicho/"><span class="fg pcshot"><img alt="てこ台帳の見本の画面" loading="lazy" src="/shitami/e/s-daicho.webp?v=20261210b"/></span><em>見本にさわる</em></a>
+<a class="t2-mihon wide" href="/daicho/"><span class="fg pcshot"><img alt="てこ台帳の見本の画面" loading="lazy" src="/shitami/e/s-daicho.webp?v=20261210c"/></span><em>見本にさわる</em></a>
 </section>
 <section class="sec">
 <h2>足せる表</h2>
@@ -63,18 +63,18 @@
 <script>(function(){var x=document.querySelector('[data-sx]');if(!x)return;
 var F=[].slice.call(x.querySelectorAll('.fx figure')),D=[].slice.call(x.querySelectorAll('.sd [data-k]')),P=x.querySelector('.ps'),L=x.querySelector('.lev');
 var red=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:760px)');
-var T={0:4200,1:5200,2:5200,3:5200},s=0,cur=1,tm=0,paused=red,vis=true,busy=0;
+var T={0:3000,1:4000,2:4000,3:4000},s=0,cur=1,tm=0,paused=red,vis=true,busy=0;
 function lever(){if(!L)return;L.classList.remove('go');void L.offsetWidth;L.classList.add('go')}
 function bar(k,d){D.forEach(function(b){b.classList.remove('on','done');b.style.removeProperty('--d')});var b=x.querySelector('.sd [data-k="'+k+'"]');if(!b)return;if(paused){b.classList.add('on','done');return}b.style.setProperty('--d',d+'ms');void b.offsetWidth;b.classList.add('on')}
 function show(k,how){var o=F[cur-1],n=F[k-1];if(k===cur||!n)return;F.forEach(function(f){f.classList.remove('in','out')});
- if(how==='slide'&&!red){n.style.transition='none';n.style.transform='translateX(100%)';n.style.visibility='visible';void n.offsetWidth;n.style.transition='';n.style.transform='';n.classList.add('in','on');o.classList.add('out');o.classList.remove('on');clearTimeout(busy);busy=setTimeout(function(){o.classList.remove('out');n.classList.remove('in')},800)}
+ if(how==='slide'&&!red){n.style.transition='none';n.style.transform='translateX(100%)';n.style.visibility='visible';void n.offsetWidth;n.style.transition='';n.style.transform='';n.classList.add('in','on');o.classList.add('out');o.classList.remove('on');clearTimeout(busy);busy=setTimeout(function(){o.classList.remove('out');n.classList.remove('in')},650)}
  else{o.classList.remove('on');n.classList.add('on')}cur=k}
 function go(k,how){var w=wide.matches;if(w&&k===0)k=1;
  if(k===0){x.dataset.s='0';lever()}
  else{var fromStart=(x.dataset.s==='0');x.dataset.s=String(k);if(fromStart||how==='fade'){show(k,'none')}else show(k,how)}
  s=k;bar(k,T[k]);plan()}
 function next(){var w=wide.matches;
- if(s===3){if(w){x.querySelector('.fx').style.opacity='0';lever();bar(1,T[1]+1700);clearTimeout(tm);tm=setTimeout(function(){show(1,'none');x.querySelector('.fx').style.opacity='';s=1;x.dataset.s='1';clearTimeout(tm);if(!paused)tm=setTimeout(next,T[1])},1700);return}go(0,'fade');return}
+ if(s===3){if(w){x.querySelector('.fx').style.opacity='0';lever();bar(1,T[1]+1400);clearTimeout(tm);tm=setTimeout(function(){show(1,'none');x.querySelector('.fx').style.opacity='';s=1;x.dataset.s='1';clearTimeout(tm);if(!paused)tm=setTimeout(next,T[1])},1400);return}go(0,'fade');return}
  go(s+1,'slide')}
 function plan(){clearTimeout(tm);if(paused||!vis||document.hidden)return;tm=setTimeout(next,T[s])}
 D.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.k,'slide')})});
@@ -85,7 +85,7 @@ x.addEventListener('keydown',function(e){if(e.key==='ArrowRight')next();else if(
 if('IntersectionObserver'in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;plan()}).observe(x);
 document.addEventListener('visibilitychange',plan);
 if(red)P.textContent='動かす',P.setAttribute('aria-pressed','true');
-if(wide.matches){lever();s=1;x.dataset.s='1';bar(1,T[1]+1600);clearTimeout(tm);if(!paused)tm=setTimeout(next,T[1]+1600)}else{go(0)}
+if(wide.matches){lever();s=1;x.dataset.s='1';bar(1,T[1]+800);clearTimeout(tm);if(!paused)tm=setTimeout(next,T[1]+800)}else{go(0)}
 wide.addEventListener&&wide.addEventListener('change',function(){go(wide.matches?1:0,'fade')});
 })()</script>
 <script src="/assets/contact.js?v=20261205s" defer></script>
