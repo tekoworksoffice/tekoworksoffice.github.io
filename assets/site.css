@@ -101,8 +101,8 @@ main{padding:0 var(--gutter)}
 .band h2{font-size:clamp(1.5rem,3vw,1.9rem);color:#A3ADA7;margin-bottom:var(--s5)}
 .band p{font-family:var(--mincho);font-weight:500;font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:2.3;letter-spacing:.04em;margin-bottom:2em;max-width:none}
 .band .sig{font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);margin:1.4em 0 0}
-.band-mark{position:absolute;right:4%;bottom:5%;width:min(34vw,380px);color:#2E3D37;pointer-events:none}@media (max-width:600px){.band{padding-bottom:calc(var(--s7) + 64px)}.band-mark{width:96px;right:var(--gutter);bottom:22px}}
-.band-mark .b{fill:#3A4A43}
+.band-mark{position:absolute;right:4%;bottom:5%;width:min(34vw,380px);color:#3F524A;pointer-events:none}@media (max-width:600px){.band{padding-bottom:calc(var(--s7) + 64px)}.band-mark{width:96px;right:var(--gutter);bottom:22px}}
+.band-mark .b{fill:#7A6740}
 
 /* 相談する */
 .contact p{color:var(--soft)}
