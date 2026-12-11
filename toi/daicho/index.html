@@ -50,7 +50,7 @@ textarea.t{min-height:96px;resize:vertical}
 .btn.ghost{background:none;color:var(--ink)}
 .back{background:none;border:0;padding:12px 4px;min-height:48px;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:.3em}
 .lead{margin-top:12px;color:var(--ink)}
-.small{font-size:.84rem;color:var(--soft);line-height:1.7;margin-top:12px}
+.small{font-size:.84rem;color:var(--soft);line-height:1.7;margin-top:12px}.warn{margin-top:14px;padding:12px 14px;border-left:3px solid var(--brass,#A9823F);background:#F7F4EC;line-height:1.8;font-size:.92rem}
 .sum{margin-top:18px;border-top:1.5px solid var(--ink)}
 .sum .r{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .sum .r small{display:block;color:var(--soft);font-size:.8rem;line-height:1.5}
@@ -97,8 +97,8 @@ pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-he
     { id: 'katachi', label: '事業の形', layer: 1, type: 'one', q: '事業の形を、|教えてください。', why: '台帳の言葉と項目を、|その形に|合わせるためです。',
       opts: ['個人事業', '法人', '任意団体・NPO'],
       note: '「てこ台帳」は、|日々の記録を|整える道具です。|経費になるかどうかの判断と、|申告書の作成は|行いません。' },
-    { id: 'ninzu', label: '使う人数', layer: 1, type: 'one', q: '台帳を使うのは、|何人ですか。', why: '保存のしかたが、|人数で変わるためです。',
-      opts: ['自分だけ', '2〜3人', 'それ以上'] },
+    { id: 'ninzu', label: '入力する人', layer: 1, type: 'one', q: '台帳に入力するのは、|どなたですか。', why: '合う使い方かを、|はじめに|確かめるためです。',
+      opts: ['自分ひとり', '何人かが、順番に', '何人かが、同時に'], warn: { on: ['何人かが、同時に'], t: 'いまの「てこ台帳」は、|ひとりで事務を担う方の|道具です。|何人かが同時に入力する|使い方には、|向いていません。' } },
     { id: 'yatteiru', label: 'していること', layer: 1, type: 'multi', q: 'いま、していることを|選んでください。', hint: 'いくつでも選べます。', why: '要る表だけを|付けるためです。',
       opts: ['請求書を出す', '源泉徴収される仕事がある', '手伝いの人の時間を記録する', '助成金や寄付を受けている', '予約や在庫を扱う'] },
     { id: 'tema', label: '手間のかかること', layer: 1, type: 'multi', q: '手間がかかっているのは、|どれですか。', hint: 'いくつでも選べます。|ひとこと書き足すことも|できます。', why: 'いちばん効く所から、|つくるためです。',
@@ -186,7 +186,7 @@ pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-he
       h = '<p class="why">' + ph(q.why) + '</p><h2>' + ph(q.q) + '</h2>' + (q.hint ? '<p class="hint">' + ph(q.hint) + '</p>' : '');
       if (q.type === 'one') {
         h += '<ul class="opts" role="radiogroup" aria-label="' + esc(pl(q.q)) + '">' + q.opts.concat([LATER]).map(function (o) { return optBtn(q.id, o, 'one', a[q.id] === o); }).join('') + '</ul>' +
-          (q.note ? '<p class="small">' + ph(q.note) + '</p>' : '') + nav(a[q.id] ? 'つぎへ' : '');
+          (q.note ? '<p class="small">' + ph(q.note) + '</p>' : '') + (q.warn && q.warn.on.indexOf(a[q.id]) >= 0 ? '<p class="warn" role="status">' + ph(q.warn.t) + '</p>' : '') + nav(a[q.id] ? 'つぎへ' : '');
       } else if (q.type === 'multi') {
         var cur = a[q.id] || [];
         h += '<ul class="opts">' + q.opts.concat([LATER]).map(function (o) { return optBtn(q.id, o, 'multi', cur.indexOf(o) >= 0); }).join('') + '</ul>' +
@@ -232,7 +232,7 @@ pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-he
     if (y.indexOf('手伝いの人の時間を記録する') >= 0) rows.push({ n: '出退勤の記録', s: '手伝いの人の時間', v: P.tsuika.shuttaikin });
     if (y.indexOf('助成金や寄付を受けている') >= 0) rows.push({ n: '助成金や寄付の記録', s: '期限と進み具合', v: P.tsuika.josei });
     if (y.indexOf('予約や在庫を扱う') >= 0) rows.push({ n: '予約、または在庫の表', s: '1つの場合。両方なら、もう1つ分', v: P.tsuika.yoyaku });
-    if (a.ninzu && a.ninzu !== '自分だけ' && a.ninzu !== LATER) notes.push('何人かで同じ時に使う形は、いま試しているところです。ご相談のときに、使い方を伺います。');
+    if (a.ninzu === '何人かが、同時に') notes.push('いまの「てこ台帳」は、ひとりで事務を担う方の道具です。何人かが同時に入力する使い方には、向いていません。');
     var tot = rows.reduce(function (t, r) { return t + r.v; }, 0);
     return { rows: rows, total: tot, notes: notes };
   }
@@ -321,7 +321,7 @@ pre.copy{white-space:pre-wrap;font-family:var(--gothic);font-size:.84rem;line-he
         if (v === LATER) cur = k >= 0 ? [] : [LATER]; else { cur = cur.filter(function (x) { return x !== LATER; }); k = cur.indexOf(v); if (k >= 0) cur.splice(k, 1); else cur.push(v); }
         S.a[qid] = cur; save(); keep(); render();
       } else if (q && q.type === 'group') { S.a[qid] = v; save(); keep(); render(); }
-      else { S.a[qid] = v; save(); if (q && q.note) render(); else step(1); }
+      else { S.a[qid] = v; save(); if (q && (q.note || (q.warn && q.warn.on.indexOf(v) >= 0))) render(); else step(1); }
       return;
     }
     if (!b) return;
