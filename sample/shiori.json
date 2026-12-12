@@ -46,7 +46,10 @@
      "vi": "Công việc bắt đầu lúc 8 giờ 30 sáng và kết thúc lúc 5 giờ 30 chiều.",
      "id": "Pekerjaan dimulai pukul 08.30 pagi dan selesai pukul 05.30 sore.",
      "ne": "काम बिहान ८:३० बजे सुरु हुन्छ र बेलुका ५:३० बजे सकिन्छ।",
-     "en": "Work starts at 8:30 in the morning and ends at 5:30 in the evening."
+     "en": "Work starts at 8:30 in the morning and ends at 5:30 in the evening.",
+     "say": {
+      "easy": "仕事は 午前8じ30ぷんに はじまります。午後5じ30ぷんに おわります。"
+     }
     },
     {
      "ja": "昼の休憩は、12時から1時間です。",
@@ -54,7 +57,10 @@
      "vi": "Giờ nghỉ trưa là 1 tiếng, từ 12 giờ.",
      "id": "Istirahat siang selama 1 jam, mulai pukul 12.00.",
      "ne": "दिउँसोको विश्राम १२ बजेदेखि १ घण्टाको हुन्छ।",
-     "en": "The lunch break is one hour, from 12 o'clock."
+     "en": "The lunch break is one hour, from 12 o'clock.",
+     "say": {
+      "easy": "ひるの やすみは、12じから 1時間です。"
+     }
     },
     {
      "ja": "休みたいときは、前の日までに、リーダーに伝えてください。",
@@ -62,7 +68,10 @@
      "vi": "Khi muốn nghỉ, hãy báo cho trưởng nhóm trước ít nhất một ngày.",
      "id": "Jika ingin libur, beri tahu ketua tim paling lambat sehari sebelumnya.",
      "ne": "बिदा लिन चाहनुहुन्छ भने, अघिल्लो दिनसम्ममा टिम लिडरलाई भन्नुहोस्।",
-     "en": "If you want to take a day off, please tell your team leader by the day before."
+     "en": "If you want to take a day off, please tell your team leader by the day before.",
+     "say": {
+      "easy": "やすみたいときは、まえの ひまでに、リーダーに いってください。"
+     }
     },
     {
      "ja": "遅れるときは、仕事が始まる前に、電話をしてください。",
@@ -70,7 +79,10 @@
      "vi": "Khi đến muộn, hãy gọi điện trước giờ bắt đầu làm việc.",
      "id": "Jika terlambat, teleponlah sebelum jam kerja dimulai.",
      "ne": "ढिलो हुने भएमा, काम सुरु हुनुअघि फोन गर्नुहोस्।",
-     "en": "If you will be late, please call before work starts."
+     "en": "If you will be late, please call before work starts.",
+     "say": {
+      "easy": "おくれるときは、仕事が はじまる まえに、電話を してください。"
+     }
     },
     {
      "ja": "給料は、毎月25日に、銀行口座に振り込まれます。",
@@ -78,7 +90,10 @@
      "vi": "Lương được chuyển vào tài khoản ngân hàng vào ngày 25 hằng tháng.",
      "id": "Gaji ditransfer ke rekening bank setiap tanggal 25.",
      "ne": "तलब हरेक महिनाको २५ तारिखमा बैंक खातामा जम्मा हुन्छ।",
-     "en": "Your pay goes into your bank account on the 25th of every month."
+     "en": "Your pay goes into your bank account on the 25th of every month.",
+     "say": {
+      "easy": "給料は、まいつき25にちに、銀行の 口座に はいります。"
+     }
     }
    ]
   },
@@ -100,7 +115,10 @@
      "vi": "Tại xưởng, luôn đội mũ bảo hộ và mang giày bảo hộ.",
      "id": "Di tempat kerja, selalu pakai helm dan sepatu keselamatan.",
      "ne": "काम गर्ने ठाउँमा सधैं हेल्मेट र सुरक्षा जुत्ता लगाउनुहोस्।",
-     "en": "In the work area, always wear a helmet and safety shoes."
+     "en": "In the work area, always wear a helmet and safety shoes.",
+     "say": {
+      "easy": "さぎょうばでは、ヘルメットと あんぜんぐつを かならず つけます。"
+     }
     },
     {
      "ja": "機械を掃除するときは、先に電源を切ります。",
@@ -108,7 +126,10 @@
      "vi": "Khi vệ sinh máy, hãy tắt nguồn điện trước.",
      "id": "Saat membersihkan mesin, matikan listriknya terlebih dahulu.",
      "ne": "मेसिन सफा गर्दा, पहिले बिजुली बन्द गर्नुहोस्।",
-     "en": "When you clean a machine, turn off the power first."
+     "en": "When you clean a machine, turn off the power first.",
+     "say": {
+      "easy": "機械を そうじするときは、さきに 電源を きります。"
+     }
     },
     {
      "ja": "わからないときは、機械を止めて、リーダーに聞いてください。",
@@ -116,7 +137,10 @@
      "vi": "Khi không hiểu, hãy dừng máy và hỏi trưởng nhóm.",
      "id": "Jika tidak mengerti, hentikan mesin dan tanyakan kepada ketua tim.",
      "ne": "नबुझेमा, मेसिन रोकेर टिम लिडरलाई सोध्नुहोस्।",
-     "en": "If you are not sure, stop the machine and ask your team leader."
+     "en": "If you are not sure, stop the machine and ask your team leader.",
+     "say": {
+      "easy": "わからないときは、機械を とめて、リーダーに きいてください。"
+     }
     },
     {
      "ja": "けがをしたら、小さなけがでも、すぐに知らせてください。",
@@ -124,7 +148,10 @@
      "vi": "Nếu bị thương, dù là vết thương nhỏ, hãy báo ngay.",
      "id": "Jika terluka, meskipun luka kecil, segera laporkan.",
      "ne": "चोट लागेमा, सानो चोट भए पनि, तुरुन्तै खबर गर्नुहोस्।",
-     "en": "If you get hurt, even a little, please tell us right away."
+     "en": "If you get hurt, even a little, please tell us right away.",
+     "say": {
+      "easy": "けがを したら、ちいさな けがでも、すぐに しらせてください。"
+     }
     },
     {
      "ja": "非常ベルが鳴ったら、作業をやめて、外の集合場所に集まります。",
@@ -132,7 +159,10 @@
      "vi": "Khi chuông báo động kêu, hãy dừng công việc và tập trung tại điểm tập hợp bên ngoài.",
      "id": "Jika bel darurat berbunyi, hentikan pekerjaan dan berkumpul di titik kumpul di luar.",
      "ne": "आपतकालीन घण्टी बजेमा, काम रोकेर बाहिरको भेला हुने ठाउँमा जम्मा हुनुहोस्।",
-     "en": "If the emergency bell rings, stop working and go to the meeting point outside."
+     "en": "If the emergency bell rings, stop working and go to the meeting point outside.",
+     "say": {
+      "easy": "非常ベルが なったら、作業を やめて、そとの あつまる 場所に いきます。"
+     }
     }
    ]
   },
@@ -154,7 +184,10 @@
      "vi": "Xin lỗi, xin hãy nói lại một lần nữa.",
      "id": "Maaf, tolong katakan sekali lagi.",
      "ne": "माफ गर्नुहोस्, फेरि एक पटक भन्नुहोस्।",
-     "en": "Excuse me, could you say that again?"
+     "en": "Excuse me, could you say that again?",
+     "say": {
+      "easy": "すみません、もう 一度 いってください。"
+     }
     },
     {
      "ja": "ゆっくり話してください。",
@@ -162,7 +195,10 @@
      "vi": "Xin hãy nói chậm.",
      "id": "Tolong bicara pelan-pelan.",
      "ne": "बिस्तारै बोल्नुहोस्।",
-     "en": "Please speak slowly."
+     "en": "Please speak slowly.",
+     "say": {
+      "easy": "ゆっくり はなしてください。"
+     }
     },
     {
      "ja": "体の調子が悪いです。休んでもいいですか。",
@@ -170,7 +206,10 @@
      "vi": "Tôi thấy không khỏe. Tôi có thể nghỉ được không?",
      "id": "Saya merasa tidak enak badan. Bolehkah saya istirahat?",
      "ne": "मलाई सन्चो छैन। के म आराम गर्न सक्छु?",
-     "en": "I do not feel well. May I take a rest?"
+     "en": "I do not feel well. May I take a rest?",
+     "say": {
+      "easy": "からだの 調子が わるいです。やすんでも いいですか。"
+     }
     },
     {
      "ja": "やり方がわかりません。教えてください。",
@@ -178,7 +217,10 @@
      "vi": "Tôi không biết cách làm. Xin hãy chỉ cho tôi.",
      "id": "Saya tidak tahu caranya. Tolong ajari saya.",
      "ne": "मलाई तरिका थाहा छैन। कृपया सिकाउनुहोस्।",
-     "en": "I do not know how to do this. Please show me."
+     "en": "I do not know how to do this. Please show me.",
+     "say": {
+      "easy": "やりかたが わかりません。おしえてください。"
+     }
     },
     {
      "ja": "相談したいことがあります。",
@@ -186,7 +228,10 @@
      "vi": "Tôi có việc muốn trao đổi.",
      "id": "Ada hal yang ingin saya bicarakan.",
      "ne": "मलाई सल्लाह गर्नुपर्ने कुरा छ।",
-     "en": "There is something I would like to talk about."
+     "en": "There is something I would like to talk about.",
+     "say": {
+      "easy": "相談したい ことが あります。"
+     }
     }
    ]
   }

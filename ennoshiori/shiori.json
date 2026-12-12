@@ -46,7 +46,10 @@
      "zh": "每天请把联络本、毛巾和杯子放进书包里带来。",
      "vi": "Hằng ngày, hãy cho sổ liên lạc, khăn và cốc vào cặp rồi mang đến trường.",
      "pt": "Todos os dias, traga na mochila o caderno de recados, uma toalha e um copo.",
-     "en": "Every day, bring the communication notebook, a towel, and a cup in your child's bag."
+     "en": "Every day, bring the communication notebook, a towel, and a cup in your child's bag.",
+     "say": {
+      "easy": "毎日、かばんに、連絡帳、タオル、コップを いれて もってきます。"
+     }
     },
     {
      "ja": "持ちものには、すべてに子どもの名前を書いてください。",
@@ -54,7 +57,10 @@
      "zh": "请在所有物品上写上孩子的名字。",
      "vi": "Hãy ghi tên của con lên tất cả đồ dùng.",
      "pt": "Escreva o nome da criança em todos os pertences.",
-     "en": "Please write your child's name on all belongings."
+     "en": "Please write your child's name on all belongings.",
+     "say": {
+      "easy": "もちものには、全部、こどもの 名前を かいてください。"
+     }
     },
     {
      "ja": "上履きは、金曜日に持ち帰ります。家で洗って、月曜日に持ってきてください。",
@@ -62,7 +68,10 @@
      "zh": "室内鞋在星期五带回家。请在家洗干净，星期一再带来。",
      "vi": "Giày đi trong nhà sẽ được mang về vào thứ Sáu. Hãy giặt ở nhà và mang đến vào thứ Hai.",
      "pt": "Os sapatos de uso interno voltam para casa na sexta-feira. Lave-os em casa e traga-os na segunda-feira.",
-     "en": "Indoor shoes go home on Fridays. Please wash them at home and bring them back on Monday."
+     "en": "Indoor shoes go home on Fridays. Please wash them at home and bring them back on Monday.",
+     "say": {
+      "easy": "うわばき（部屋の なかで はく くつ）は、金曜日に もって かえります。いえで あらって、月曜日に もってきてください。"
+     }
     },
     {
      "ja": "お弁当の日は、お弁当と水筒を持ってきます。水筒の中は、水かお茶にしてください。",
@@ -70,7 +79,10 @@
      "zh": "便当日请带便当和水壶。水壶里请装水或茶。",
      "vi": "Vào ngày mang cơm hộp, hãy mang cơm hộp và bình nước. Trong bình chỉ đựng nước lọc hoặc trà.",
      "pt": "Nos dias de marmita, traga a marmita e a garrafa de água. Na garrafa, coloque apenas água ou chá.",
-     "en": "On lunch-box days, bring a packed lunch and a water bottle. Please fill the bottle with water or tea only."
+     "en": "On lunch-box days, bring a packed lunch and a water bottle. Please fill the bottle with water or tea only.",
+     "say": {
+      "easy": "お弁当の ひは、お弁当と 水筒を もってきます。水筒の なかは、みずか おちゃに してください。"
+     }
     }
    ]
   },
@@ -92,7 +104,10 @@
      "zh": "请假时，请在早上8点30分之前联系幼儿园。",
      "vi": "Khi cho con nghỉ, hãy báo cho trường trước 8 giờ 30 sáng.",
      "pt": "Quando a criança for faltar, avise a escola até as 8h30 da manhã.",
-     "en": "If your child will be absent, please let us know by 8:30 in the morning."
+     "en": "If your child will be absent, please let us know by 8:30 in the morning.",
+     "say": {
+      "easy": "やすむときは、あさ8じ30ぷんまでに、えんに しらせてください。"
+     }
     },
     {
      "ja": "熱が37度5分以上あるときは、園を休んでください。",
@@ -100,7 +115,10 @@
      "zh": "体温在37.5度以上时，请让孩子在家休息。",
      "vi": "Khi con sốt từ 37,5 độ trở lên, hãy cho con nghỉ ở nhà.",
      "pt": "Se a criança estiver com febre de 37,5 graus ou mais, deixe-a em casa.",
-     "en": "If your child has a fever of 37.5°C or higher, please keep them at home."
+     "en": "If your child has a fever of 37.5°C or higher, please keep them at home.",
+     "say": {
+      "easy": "ねつが 37.5どか、それより たかいときは、えんを やすんでください。"
+     }
     },
     {
      "ja": "園で熱が出たときは、電話をします。迎えに来てください。",
@@ -108,7 +126,10 @@
      "zh": "孩子在园里发烧时，我们会打电话。请来接孩子。",
      "vi": "Nếu con bị sốt ở trường, chúng tôi sẽ gọi điện. Xin hãy đến đón con.",
      "pt": "Se a criança tiver febre na escola, vamos telefonar. Por favor, venha buscá-la.",
-     "en": "If your child develops a fever at school, we will call you. Please come to pick them up."
+     "en": "If your child develops a fever at school, we will call you. Please come to pick them up.",
+     "say": {
+      "easy": "えんで ねつが でたときは、電話を します。むかえに きてください。"
+     }
     },
     {
      "ja": "迎えに来る人がいつもとちがうときは、先に園に知らせてください。",
@@ -116,7 +137,10 @@
      "zh": "来接孩子的人与平时不同时，请提前告诉幼儿园。",
      "vi": "Nếu người đến đón khác với mọi khi, hãy báo trước cho trường.",
      "pt": "Se outra pessoa vier buscar a criança, avise a escola com antecedência.",
-     "en": "If someone different will pick up your child, please tell us in advance."
+     "en": "If someone different will pick up your child, please tell us in advance.",
+     "say": {
+      "easy": "むかえに くる ひとが いつもと ちがうときは、さきに えんに しらせてください。"
+     }
     }
    ]
   },
@@ -138,7 +162,10 @@
      "zh": "4月会发给您全年的活动安排表。",
      "vi": "Vào tháng 4, chúng tôi sẽ phát lịch các sự kiện trong năm.",
      "pt": "Em abril, entregamos o calendário de eventos do ano.",
-     "en": "In April, we will give you the schedule of events for the year."
+     "en": "In April, we will give you the schedule of events for the year.",
+     "say": {
+      "easy": "4がつに、1ねんの 行事（イベント）の 予定表を わたします。"
+     }
     },
     {
      "ja": "運動会や発表会は、家族も見に来ることができます。",
@@ -146,7 +173,10 @@
      "zh": "运动会和表演会，家人也可以来观看。",
      "vi": "Gia đình có thể đến xem hội thao và buổi biểu diễn.",
      "pt": "A família também pode vir assistir à gincana esportiva e às apresentações.",
-     "en": "Families are welcome to come and watch the sports day and the school performance."
+     "en": "Families are welcome to come and watch the sports day and the school performance.",
+     "say": {
+      "easy": "運動会や 発表会は、家族も みに くることが できます。"
+     }
     },
     {
      "ja": "毎月の費用は、月のはじめに、銀行の口座から引き落とします。",
@@ -154,7 +184,10 @@
      "zh": "每月的费用在月初从银行账户中自动扣款。",
      "vi": "Chi phí hằng tháng sẽ được trừ tự động từ tài khoản ngân hàng vào đầu tháng.",
      "pt": "As mensalidades são debitadas automaticamente da conta bancária no início de cada mês.",
-     "en": "Monthly fees are withdrawn automatically from your bank account at the beginning of each month."
+     "en": "Monthly fees are withdrawn automatically from your bank account at the beginning of each month.",
+     "say": {
+      "easy": "まいつきの おかねは、つきの はじめに、銀行の 口座から 自動で はらわれます。"
+     }
     },
     {
      "ja": "宗教やアレルギーのために食べられないものがあるときは、入園の前に教えてください。",
@@ -162,7 +195,10 @@
      "zh": "如果因宗教或过敏有不能吃的食物，请在入园前告诉我们。",
      "vi": "Nếu có món không ăn được vì lý do tôn giáo hoặc dị ứng, hãy cho chúng tôi biết trước khi nhập học.",
      "pt": "Se houver alimentos que a criança não pode comer por religião ou alergia, avise-nos antes da matrícula.",
-     "en": "If there are foods your child cannot eat because of religion or allergies, please tell us before enrollment."
+     "en": "If there are foods your child cannot eat because of religion or allergies, please tell us before enrollment.",
+     "say": {
+      "easy": "宗教や アレルギーで たべられない ものが あるときは、入園の まえに おしえてください。"
+     }
     }
    ]
   },
@@ -184,7 +220,10 @@
      "zh": "今天孩子发烧了，要请假。",
      "vi": "Hôm nay con bị sốt nên xin nghỉ.",
      "pt": "Hoje a criança está com febre e não vai à escola.",
-     "en": "My child has a fever today and will stay home."
+     "en": "My child has a fever today and will stay home.",
+     "say": {
+      "easy": "きょうは、ねつが あるので やすみます。"
+     }
     },
     {
      "ja": "迎えの時間が、30分おそくなります。",
@@ -192,7 +231,10 @@
      "zh": "接孩子的时间会晚30分钟。",
      "vi": "Tôi sẽ đến đón muộn 30 phút.",
      "pt": "Vou me atrasar 30 minutos para buscar a criança.",
-     "en": "I will be 30 minutes late for pick-up."
+     "en": "I will be 30 minutes late for pick-up.",
+     "say": {
+      "easy": "むかえの 時間が、30ぷん おそくなります。"
+     }
     },
     {
      "ja": "この手紙の意味を教えてください。",
@@ -200,7 +242,10 @@
      "zh": "请告诉我这封通知的意思。",
      "vi": "Xin hãy giải thích giúp tôi nội dung tờ thông báo này.",
      "pt": "Por favor, explique-me o que diz este comunicado.",
-     "en": "Could you explain what this letter says?"
+     "en": "Could you explain what this letter says?",
+     "say": {
+      "easy": "この 手紙の 意味を おしえてください。"
+     }
     },
     {
      "ja": "子どもが園で楽しくすごしているか、知りたいです。",
@@ -208,7 +253,10 @@
      "zh": "我想知道孩子在园里过得开不开心。",
      "vi": "Tôi muốn biết con tôi ở trường có vui không.",
      "pt": "Gostaria de saber se a criança está feliz na escola.",
-     "en": "I would like to know if my child is enjoying school."
+     "en": "I would like to know if my child is enjoying school.",
+     "say": {
+      "easy": "こどもが えんで たのしく しているか、しりたいです。"
+     }
     }
    ]
   }

@@ -46,7 +46,10 @@
      "vi": "Khi đi bệnh viện, hãy mang theo thẻ bảo hiểm y tế hoặc thẻ My Number.",
      "id": "Saat pergi ke rumah sakit, bawalah kartu asuransi kesehatan atau kartu My Number.",
      "ne": "अस्पताल जाँदा, स्वास्थ्य बीमा कार्ड वा माइ नम्बर कार्ड लिएर जानुहोस्।",
-     "en": "When you go to a hospital, bring your health insurance card or My Number card."
+     "en": "When you go to a hospital, bring your health insurance card or My Number card.",
+     "say": {
+      "easy": "病院に いくときは、健康保険証か マイナンバーカードを もっていきます。"
+     }
     },
     {
      "ja": "かぜや軽いけがのときは、まず近くのクリニックに行きます。",
@@ -54,7 +57,10 @@
      "vi": "Khi bị cảm hoặc bị thương nhẹ, trước tiên hãy đến phòng khám gần nhà.",
      "id": "Jika masuk angin atau luka ringan, pergilah dulu ke klinik terdekat.",
      "ne": "रुघाखोकी वा सानो चोट लागेमा, पहिले नजिकको क्लिनिकमा जानुहोस्।",
-     "en": "For a cold or a minor injury, go to a nearby clinic first."
+     "en": "For a cold or a minor injury, go to a nearby clinic first.",
+     "say": {
+      "easy": "かぜや かるい けがのときは、まず ちかくの クリニックに いきます。"
+     }
     },
     {
      "ja": "保険証を見せると、支払うお金は、かかった費用の3割になります。",
@@ -62,7 +68,10 @@
      "vi": "Nếu xuất trình thẻ bảo hiểm, bạn chỉ phải trả 30% chi phí.",
      "id": "Jika menunjukkan kartu asuransi, Anda hanya membayar 30% dari biaya.",
      "ne": "बीमा कार्ड देखाएमा, तपाईंले खर्चको ३० प्रतिशत मात्र तिर्नुपर्छ।",
-     "en": "If you show your insurance card, you pay 30% of the cost."
+     "en": "If you show your insurance card, you pay 30% of the cost.",
+     "say": {
+      "easy": "保険証を みせると、はらう おかねは、かかった おかねの 3わり（30％）に なります。"
+     }
     },
     {
      "ja": "命にかかわる急な病気やけがのときは、119番に電話して救急車を呼びます。",
@@ -70,7 +79,14 @@
      "vi": "Khi bị bệnh hoặc bị thương đột ngột, nguy hiểm đến tính mạng, hãy gọi 119 để gọi xe cấp cứu.",
      "id": "Jika sakit atau luka mendadak yang membahayakan nyawa, telepon 119 untuk memanggil ambulans.",
      "ne": "ज्यान जोखिममा पार्ने अचानक बिरामी वा चोट लागेमा, ११९ मा फोन गरेर एम्बुलेन्स बोलाउनुहोस्।",
-     "en": "For a sudden, life-threatening illness or injury, call 119 for an ambulance."
+     "en": "For a sudden, life-threatening illness or injury, call 119 for an ambulance.",
+     "say": {
+      "easy": "いのちが あぶない きゅうな 病気や けがのときは、いちいちきゅうばんに 電話して、救急車を よびます。",
+      "vi": "Khi bị bệnh hoặc bị thương đột ngột, nguy hiểm đến tính mạng, hãy gọi một một chín để gọi xe cấp cứu.",
+      "id": "Jika sakit atau luka mendadak yang membahayakan nyawa, telepon satu satu sembilan untuk memanggil ambulans.",
+      "ne": "ज्यान जोखिममा पार्ने अचानक बिरामी वा चोट लागेमा, एक एक नौ मा फोन गरेर एम्बुलेन्स बोलाउनुहोस्।",
+      "en": "For a sudden, life-threatening illness or injury, call one one nine for an ambulance."
+     }
     }
    ]
   },
@@ -92,7 +108,10 @@
      "vi": "Rác phải được phân loại thành rác cháy được, rác không cháy được, rác tái chế, v.v. trước khi đem bỏ.",
      "id": "Sampah dipilah menjadi sampah yang bisa dibakar, yang tidak bisa dibakar, sampah daur ulang, dan lain-lain sebelum dibuang.",
      "ne": "फोहोरलाई बल्ने फोहोर, नबल्ने फोहोर, पुनः प्रयोग हुने फोहोर आदिमा छुट्याएर फाल्नुपर्छ।",
-     "en": "Sort your garbage into burnable, non-burnable, recyclable, and so on before putting it out."
+     "en": "Sort your garbage into burnable, non-burnable, recyclable, and so on before putting it out.",
+     "say": {
+      "easy": "ゴミは、もえる ゴミ、もえない ゴミ、資源ゴミなどに わけて だします。"
+     }
     },
     {
      "ja": "分け方と出す曜日は、住んでいる市や町によってちがいます。",
@@ -100,7 +119,10 @@
      "vi": "Cách phân loại và ngày đổ rác khác nhau tùy theo thành phố hoặc thị trấn nơi bạn sống.",
      "id": "Cara memilah dan hari pembuangan berbeda-beda tergantung kota tempat Anda tinggal.",
      "ne": "छुट्याउने तरिका र फाल्ने बार तपाईं बस्ने सहर वा नगर अनुसार फरक हुन्छ।",
-     "en": "How to sort and which days to put it out depend on the city or town where you live."
+     "en": "How to sort and which days to put it out depend on the city or town where you live.",
+     "say": {
+      "easy": "わけかたと だす 曜日は、すんでいる しや まちで ちがいます。"
+     }
     },
     {
      "ja": "ゴミは、決められた日の朝に、決められた場所に出します。",
@@ -108,7 +130,10 @@
      "vi": "Hãy đổ rác vào buổi sáng của ngày quy định, tại nơi quy định.",
      "id": "Buanglah sampah pada pagi hari yang ditentukan, di tempat yang ditentukan.",
      "ne": "फोहोर तोकिएको दिनको बिहान, तोकिएको ठाउँमा राख्नुहोस्।",
-     "en": "Put your garbage out on the morning of the set day, at the set place."
+     "en": "Put your garbage out on the morning of the set day, at the set place.",
+     "say": {
+      "easy": "ゴミは、きまった ひの あさに、きまった 場所に だします。"
+     }
     },
     {
      "ja": "わからないときは、会社の人か、近所の人に聞いてください。",
@@ -116,7 +141,10 @@
      "vi": "Nếu không rõ, hãy hỏi người ở công ty hoặc hàng xóm.",
      "id": "Jika tidak tahu, tanyakan kepada orang di perusahaan atau tetangga.",
      "ne": "थाहा नभएमा, कम्पनीका मानिस वा छिमेकीलाई सोध्नुहोस्।",
-     "en": "If you are not sure, ask someone at your company or a neighbor."
+     "en": "If you are not sure, ask someone at your company or a neighbor.",
+     "say": {
+      "easy": "わからないときは、会社の ひとか、近所の ひとに きいてください。"
+     }
     }
    ]
   },
@@ -138,7 +166,10 @@
      "vi": "Khi có rung lắc do động đất, trước tiên hãy chui xuống gầm bàn và bảo vệ đầu.",
      "id": "Saat terjadi guncangan gempa, pertama-tama berlindunglah di bawah meja dan lindungi kepala.",
      "ne": "भूकम्पले हल्लाएमा, पहिले टेबुलमुनि पसेर टाउको जोगाउनुहोस्।",
-     "en": "When an earthquake shakes, first get under a table and protect your head."
+     "en": "When an earthquake shakes, first get under a table and protect your head.",
+     "say": {
+      "easy": "地震で ゆれたら、まず つくえの したに はいって、あたまを まもります。"
+     }
     },
     {
      "ja": "ゆれが止まってから、火を消して、ドアを開けます。",
@@ -146,7 +177,10 @@
      "vi": "Sau khi hết rung lắc, hãy tắt lửa và mở cửa.",
      "id": "Setelah guncangan berhenti, matikan api dan buka pintu.",
      "ne": "हल्लिन रोकिएपछि, आगो निभाउनुहोस् र ढोका खोल्नुहोस्।",
-     "en": "After the shaking stops, turn off any flames and open the door."
+     "en": "After the shaking stops, turn off any flames and open the door.",
+     "say": {
+      "easy": "ゆれが とまってから、ひを けして、ドアを あけます。"
+     }
     },
     {
      "ja": "海の近くにいるときは、すぐに高い場所へ逃げます。",
@@ -154,7 +188,10 @@
      "vi": "Nếu đang ở gần biển, hãy chạy ngay lên nơi cao.",
      "id": "Jika berada di dekat laut, segera lari ke tempat yang tinggi.",
      "ne": "समुद्र नजिक हुनुहुन्छ भने, तुरुन्तै अग्लो ठाउँमा भाग्नुहोस्।",
-     "en": "If you are near the sea, move to high ground right away."
+     "en": "If you are near the sea, move to high ground right away.",
+     "say": {
+      "easy": "うみの ちかくに いるときは、すぐに たかい 場所へ にげます。"
+     }
     },
     {
      "ja": "家にいられないときは、近くの避難所に行きます。場所を先に調べておきましょう。",
@@ -162,7 +199,10 @@
      "vi": "Khi không thể ở nhà, hãy đến nơi lánh nạn gần nhất. Hãy tìm hiểu trước địa điểm.",
      "id": "Jika tidak bisa tinggal di rumah, pergilah ke tempat pengungsian terdekat. Cari tahu lokasinya sejak sekarang.",
      "ne": "घरमा बस्न नसकिने अवस्थामा, नजिकको आश्रयस्थलमा जानुहोस्। ठाउँ पहिले नै थाहा पाइराख्नुहोस्।",
-     "en": "If you cannot stay at home, go to a nearby evacuation shelter. Find out where it is in advance."
+     "en": "If you cannot stay at home, go to a nearby evacuation shelter. Find out where it is in advance.",
+     "say": {
+      "easy": "いえに いられないときは、ちかくの 避難所に いきます。場所を さきに しらべて おきましょう。"
+     }
     }
    ]
   },
@@ -184,7 +224,10 @@
      "vi": "Tôi bị đau bụng.",
      "id": "Perut saya sakit.",
      "ne": "मेरो पेट दुखेको छ।",
-     "en": "I have a stomachache."
+     "en": "I have a stomachache.",
+     "say": {
+      "easy": "おなかが いたいです。"
+     }
     },
     {
      "ja": "きのうから、熱があります。",
@@ -192,7 +235,10 @@
      "vi": "Tôi bị sốt từ hôm qua.",
      "id": "Saya demam sejak kemarin.",
      "ne": "हिजोदेखि मलाई ज्वरो आएको छ।",
-     "en": "I have had a fever since yesterday."
+     "en": "I have had a fever since yesterday.",
+     "say": {
+      "easy": "きのうから、ねつが あります。"
+     }
     },
     {
      "ja": "日本語がよくわかりません。やさしい日本語で話してください。",
@@ -200,7 +246,10 @@
      "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy nói bằng tiếng Nhật đơn giản.",
      "id": "Saya kurang mengerti bahasa Jepang. Tolong bicara dengan bahasa Jepang yang mudah.",
      "ne": "मलाई जापानी भाषा राम्ररी आउँदैन। कृपया सजिलो जापानी भाषामा बोल्नुहोस्।",
-     "en": "I do not understand Japanese well. Please speak in simple Japanese."
+     "en": "I do not understand Japanese well. Please speak in simple Japanese.",
+     "say": {
+      "easy": "日本語が よく わかりません。やさしい 日本語で はなしてください。"
+     }
     },
     {
      "ja": "この書類の書き方を教えてください。",
@@ -208,7 +257,10 @@
      "vi": "Xin hãy chỉ cho tôi cách điền giấy tờ này.",
      "id": "Tolong ajari saya cara mengisi dokumen ini.",
      "ne": "कृपया यो कागजात भर्ने तरिका सिकाउनुहोस्।",
-     "en": "Please show me how to fill in this form."
+     "en": "Please show me how to fill in this form.",
+     "say": {
+      "easy": "この 書類の かきかたを おしえてください。"
+     }
     }
    ]
   }
