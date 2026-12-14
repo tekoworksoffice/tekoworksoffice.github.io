@@ -16,11 +16,15 @@
 import asyncio, hashlib, json, os, pathlib, re, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-# ページ → 声の置き場（各ページの index.html が読む場所）
+# 文の置き場（json）→ 声の置き場（各ページの index.html が読む場所）
 PAGES = {
-    'sample': 'teko-audio/audio',
-    'ennoshiori': 'ennoshiori/ennoshiori-audio/audio',
-    'kurashi': 'kurashi/kurashi-audio/audio',
+    'sample/shiori.json': 'teko-audio/audio',
+    'ennoshiori/shiori.json': 'ennoshiori/ennoshiori-audio/audio',
+    'kurashi/shiori.json': 'kurashi/kurashi-audio/audio',
+    'kaigo/mihon/kazoku.json': 'kaigo/mihon/audio-kazoku',
+    'kaigo/mihon/shokuin.json': 'kaigo/mihon/audio-shokuin',
+    'kaigo/shokuba/shokuin.json': 'kaigo/shokuba/audio-shokuin',
+    'kaigo/shokuba/nakama.json': 'kaigo/shokuba/audio-nakama',
 }
 TOKEN = re.compile(r'\{([^|}]+)\|([^}]+)\}')
 
@@ -47,8 +51,11 @@ async def synth(text, voice, out):
 def main():
     dry, seed = '--dry' in sys.argv, '--seed' in sys.argv
     for page, adir in PAGES.items():
-        d = json.loads((ROOT / page / 'shiori.json').read_text(encoding='utf-8'))
+        d = json.loads((ROOT / page).read_text(encoding='utf-8'))
         mf = ROOT / adir / 'manifest.json'
+        if not mf.exists():  # 新しい見本：言語は json の langs すべて
+            mf.parent.mkdir(parents=True, exist_ok=True)
+            mf.write_text(json.dumps({'langs': list(d['langs']), 'version': '0', 'src': {}}, ensure_ascii=False), encoding='utf-8')
         m = json.loads(mf.read_text(encoding='utf-8'))
         src = m.setdefault('src', {})
         made = 0
@@ -60,6 +67,7 @@ def main():
                     text = text_for(it, lang)
                     k = key(voice, text)
                     out = ROOT / adir / (name + '.mp3')
+                    out.parent.mkdir(parents=True, exist_ok=True)
                     if seed:
                         src[name] = k
                         continue

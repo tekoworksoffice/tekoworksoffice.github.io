@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- assets/teko-kaigo.pdf のもと。サイトの根で http.server を立て、Chromium で A4 に印刷してつくる（手順は claude/kaigo-mihon.md の4） -->
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"BIZ UDPGothic",sans-serif;color:#23302B;font-size:8.6pt;line-height:1.65}
+.pg{width:210mm;height:297mm;padding:10mm 13mm 8mm;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:flex-start}
+.hd img{height:12mm}
+.hd p{margin:2mm 0 0;font-size:7.6pt;color:#66706B}
+h1{font-family:"Zen Old Mincho",serif;font-size:19pt;line-height:1.4;letter-spacing:.04em;margin:3mm 0 2mm}
+.lead{margin:0 0 3mm;font-size:8.8pt}
+h2{font-size:9.6pt;margin:0 0 2mm;display:flex;align-items:center;gap:2mm}
+h2::before{content:"";width:3mm;height:3mm;background:#A9823F;clip-path:polygon(50% 0,100% 100%,0 100%)}
+h2 small{font-weight:400;color:#66706B;font-size:7.6pt}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:3mm}
+.row figure{margin:0}
+.row .ph{border:2.2mm solid #23302B;border-radius:5mm;height:38mm;overflow:hidden;background:#fff}
+.row .ph img{width:100%;display:block}
+.row h3{font-family:"Zen Old Mincho",serif;font-size:10pt;margin:.5mm 0 .5mm;text-align:center}
+.row .who{text-align:center;color:#8A6A30;font-size:7.4pt;margin:2mm 0 0}
+.row p{margin:1mm 0 0;font-size:7.8pt;line-height:1.6}
+.free{background:#A9823F;color:#fff;border-radius:9px;padding:0 5px;font-size:6.8pt;vertical-align:1px}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:6mm;margin-bottom:3mm}
+.num{display:flex;gap:3mm;align-items:flex-end;margin:0 0 1.5mm}
+.num b{font-family:"Zen Old Mincho",serif;font-size:26pt;line-height:1}
+.num b small{font-size:12pt}
+.num span{font-size:8pt;line-height:1.5}
+.box p{margin:0 0 1mm}
+table{width:100%;border-collapse:collapse;font-size:7.8pt;line-height:1.55}
+td{border-bottom:1px solid #E4E7E3;padding:1mm 2mm 1mm 0;vertical-align:top}
+td:first-child{width:56%}
+td b{display:block}
+ul{margin:0;padding-left:4mm}
+.fee{border:1px solid #23302B;padding:2.5mm 3.5mm;margin:0 0 2mm}
+.fee div{display:flex;justify-content:space-between;gap:3mm}
+.fee .k{font-family:"Zen Old Mincho",serif;font-size:13pt;white-space:nowrap}
+.src{font-size:6.2pt;color:#66706B;line-height:1.5;margin:0}
+.ft{margin-top:auto;border-top:1px solid #23302B;padding-top:3mm;display:flex;justify-content:space-between;align-items:center}
+.ft .m{font-family:"Zen Old Mincho",serif;font-size:15pt}
+.ft p{margin:0}
+.ft .r{display:flex;gap:3mm;align-items:center;text-align:right;font-size:8.4pt}
+.ft .r img{width:20mm}
+</style></head><body><div class="pg">
+<div class="hd"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"><p>特養、老健、グループホーム、デイサービス、訪問系、障害福祉の事業所の方へ</p></div>
+<h1>言葉が違っても、<br>同じチームで動ける介護を。</h1>
+<p class="lead">「伝わる」の3つの道具（多言語のしおり、伝わったかの確かめ、母語で答える面談）を、介護・福祉の現場の中身で。夜勤の流れ、申し送りの言葉、記録の書き方を、<b>母語とやさしい日本語</b>で、<b>声</b>でも。一緒に働く職員には伝わる言い方を、訪問の前にはご利用者とご家族に伺う人のことを。</p>
+<h2>見本と、無料の文例 <small>teko-works.jp/kaigo/ から、さわれます</small></h2>
+<div class="row">
+ <figure><div class="ph"><img src="/assets/kaigo-shokuba-phone.png" alt="" style="margin-top:-42%"></div><p class="who">施設・通所の職員へ</p><h3>職場のしおり（介護）</h3><p>夜勤の流れ、申し送りの言葉（日本語の声で覚える）、記録の文例、急な変化の時、相談。一緒に働く職員への「伝わる言い方」も。</p></figure>
+ <figure><div class="ph"><img src="/assets/kaigo-phone.png" alt=""></div><p class="who">訪問系のご利用者・ご家族と職員へ</p><h3>訪問の前に</h3><p>伺う職員の人となりと支え方を、大きな字と声で。職員には、連絡の順番と相談の窓口を母語で。</p></figure>
+ <figure><div class="ph"><img src="p3.png" alt=""></div><p class="who">訪問系のご利用者・ご家族へ <span class="free">無料</span></p><h3>文例：新しい職員が伺います</h3><p>事業所名と職員の名前を入れると、大きな字のA4の1枚に。登録不要で、自由に使えます。</p></figure>
+</div>
+<div class="two">
+ <div class="box"><h2>現場で聞かれる困りごと</h2>
+  <ul style="padding-left:4mm;margin:0 0 2mm"><li>申し送りと記録の日本語。翻訳に頼ると、記録が不正確になりやすい</li><li>夜勤の急な変化に、だれを呼ぶか</li><li>「はい」と言うので、分かったかが分からない</li><li>日本人の職員に受け入れの研修をしている事業所は <b>7.8%</b></li></ul>
+  <div class="num"><b>47.9<small>%</small></b><span>訪問系では、受け入れが難しい理由の1位が<br>「利用者やその家族の理解を得るのが難しいから」</span></div>
+ </div>
+ <div><h2>困りごとと、道具の関係</h2>
+ <table>
+  <tr><td>申し送りの言葉、記録の書き方</td><td><b>職場のしおり（介護）</b>施設の言葉で</td></tr>
+  <tr><td>夜勤や急な変化の時の知らせ方</td><td><b>しおりの「いつもと違う時」</b>施設の手順を写して</td></tr>
+  <tr><td>分かったかを確かめたい</td><td><b>伝わったかの確かめ</b></td></tr>
+  <tr><td>一緒に働く職員の話し方</td><td><b>伝わる言い方</b></td></tr>
+  <tr><td>困りごとや体の痛みを言い出しにくい</td><td><b>母語で答える面談（介護）</b>日本語の記録が残る</td></tr>
+  <tr><td>訪問系：ご利用者とご家族への書面での説明と署名</td><td><b>訪問の前に・無料の文例</b>書面に添えて。書面と署名は事業所の様式で</td></tr>
+ </table></div>
+</div>
+<div class="two">
+ <div><h2>料金の例 <small>いまある料金です</small></h2>
+  <div class="fee"><div><span>職場のしおり（介護）共通の一式（やさしい日本語と4つの言葉、声つき、8,000字ほど）＋施設ごとの版 30,000円×2。3施設の法人の例</span><span class="k">410,000円</span></div></div>
+  <p class="src" style="font-size:7.4pt;color:#23302B">まず1点の「お試し」50,000円（A4で2枚、1,500字ほどまで、日本語ともう一つの言葉、声つき）。訪問の前の案内や伝わる言い方は、この枠でも。</p>
+ </div>
+ <div><h2>てこが、しないこと</h2>
+  <ul><li>説明の書面、キャリアアップ計画、報告書、記録そのものをつくること</li><li>介護の手順や、緊急時の対応が正しいかの判断</li><li>「要件を満たせます」と請け合うこと</li><li>ご利用者の個人の情報をお預かりすること</li></ul>
+ </div>
+</div>
+<p class="src">制度：厚生労働省「外国人介護人材の訪問系サービスへの従事について」、通知「外国人介護人材の訪問系サービス従事における留意点について」「障害福祉サービス等における外国人介護人材の訪問系サービス従事の留意点について」（令和7年3月31日）。調査：みずほリサーチ＆テクノロジーズ「訪問系サービスにおける外国人介護人材受入れに向けた環境整備等に関する調査研究事業」報告書（令和8年3月。訪問系900件）、同「外国人介護人材の転職状況に関する調査研究事業」報告書（令和7年3月。事業者1,189件）、エヌ・ティ・ティ・データ経営研究所の報告書（令和7年3月）。見本の事業所と職員は架空のものです。母語の文は機械による翻訳をもとにつくり、安全に関わる内容は母語を話す人の確認が済んだものだけを納めます。</p>
+<div class="ft"><div><p class="m">人の力に、てこを。</p><p>てこ　代表　関 尚士　／　はじめのご相談は、30分まで無料です</p></div><div class="r"><p>見本にさわれます<br><b>teko-works.jp/kaigo/</b><br>info@teko-works.jp</p><img src="qr.png" alt=""></div></div>
+</div></body></html>

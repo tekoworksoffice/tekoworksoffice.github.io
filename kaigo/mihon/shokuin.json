@@ -1,0 +1,302 @@
+{
+ "title": "訪問の前に　職員へ",
+ "langs": {
+  "easy": {
+   "name": "やさしい日本語",
+   "bcp": "ja-JP",
+   "voice": "ja-JP-NanamiNeural"
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "bcp": "id-ID",
+   "voice": "id-ID-GadisNeural"
+  },
+  "my": {
+   "name": "မြန်မာ",
+   "bcp": "my-MM",
+   "voice": "my-MM-NilarNeural"
+  },
+  "vi": {
+   "name": "Tiếng Việt",
+   "bcp": "vi-VN",
+   "voice": "vi-VN-HoaiMyNeural"
+  }
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "speak": false,
+   "title": {
+    "ja": "訪問の前に確かめること",
+    "easy": "{訪問|ほうもん}の {前|まえ}に たしかめる こと",
+    "id": "Yang dicek sebelum kunjungan",
+    "my": "အိမ်လာရောက်မီ စစ်ဆေးရမည့်အရာများ",
+    "vi": "Những điều cần kiểm tra trước khi đến nhà"
+   },
+   "items": [
+    {
+     "ja": "今日行く家の、利用者さんの名前と住所を確かめます。",
+     "easy": "{今日|きょう} {行|い}く {家|いえ}の、{利用者|りようしゃ}さんの {名前|なまえ}と {住所|じゅうしょ}を たしかめます。",
+     "id": "Cek nama dan alamat pengguna layanan yang akan dikunjungi hari ini.",
+     "my": "ယနေ့ သွားမည့်အိမ်ရှိ ဝန်ဆောင်မှုအသုံးပြုသူ၏ အမည်နှင့် လိပ်စာကို စစ်ဆေးပါ။",
+     "vi": "Kiểm tra tên và địa chỉ của người sử dụng dịch vụ mà bạn sẽ đến hôm nay.",
+     "say": {
+      "easy": "きょう いく いえの、利用者さんの 名前と 住所を たしかめます。"
+     }
+    },
+    {
+     "ja": "今日することを、計画の紙で確かめます。",
+     "easy": "{今日|きょう} する ことを、{計画|けいかく}の {紙|かみ}で たしかめます。",
+     "id": "Cek pekerjaan hari ini di lembar rencana layanan.",
+     "my": "ယနေ့ လုပ်ရမည့်အလုပ်များကို အစီအစဉ်စာရွက်တွင် စစ်ဆေးပါ။",
+     "vi": "Xem những việc cần làm hôm nay trong tờ kế hoạch.",
+     "say": {
+      "easy": "きょう する ことを、計画の かみで たしかめます。"
+     }
+    },
+    {
+     "ja": "だれと一緒に行くかを確かめます。",
+     "easy": "だれと いっしょに {行|い}くかを たしかめます。",
+     "id": "Cek siapa yang akan pergi bersama Anda.",
+     "my": "မည်သူနှင့် အတူသွားမည်ကို စစ်ဆေးပါ။",
+     "vi": "Kiểm tra xem bạn sẽ đi cùng ai.",
+     "say": {
+      "easy": "だれと いっしょに いくかを たしかめます。"
+     }
+    },
+    {
+     "ja": "事業所のスマートフォンが充電されているか、確かめます。",
+     "easy": "{事業所|じぎょうしょ}の スマートフォンが {充電|じゅうでん}されているか、たしかめます。",
+     "id": "Pastikan ponsel kantor sudah terisi daya.",
+     "my": "ရုံး၏ စမတ်ဖုန်း အားပြည့်နေကြောင်း စစ်ဆေးပါ။",
+     "vi": "Kiểm tra điện thoại của văn phòng đã được sạc đầy chưa.",
+     "say": {
+      "easy": "事業所の スマートフォンが 充電されているか、たしかめます。"
+     }
+    },
+    {
+     "ja": "事業所の電話番号を、すぐ出せるようにしておきます。",
+     "easy": "{事業所|じぎょうしょ}の {電話番号|でんわばんごう}を、すぐ {出|だ}せるように しておきます。",
+     "id": "Siapkan nomor telepon kantor agar bisa langsung dihubungi.",
+     "my": "ရုံး၏ ဖုန်းနံပါတ်ကို ချက်ချင်း ခေါ်နိုင်အောင် အဆင်သင့်ထားပါ။",
+     "vi": "Chuẩn bị sẵn số điện thoại của văn phòng để gọi ngay khi cần.",
+     "say": {
+      "easy": "事業所の 電話番号を、すぐ だせるように しておきます。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "speak": false,
+   "title": {
+    "ja": "いつもと違う時の、連絡の順番",
+    "easy": "いつもと ちがう ときの、{連絡|れんらく}の じゅんばん",
+    "id": "Urutan menghubungi saat ada yang tidak biasa",
+    "my": "ပုံမှန်မဟုတ်သည့်အခါ ဆက်သွယ်ရမည့် အစီအစဉ်",
+    "vi": "Thứ tự liên lạc khi có điều bất thường"
+   },
+   "items": [
+    {
+     "ja": "呼んでも答えない、息が苦しそうなど、命にかかわる時は、まず119番に電話します。",
+     "easy": "{呼|よ}んでも {答|こた}えない、{息|いき}が くるしそう など、{命|いのち}に かかわる ときは、まず 119{番|ばん}に {電話|でんわ}します。",
+     "id": "Jika keadaan mengancam nyawa, misalnya tidak menjawab saat dipanggil atau sulit bernapas, pertama telepon 119.",
+     "my": "ခေါ်သော်လည်း မတုံ့ပြန်ခြင်း၊ အသက်ရှူရခက်ခြင်း စသည့် အသက်အန္တရာယ်ရှိသည့်အခါ ဦးစွာ 119 ကို ဖုန်းဆက်ပါ။",
+     "vi": "Khi có nguy hiểm đến tính mạng, như gọi không trả lời hoặc khó thở, trước tiên hãy gọi 119.",
+     "say": {
+      "id": "Jika keadaan mengancam nyawa, misalnya tidak menjawab saat dipanggil atau sulit bernapas, pertama telepon satu satu sembilan.",
+      "vi": "Khi có nguy hiểm đến tính mạng, như gọi không trả lời hoặc khó thở, trước tiên hãy gọi một một chín.",
+      "my": "ခေါ်သော်လည်း မတုံ့ပြန်ခြင်း၊ အသက်ရှူရခက်ခြင်း စသည့် အသက်အန္တရာယ်ရှိသည့်အခါ ဦးစွာ တစ် တစ် ကိုး ကို ဖုန်းဆက်ပါ။",
+      "easy": "よんでも こたえない、いきが くるしそう など、いのちに かかわる ときは、まず いちいちきゅうばんに 電話します。"
+     }
+    },
+    {
+     "ja": "それから、事業所に電話します。",
+     "easy": "それから、{事業所|じぎょうしょ}に {電話|でんわ}します。",
+     "id": "Setelah itu, telepon kantor.",
+     "my": "ထို့နောက် ရုံးသို့ ဖုန်းဆက်ပါ။",
+     "vi": "Sau đó, gọi điện cho văn phòng.",
+     "say": {
+      "easy": "それから、事業所に 電話します。"
+     }
+    },
+    {
+     "ja": "転んだ、けがをした、いつもと様子が違う時も、利用者さんのそばから、事業所に電話します。",
+     "easy": "ころんだ、けがを した、いつもと {様子|ようす}が ちがう ときも、{利用者|りようしゃ}さんの そばから、{事業所|じぎょうしょ}に {電話|でんわ}します。",
+     "id": "Jika pengguna layanan jatuh, terluka, atau terlihat tidak seperti biasa, telepon kantor dari dekat pengguna layanan.",
+     "my": "ဝန်ဆောင်မှုအသုံးပြုသူ လဲကျခြင်း၊ ဒဏ်ရာရခြင်း၊ ပုံမှန်နှင့်မတူခြင်း ဖြစ်လျှင်လည်း သူ့အနားမှနေ၍ ရုံးသို့ ဖုန်းဆက်ပါ။",
+     "vi": "Khi người sử dụng dịch vụ bị ngã, bị thương hoặc có biểu hiện khác thường, hãy ở bên cạnh họ và gọi cho văn phòng.",
+     "say": {
+      "easy": "ころんだ、けがを した、いつもと 様子が ちがう ときも、利用者さんの そばから、事業所に 電話します。"
+     }
+    },
+    {
+     "ja": "事業所につながらない時は、サービス提供責任者の携帯に電話します。",
+     "easy": "{事業所|じぎょうしょ}に つながらない ときは、サービス{提供|ていきょう}{責任者|せきにんしゃ}の {携帯|けいたい}に {電話|でんわ}します。",
+     "id": "Jika kantor tidak bisa dihubungi, telepon ponsel penanggung jawab layanan.",
+     "my": "ရုံးကို ဆက်သွယ်၍မရလျှင် ဝန်ဆောင်မှုတာဝန်ခံ၏ လက်ကိုင်ဖုန်းသို့ ဖုန်းဆက်ပါ။",
+     "vi": "Nếu không liên lạc được với văn phòng, hãy gọi vào điện thoại di động của người phụ trách dịch vụ.",
+     "say": {
+      "easy": "事業所に つながらない ときは、サービス提供責任者の 携帯に 電話します。"
+     }
+    },
+    {
+     "ja": "自分だけで決めずに、言われたとおりにします。終わったら、あったことを記録に書きます。",
+     "easy": "{自分|じぶん}だけで {決|き}めないで、{言|い}われた とおりに します。{終|お}わったら、あった ことを {記録|きろく}に {書|か}きます。",
+     "id": "Jangan memutuskan sendiri, ikuti petunjuk yang diberikan. Setelah selesai, tulis apa yang terjadi di catatan.",
+     "my": "ကိုယ်တိုင်တစ်ယောက်တည်း မဆုံးဖြတ်ဘဲ ပြောသည့်အတိုင်း လုပ်ပါ။ ပြီးလျှင် ဖြစ်ခဲ့သည့်အရာကို မှတ်တမ်းတွင် ရေးပါ။",
+     "vi": "Đừng tự quyết định một mình, hãy làm theo hướng dẫn. Sau đó, ghi lại những gì đã xảy ra vào sổ ghi chép.",
+     "say": {
+      "easy": "自分だけで きめないで、いわれた とおりに します。おわったら、あった ことを 記録に かきます。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "speak": false,
+   "title": {
+    "ja": "嫌なことがあった時",
+    "easy": "いやな ことが あった とき",
+    "id": "Jika mengalami hal yang tidak menyenangkan",
+    "my": "မနှစ်မြို့ဖွယ်ရာ ကြုံတွေ့ရသည့်အခါ",
+    "vi": "Khi gặp chuyện khó chịu"
+   },
+   "items": [
+    {
+     "ja": "嫌なことを言われた、体をさわられた時は、ひとりでがまんしないでください。",
+     "easy": "いやな ことを {言|い}われた、{体|からだ}を さわられた ときは、ひとりで がまん しないで ください。",
+     "id": "Jika Anda mendengar kata-kata yang menyakitkan atau tubuh Anda disentuh, jangan menahannya sendiri.",
+     "my": "မကောင်းသည့်စကား ကြားရခြင်း၊ ခန္ဓာကိုယ်ကို ထိကိုင်ခံရခြင်း ဖြစ်လျှင် တစ်ယောက်တည်း သည်းမခံပါနှင့်။",
+     "vi": "Nếu bạn bị nói những lời khó chịu hoặc bị chạm vào người, đừng chịu đựng một mình.",
+     "say": {
+      "easy": "いやな ことを いわれた、からだを さわられた ときは、ひとりで がまん しないで ください。"
+     }
+    },
+    {
+     "ja": "相談の窓口の佐藤さんに話してください。",
+     "easy": "{相談|そうだん}の {窓口|まどぐち}の {佐藤|さとう}さんに {話|はな}して ください。",
+     "id": "Ceritakan kepada Ibu Sato di bagian konsultasi.",
+     "my": "အကြံဉာဏ်ရယူရာဌာနမှ ဆာတိုး ကို ပြောပြပါ။",
+     "vi": "Hãy nói với chị Sato ở bộ phận tư vấn.",
+     "say": {
+      "easy": "相談の 窓口の 佐藤さんに はなして ください。"
+     }
+    },
+    {
+     "ja": "話したことで、あなたが困ることはありません。",
+     "easy": "{話|はな}した ことで、あなたが {困|こま}る ことは ありません。",
+     "id": "Anda tidak akan dirugikan karena bercerita.",
+     "my": "ပြောပြသည့်အတွက် သင့်အတွက် ပြဿနာ မဖြစ်ပါ။",
+     "vi": "Bạn sẽ không gặp rắc rối vì đã nói ra.",
+     "say": {
+      "easy": "はなした ことで、あなたが こまる ことは ありません。"
+     }
+    },
+    {
+     "ja": "体があぶないと感じたら、まず自分の安全を守り、事業所に電話します。",
+     "easy": "{体|からだ}が あぶないと {感|かん}じたら、まず {自分|じぶん}の {安全|あんぜん}を まもり、{事業所|じぎょうしょ}に {電話|でんわ}します。",
+     "id": "Jika Anda merasa dalam bahaya, lindungi diri Anda terlebih dahulu, lalu telepon kantor.",
+     "my": "ကိုယ့်အသက်အန္တရာယ် ရှိသည်ဟု ခံစားရလျှင် ဦးစွာ ကိုယ့်ကိုယ်ကို ကာကွယ်ပြီး ရုံးသို့ ဖုန်းဆက်ပါ။",
+     "vi": "Nếu cảm thấy nguy hiểm, trước tiên hãy bảo vệ bản thân, rồi gọi cho văn phòng.",
+     "say": {
+      "easy": "からだが あぶないと かんじたら、まず 自分の 安全を まもり、事業所に 電話します。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "speak": true,
+   "title": {
+    "ja": "日本語で言えるように",
+    "easy": "{日本語|にほんご}で {言|い}えるように",
+    "id": "Latihan mengucapkan dalam bahasa Jepang",
+    "my": "ဂျပန်ဘာသာဖြင့် ပြောတတ်အောင်",
+    "vi": "Luyện nói bằng tiếng Nhật"
+   },
+   "items": [
+    {
+     "ja": "はじめまして。訪問介護のデウィです。",
+     "easy": "はじめまして。{訪問|ほうもん}{介護|かいご}の デウィです。",
+     "id": "Salam kenal. Saya Dewi dari layanan perawatan kunjungan rumah.",
+     "my": "တွေ့ရတာ ဝမ်းသာပါတယ်။ အိမ်လာစောင့်ရှောက်မှုမှ ဒေဝီ ဖြစ်ပါတယ်။",
+     "vi": "Xin chào, tôi là Dewi, nhân viên chăm sóc tại nhà.",
+     "say": {
+      "easy": "はじめまして。訪問介護の デウィです。"
+     }
+    },
+    {
+     "ja": "今日もよろしくお願いします。",
+     "easy": "{今日|きょう}も よろしく おねがいします。",
+     "id": "Mohon kerja samanya hari ini juga.",
+     "my": "ဒီနေ့လည်း ကူညီပေးပါ။",
+     "vi": "Hôm nay cũng mong được giúp đỡ.",
+     "say": {
+      "easy": "きょうも よろしく おねがいします。"
+     }
+    },
+    {
+     "ja": "すみません、もう一度お願いします。",
+     "easy": "すみません、もう {一度|いちど} おねがいします。",
+     "id": "Maaf, tolong ulangi sekali lagi.",
+     "my": "တောင်းပန်ပါတယ်၊ နောက်တစ်ကြိမ် ပြောပေးပါ။",
+     "vi": "Xin lỗi, xin hãy nói lại một lần nữa.",
+     "say": {
+      "easy": "すみません、もう 一度 おねがいします。"
+     }
+    },
+    {
+     "ja": "ゆっくり話していただけますか。",
+     "easy": "ゆっくり {話|はな}して いただけますか。",
+     "id": "Bisakah Anda berbicara pelan-pelan?",
+     "my": "ဖြည်းဖြည်း ပြောပေးနိုင်မလား။",
+     "vi": "Xin hãy nói chậm một chút được không ạ?",
+     "say": {
+      "easy": "ゆっくり はなして いただけますか。"
+     }
+    },
+    {
+     "ja": "冷蔵庫を開けてもいいですか。",
+     "easy": "れいぞうこを {開|あ}けても いいですか。",
+     "id": "Bolehkah saya membuka kulkas?",
+     "my": "ရေခဲသေတ္တာကို ဖွင့်လို့ရမလား။",
+     "vi": "Tôi mở tủ lạnh được không ạ?",
+     "say": {
+      "easy": "れいぞうこを あけても いいですか。"
+     }
+    },
+    {
+     "ja": "これは、どこにしまいますか。",
+     "easy": "これは、どこに しまいますか。",
+     "id": "Di mana saya harus menyimpan ini?",
+     "my": "ဒါကို ဘယ်မှာ သိမ်းရမလဲ။",
+     "vi": "Cái này cất ở đâu ạ?",
+     "say": {
+      "easy": "これは、どこに しまいますか。"
+     }
+    },
+    {
+     "ja": "少し、事業所に電話します。",
+     "easy": "{少|すこ}し、{事業所|じぎょうしょ}に {電話|でんわ}します。",
+     "id": "Saya akan menelepon kantor sebentar.",
+     "my": "ရုံးကို ခဏ ဖုန်းဆက်ပါမယ်။",
+     "vi": "Tôi xin phép gọi điện cho văn phòng một chút.",
+     "say": {
+      "easy": "すこし、事業所に 電話します。"
+     }
+    },
+    {
+     "ja": "今日はこれで終わります。また来週来ます。",
+     "easy": "{今日|きょう}は これで {終|お}わります。また {来週|らいしゅう} {来|き}ます。",
+     "id": "Untuk hari ini sudah selesai. Saya akan datang lagi minggu depan.",
+     "my": "ဒီနေ့ ဒီလောက်နဲ့ ပြီးပါပြီ။ နောက်အပတ် ထပ်လာပါမယ်။",
+     "vi": "Hôm nay đến đây là xong. Tuần sau tôi sẽ lại đến.",
+     "say": {
+      "easy": "きょうは これで おわります。また 来週 きます。"
+     }
+    }
+   ]
+  }
+ ]
+}
