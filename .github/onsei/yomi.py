@@ -16,7 +16,9 @@
 import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PAGES = ['sample', 'ennoshiori', 'kurashi']
+PAGES = ['sample/shiori.json', 'ennoshiori/shiori.json', 'kurashi/shiori.json',
+         'kaigo/mihon/kazoku.json', 'kaigo/mihon/shokuin.json']
+# "sayHand": true の json（ふつうの日本語で振りがなを持たない文）は、say.easy を手で書く。--write でも上書きしない
 # 2字以上でも読みが分かれる語（見つけたら足す）
 WATCH = {'毎月', '安全靴', '作業場', '上履', '今日', '明日', '昨日', '一日', '十分', '人気', '大人気', '上手', '下手', '市場', '生物', '見物'}
 DIGIT = dict(zip('0123456789', ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう']))
@@ -44,15 +46,15 @@ def plain(easy):
 def main():
     write = '--write' in sys.argv
     for p in PAGES:
-        f = ROOT / p / 'shiori.json'
+        f = ROOT / p
         d = json.loads(f.read_text(encoding='utf-8'))
         print('==', p)
         for c in d['chapters']:
             for i, it in enumerate(c['items']):
-                s = speech(it['easy'])
+                s = it['say']['easy'] if d.get('sayHand') and it.get('say', {}).get('easy') else speech(it['easy'])
                 mark = '*' if s.replace(' ', '') != plain(it['easy']) else ' '
                 print(f' {mark} {c["id"]}-{i+1}  {s}')
-                if write:
+                if write and not d.get('sayHand'):
                     it.setdefault('say', {})['easy'] = s
         if write:
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
