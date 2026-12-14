@@ -84,7 +84,7 @@ body:not(.kazoku) .pr{display:none}
 .card .face{flex:none;width:64px;height:64px;border-radius:50%;background:var(--now);display:grid;place-items:center;font-family:var(--mincho);font-size:1.6rem;color:var(--brass-d)}
 .card p{margin:0;font-size:.9rem;color:var(--soft);line-height:1.7}
 body:not(.kazoku) .card{display:none}
-@media print{.bar,.btns,.all,.books,details.about,.lead,footer,.teko-tail{display:none!important}li{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}body.kazoku .main[lang=ja]{font-size:16pt}.chapter{padding:14px 0 0;break-inside:avoid}header.top .tag{display:none}}
+@media print{.kiroku-link,.bar,.btns,.all,.books,details.about,.lead,footer,.teko-tail{display:none!important}li{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}body.kazoku .main[lang=ja]{font-size:16pt}.chapter{padding:14px 0 0;break-inside:avoid}header.top .tag{display:none}}
 </style>
 </head>
 <body>
@@ -123,6 +123,7 @@ body:not(.kazoku) .card{display:none}
 <main class="wrap" id="book"></main>
 
 <div class="wrap">
+  <p class="kiroku-link" style="margin:24px 0 0;line-height:1.8">記録の文を、押して選んでつくる試作もあります：<a href="/kaigo/kiroku/">記録の文例ボード（試作）</a></p>
   <footer id="foot"></footer>
 </div>
 
