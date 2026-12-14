@@ -23,6 +23,8 @@ PAGES = {
     'kurashi/shiori.json': 'kurashi/kurashi-audio/audio',
     'kaigo/mihon/kazoku.json': 'kaigo/mihon/audio-kazoku',
     'kaigo/mihon/shokuin.json': 'kaigo/mihon/audio-shokuin',
+    'kaigo/shokuba/shokuin.json': 'kaigo/shokuba/audio-shokuin',
+    'kaigo/shokuba/nakama.json': 'kaigo/shokuba/audio-nakama',
 }
 TOKEN = re.compile(r'\{([^|}]+)\|([^}]+)\}')
 

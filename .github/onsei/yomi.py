@@ -17,10 +17,11 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAGES = ['sample/shiori.json', 'ennoshiori/shiori.json', 'kurashi/shiori.json',
-         'kaigo/mihon/kazoku.json', 'kaigo/mihon/shokuin.json']
+         'kaigo/mihon/kazoku.json', 'kaigo/mihon/shokuin.json',
+         'kaigo/shokuba/shokuin.json', 'kaigo/shokuba/nakama.json']
 # "sayHand": true の json（ふつうの日本語で振りがなを持たない文）は、say.easy を手で書く。--write でも上書きしない
 # 2字以上でも読みが分かれる語（見つけたら足す）
-WATCH = {'毎月', '安全靴', '作業場', '上履', '今日', '明日', '昨日', '一日', '十分', '人気', '大人気', '上手', '下手', '市場', '生物', '見物'}
+WATCH = {'毎月', '臥床', '傾眠', '頓服', '不穏', '水分量', '食事量', '安全靴', '作業場', '上履', '今日', '明日', '昨日', '一日', '十分', '人気', '大人気', '上手', '下手', '市場', '生物', '見物'}
 DIGIT = dict(zip('0123456789', ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう']))
 TOKEN = re.compile(r'\{([^|}]+)\|([^}]+)\}')
 KANJI = re.compile(r'^[一-鿿々]$')

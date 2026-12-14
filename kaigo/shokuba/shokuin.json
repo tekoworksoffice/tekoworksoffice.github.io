@@ -1,0 +1,352 @@
+{
+ "title": "職場のしおり（介護）",
+ "langs": {
+  "easy": {
+   "name": "やさしい日本語",
+   "bcp": "ja-JP",
+   "voice": "ja-JP-NanamiNeural"
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "bcp": "id-ID",
+   "voice": "id-ID-GadisNeural"
+  },
+  "my": {
+   "name": "မြန်မာ",
+   "bcp": "my-MM",
+   "voice": "my-MM-NilarNeural"
+  },
+  "vi": {
+   "name": "Tiếng Việt",
+   "bcp": "vi-VN",
+   "voice": "vi-VN-HoaiMyNeural"
+  }
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "speak": false,
+   "title": {
+    "ja": "夜勤の流れ",
+    "easy": "{夜勤|やきん}の ながれ",
+    "id": "Alur kerja shift malam",
+    "my": "ညဆိုင်း အလုပ်စဉ်",
+    "vi": "Trình tự ca đêm"
+   },
+   "items": [
+    {
+     "ja": "夜勤は、夕方5時から、次の日の朝9時までです。",
+     "easy": "{夜勤|やきん}は、{夕方|ゆうがた} 5{時|じ}から、{次|つぎ}の {日|ひ}の {朝|あさ} 9{時|じ}までです。",
+     "id": "Shift malam mulai pukul 5 sore sampai pukul 9 pagi keesokan harinya.",
+     "my": "ညဆိုင်းသည် ညနေ ၅ နာရီမှ နောက်တစ်နေ့ မနက် ၉ နာရီအထိ ဖြစ်သည်။",
+     "vi": "Ca đêm bắt đầu từ 5 giờ chiều đến 9 giờ sáng hôm sau.",
+     "say": {
+      "easy": "夜勤は、夕方 5じから、つぎの ひの あさ 9じまでです。"
+     }
+    },
+    {
+     "ja": "はじめに、日勤の人から申し送りを聞きます。",
+     "easy": "はじめに、{日勤|にっきん}の {人|ひと}から {申|もう}し{送|おく}りを {聞|き}きます。",
+     "id": "Pertama, dengarkan serah terima dari petugas shift siang.",
+     "my": "ဦးစွာ နေ့ဆိုင်းဝန်ထမ်းထံမှ လွှဲပြောင်းအစီရင်ခံချက်ကို နားထောင်ပါ။",
+     "vi": "Đầu tiên, nghe bàn giao từ nhân viên ca ngày.",
+     "say": {
+      "easy": "はじめに、日勤の ひとから もうしおくりを ききます。"
+     }
+    },
+    {
+     "ja": "2時間ごとに、全部の部屋を見て回ります。",
+     "easy": "2{時間|じかん}ごとに、ぜんぶの {部屋|へや}を {見|み}て まわります。",
+     "id": "Setiap 2 jam, periksa semua kamar.",
+     "my": "၂ နာရီတစ်ကြိမ် အခန်းအားလုံးကို လှည့်ကြည့်ပါ။",
+     "vi": "Cứ 2 tiếng, đi kiểm tra tất cả các phòng một lần.",
+     "say": {
+      "easy": "2時間ごとに、ぜんぶの 部屋を みて まわります。"
+     }
+    },
+    {
+     "ja": "見て回ったら、時間と様子を記録に書きます。",
+     "easy": "{見|み}て まわったら、{時間|じかん}と {様子|ようす}を {記録|きろく}に {書|か}きます。",
+     "id": "Setelah memeriksa, tulis waktu dan keadaan di catatan.",
+     "my": "လှည့်ကြည့်ပြီးလျှင် အချိန်နှင့် အခြေအနေကို မှတ်တမ်းတွင် ရေးပါ။",
+     "vi": "Sau khi kiểm tra, ghi thời gian và tình trạng vào sổ ghi chép.",
+     "say": {
+      "easy": "みて まわったら、時間と 様子を 記録に かきます。"
+     }
+    },
+    {
+     "ja": "朝、日勤の人に申し送りをしてから、帰ります。",
+     "easy": "{朝|あさ}、{日勤|にっきん}の {人|ひと}に {申|もう}し{送|おく}りを してから、{帰|かえ}ります。",
+     "id": "Pagi hari, lakukan serah terima kepada petugas shift siang, lalu pulang.",
+     "my": "မနက်တွင် နေ့ဆိုင်းဝန်ထမ်းထံ လွှဲပြောင်းပြီးမှ ပြန်ပါ။",
+     "vi": "Buổi sáng, bàn giao cho nhân viên ca ngày rồi mới về.",
+     "say": {
+      "easy": "あさ、日勤の ひとに もうしおくりを してから、かえります。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "speak": true,
+   "title": {
+    "ja": "申し送りでよく聞く言葉",
+    "easy": "{申|もう}し{送|おく}りで よく {聞|き}く ことば",
+    "id": "Kata yang sering didengar saat serah terima",
+    "my": "လွှဲပြောင်းရာတွင် မကြာခဏ ကြားရသော စကားလုံးများ",
+    "vi": "Từ hay nghe khi bàn giao"
+   },
+   "items": [
+    {
+     "ja": "バイタル：体温、血圧、脈のこと",
+     "easy": "バイタル：{体温|たいおん}、{血圧|けつあつ}、{脈|みゃく}の こと",
+     "id": "Vital: suhu tubuh, tekanan darah, dan denyut nadi",
+     "my": "ဗိုက်တယ်： ကိုယ်အပူချိန်၊ သွေးပေါင်၊ သွေးခုန်နှုန်း",
+     "vi": "Sinh hiệu: nhiệt độ, huyết áp và mạch",
+     "say": {
+      "easy": "バイタル：体温、血圧、みゃくの こと"
+     }
+    },
+    {
+     "ja": "食事量：ごはんやおかずを、どれくらい食べたか",
+     "easy": "{食事量|しょくじりょう}：ごはんや おかずを、どれくらい {食|た}べたか",
+     "id": "Jumlah makan: seberapa banyak nasi dan lauk yang dimakan",
+     "my": "အစားအသောက်ပမာဏ： ထမင်းနှင့် ဟင်းကို မည်မျှ စားခဲ့သလဲ",
+     "vi": "Lượng ăn: đã ăn bao nhiêu cơm và thức ăn",
+     "say": {
+      "easy": "しょくじりょう：ごはんや おかずを、どれくらい たべたか"
+     }
+    },
+    {
+     "ja": "水分量：どれくらい飲んだか",
+     "easy": "{水分量|すいぶんりょう}：どれくらい {飲|の}んだか",
+     "id": "Jumlah cairan: seberapa banyak yang diminum",
+     "my": "ရေဓာတ်ပမာဏ： မည်မျှ သောက်ခဲ့သလဲ",
+     "vi": "Lượng nước: đã uống bao nhiêu",
+     "say": {
+      "easy": "すいぶんりょう：どれくらい のんだか"
+     }
+    },
+    {
+     "ja": "排せつ：おしっこと、うんちのこと",
+     "easy": "{排|はい}せつ：おしっこと、うんちの こと",
+     "id": "Buang air: buang air kecil dan buang air besar",
+     "my": "ကျင်ကြီးကျင်ငယ်： ဆီးသွားခြင်းနှင့် ဝမ်းသွားခြင်း",
+     "vi": "Bài tiết: đi tiểu và đi đại tiện",
+     "say": {
+      "easy": "はいせつ：おしっこと、うんちの こと"
+     }
+    },
+    {
+     "ja": "傾眠：うとうとしていること",
+     "easy": "{傾眠|けいみん}：うとうと している こと",
+     "id": "Mengantuk: dalam keadaan setengah tidur",
+     "my": "အိပ်ငိုက်ခြင်း： မှိန်းနေခြင်း",
+     "vi": "Lơ mơ buồn ngủ: đang ngủ gà ngủ gật",
+     "say": {
+      "easy": "けいみん：うとうと している こと"
+     }
+    },
+    {
+     "ja": "不穏：落ち着かない様子のこと",
+     "easy": "{不穏|ふおん}：{落|お}ち{着|つ}かない {様子|ようす}の こと",
+     "id": "Gelisah: terlihat tidak tenang",
+     "my": "စိတ်မငြိမ်ခြင်း： စိတ်မတည်ငြိမ်သည့် အခြေအနေ",
+     "vi": "Bồn chồn: trông không yên",
+     "say": {
+      "easy": "ふおん：おちつかない 様子の こと"
+     }
+    },
+    {
+     "ja": "臥床：ベッドに横になること",
+     "easy": "{臥床|がしょう}：ベッドに {横|よこ}に なる こと",
+     "id": "Berbaring: berbaring di tempat tidur",
+     "my": "အိပ်ရာပေါ်လှဲခြင်း： ကုတင်ပေါ်တွင် လှဲနေခြင်း",
+     "vi": "Nằm giường: nằm xuống giường",
+     "say": {
+      "easy": "がしょう：ベッドに よこに なる こと"
+     }
+    },
+    {
+     "ja": "頓服：具合が悪い時だけ飲む薬",
+     "easy": "{頓服|とんぷく}：ぐあいが {悪|わる}い ときだけ {飲|の}む くすり",
+     "id": "Obat bila perlu: obat yang diminum hanya saat merasa tidak enak badan",
+     "my": "လိုအပ်မှသောက်ရသောဆေး： နေမကောင်းသည့်အခါမှသာ သောက်ရသော ဆေး",
+     "vi": "Thuốc khi cần: thuốc chỉ uống khi thấy không khỏe",
+     "say": {
+      "easy": "とんぷく：ぐあいが わるい ときだけ のむ くすり"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "speak": false,
+   "title": {
+    "ja": "記録の書き方（短い文例）",
+    "easy": "{記録|きろく}の {書|か}きかた（みじかい {文|ぶん}の れい）",
+    "id": "Cara menulis catatan (contoh kalimat pendek)",
+    "my": "မှတ်တမ်းရေးနည်း (ဝါကျတို နမူနာ)",
+    "vi": "Cách ghi chép (câu mẫu ngắn)"
+   },
+   "items": [
+    {
+     "ja": "「いつ」「どこで」「どうした」「だれに伝えた」を書きます。",
+     "easy": "「いつ」「どこで」「どうした」「だれに {伝|つた}えた」を {書|か}きます。",
+     "id": "Tulis \"kapan\", \"di mana\", \"apa yang terjadi\", dan \"kepada siapa dilaporkan\".",
+     "my": "\"ဘယ်အချိန်\" \"ဘယ်နေရာ\" \"ဘာဖြစ်ခဲ့\" \"ဘယ်သူ့ကို ပြောခဲ့\" ကို ရေးပါ။",
+     "vi": "Ghi \"khi nào\", \"ở đâu\", \"chuyện gì xảy ra\" và \"đã báo cho ai\".",
+     "say": {
+      "easy": "「いつ」「どこで」「どうした」「だれに つたえた」を かきます。"
+     }
+    },
+    {
+     "ja": "例：10時、食堂で山本さんがむせました。お茶を飲んで落ち着きました。リーダーに伝えました。",
+     "easy": "れい：10{時|じ}、{食堂|しょくどう}で {山本|やまもと}さんが むせました。お{茶|ちゃ}を {飲|の}んで {落|お}ち{着|つ}きました。リーダーに {伝|つた}えました。",
+     "id": "Contoh: Pukul 10, di ruang makan, Bapak Yamamoto tersedak. Setelah minum teh, beliau tenang. Saya sudah melapor ke ketua tim.",
+     "my": "နမူနာ： ၁၀ နာရီ၊ ထမင်းစားခန်းတွင် ယာမာမိုတိုစံ သီးသွားသည်။ လက်ဖက်ရည်သောက်ပြီး ငြိမ်သွားသည်။ ခေါင်းဆောင်ကို ပြောပြီးပြီ။",
+     "vi": "Ví dụ: 10 giờ, ở phòng ăn, ông Yamamoto bị sặc. Uống trà xong thì đã ổn. Đã báo cho trưởng nhóm.",
+     "say": {
+      "easy": "れい：10じ、食堂で 山本さんが むせました。おちゃを のんで おちつきました。リーダーに つたえました。"
+     }
+    },
+    {
+     "ja": "例：夜2時、部屋で田中さんがベッドの横に座っていました。けがはありません。夜勤リーダーに伝えました。",
+     "easy": "れい：{夜|よる} 2{時|じ}、{部屋|へや}で {田中|たなか}さんが ベッドの {横|よこ}に すわって いました。けがは ありません。{夜勤|やきん}リーダーに {伝|つた}えました。",
+     "id": "Contoh: Pukul 2 malam, di kamar, Ibu Tanaka duduk di samping tempat tidur. Tidak ada luka. Saya sudah melapor ke ketua shift malam.",
+     "my": "နမူနာ： ည ၂ နာရီ၊ အခန်းထဲတွင် တာနာကာစံ ကုတင်ဘေးတွင် ထိုင်နေသည်။ ဒဏ်ရာ မရှိပါ။ ညဆိုင်းခေါင်းဆောင်ကို ပြောပြီးပြီ။",
+     "vi": "Ví dụ: 2 giờ đêm, trong phòng, bà Tanaka ngồi cạnh giường. Không bị thương. Đã báo cho trưởng ca đêm.",
+     "say": {
+      "easy": "れい：よる 2じ、部屋で 田中さんが ベッドの よこに すわって いました。けがは ありません。夜勤リーダーに つたえました。"
+     }
+    },
+    {
+     "ja": "1つの文には、1つのことを書きます。",
+     "easy": "1つの {文|ぶん}には、1つの ことを {書|か}きます。",
+     "id": "Satu kalimat untuk satu hal.",
+     "my": "ဝါကျ တစ်ခုတွင် အကြောင်းအရာ တစ်ခုသာ ရေးပါ။",
+     "vi": "Mỗi câu chỉ viết một việc.",
+     "say": {
+      "easy": "1つの ぶんには、1つの ことを かきます。"
+     }
+    },
+    {
+     "ja": "翻訳アプリの日本語を、そのまま書かないでください。分からない時は、リーダーに聞きます。",
+     "easy": "{翻訳|ほんやく}アプリの {日本語|にほんご}を、そのまま {書|か}かないで ください。わからない ときは、リーダーに {聞|き}きます。",
+     "id": "Jangan langsung menyalin bahasa Jepang dari aplikasi terjemahan. Jika tidak paham, tanyakan ke ketua tim.",
+     "my": "ဘာသာပြန်အက်ပ်မှ ဂျပန်စာကို တိုက်ရိုက် မကူးရေးပါနှင့်။ နားမလည်လျှင် ခေါင်းဆောင်ကို မေးပါ။",
+     "vi": "Đừng chép nguyên tiếng Nhật từ ứng dụng dịch. Khi không hiểu, hãy hỏi trưởng nhóm.",
+     "say": {
+      "easy": "翻訳アプリの 日本語を、そのまま かかないで ください。わからない ときは、リーダーに ききます。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "speak": false,
+   "title": {
+    "ja": "夜勤でいつもと違う時",
+    "easy": "{夜勤|やきん}で いつもと ちがう とき",
+    "id": "Saat ada yang tidak biasa di shift malam",
+    "my": "ညဆိုင်းတွင် ပုံမှန်မဟုတ်သည့်အခါ",
+    "vi": "Khi có điều bất thường trong ca đêm"
+   },
+   "items": [
+    {
+     "ja": "呼んでも答えない、息が苦しそうな時は、すぐナースコールで夜勤リーダーを呼びます。",
+     "easy": "{呼|よ}んでも {答|こた}えない、{息|いき}が くるしそうな ときは、すぐ ナースコールで {夜勤|やきん}リーダーを {呼|よ}びます。",
+     "id": "Jika tidak menjawab saat dipanggil atau sulit bernapas, segera panggil ketua shift malam dengan tombol panggil perawat.",
+     "my": "ခေါ်သော်လည်း မတုံ့ပြန်လျှင်၊ အသက်ရှူရခက်နေလျှင် နာ့စ်ကောလ်ဖြင့် ညဆိုင်းခေါင်းဆောင်ကို ချက်ချင်း ခေါ်ပါ။",
+     "vi": "Nếu gọi không trả lời hoặc khó thở, hãy bấm chuông gọi trưởng ca đêm ngay.",
+     "say": {
+      "easy": "よんでも こたえない、いきが くるしそうな ときは、すぐ ナースコールで 夜勤リーダーを よびます。"
+     }
+    },
+    {
+     "ja": "その人のそばを、離れないでください。",
+     "easy": "その {人|ひと}の そばを、はなれないで ください。",
+     "id": "Jangan tinggalkan orang tersebut.",
+     "my": "ထိုသူ့အနားမှ မခွာပါနှင့်။",
+     "vi": "Đừng rời khỏi người đó.",
+     "say": {
+      "easy": "その ひとの そばを、はなれないで ください。"
+     }
+    },
+    {
+     "ja": "転んだ時は、自分だけで起こさないで、リーダーを待ちます。",
+     "easy": "ころんだ ときは、{自分|じぶん}だけで おこさないで、リーダーを {待|ま}ちます。",
+     "id": "Jika jatuh, jangan mengangkatnya sendiri. Tunggu ketua tim.",
+     "my": "လဲကျသည့်အခါ ကိုယ်တိုင်တစ်ယောက်တည်း မထူပါနှင့်။ ခေါင်းဆောင်ကို စောင့်ပါ။",
+     "vi": "Khi ngã, đừng tự mình đỡ dậy, hãy chờ trưởng nhóm.",
+     "say": {
+      "easy": "ころんだ ときは、自分だけで おこさないで、リーダーを まちます。"
+     }
+    },
+    {
+     "ja": "救急車を呼ぶかどうかは、リーダーと看護師が決めます。",
+     "easy": "{救急車|きゅうきゅうしゃ}を {呼|よ}ぶか どうかは、リーダーと {看護師|かんごし}が {決|き}めます。",
+     "id": "Ketua tim dan perawat yang memutuskan apakah perlu memanggil ambulans.",
+     "my": "လူနာတင်ကား ခေါ်မခေါ်ကို ခေါင်းဆောင်နှင့် သူနာပြုက ဆုံးဖြတ်သည်။",
+     "vi": "Việc có gọi xe cấp cứu hay không do trưởng nhóm và y tá quyết định.",
+     "say": {
+      "easy": "救急車を よぶか どうかは、リーダーと 看護師が きめます。"
+     }
+    },
+    {
+     "ja": "落ち着いたら、リーダーと一緒に、事故の記録を書きます。",
+     "easy": "{落|お}ち{着|つ}いたら、リーダーと いっしょに、{事故|じこ}の {記録|きろく}を {書|か}きます。",
+     "id": "Setelah tenang, tulis catatan kejadian bersama ketua tim.",
+     "my": "အခြေအနေ ငြိမ်သွားလျှင် ခေါင်းဆောင်နှင့်အတူ မတော်တဆမှု မှတ်တမ်းကို ရေးပါ။",
+     "vi": "Khi đã ổn, cùng trưởng nhóm viết biên bản sự cố.",
+     "say": {
+      "easy": "おちついたら、リーダーと いっしょに、事故の 記録を かきます。"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "speak": false,
+   "title": {
+    "ja": "困った時の相談",
+    "easy": "こまった ときの {相談|そうだん}",
+    "id": "Konsultasi saat ada masalah",
+    "my": "အခက်အခဲရှိသည့်အခါ တိုင်ပင်ရန်",
+    "vi": "Tư vấn khi gặp khó khăn"
+   },
+   "items": [
+    {
+     "ja": "仕事や人間関係で困った時は、相談の窓口の佐藤さんに話してください。",
+     "easy": "{仕事|しごと}や {人|ひと}との {関係|かんけい}で こまった ときは、{相談|そうだん}の {窓口|まどぐち}の {佐藤|さとう}さんに {話|はな}して ください。",
+     "id": "Jika ada masalah dengan pekerjaan atau hubungan dengan orang lain, ceritakan kepada Ibu Sato di bagian konsultasi.",
+     "my": "အလုပ် သို့မဟုတ် လူအချင်းချင်း ဆက်ဆံရေးတွင် အခက်အခဲရှိလျှင် အကြံဉာဏ်ဌာနမှ ဆာတိုးကို ပြောပြပါ။",
+     "vi": "Khi gặp khó khăn trong công việc hay quan hệ với mọi người, hãy nói với chị Sato ở bộ phận tư vấn.",
+     "say": {
+      "easy": "仕事や ひととの 関係で こまった ときは、相談の 窓口の 佐藤さんに はなして ください。"
+     }
+    },
+    {
+     "ja": "毎月の面談では、自分の言葉で答えられます。",
+     "easy": "{毎月|まいつき}の {面談|めんだん}では、{自分|じぶん}の ことばで {答|こた}えられます。",
+     "id": "Dalam wawancara bulanan, Anda bisa menjawab dengan bahasa Anda sendiri.",
+     "my": "လစဉ် တွေ့ဆုံမေးမြန်းပွဲတွင် ကိုယ့်ဘာသာစကားဖြင့် ဖြေနိုင်သည်။",
+     "vi": "Trong buổi trao đổi hằng tháng, bạn có thể trả lời bằng ngôn ngữ của mình.",
+     "say": {
+      "easy": "まいつきの 面談では、自分の ことばで こたえられます。"
+     }
+    },
+    {
+     "ja": "話したことで、あなたが困ることはありません。",
+     "easy": "{話|はな}した ことで、あなたが {困|こま}る ことは ありません。",
+     "id": "Anda tidak akan dirugikan karena bercerita.",
+     "my": "ပြောပြသည့်အတွက် သင့်အတွက် ပြဿနာ မဖြစ်ပါ။",
+     "vi": "Bạn sẽ không gặp rắc rối vì đã nói ra.",
+     "say": {
+      "easy": "はなした ことで、あなたが こまる ことは ありません。"
+     }
+    }
+   ]
+  }
+ ]
+}
