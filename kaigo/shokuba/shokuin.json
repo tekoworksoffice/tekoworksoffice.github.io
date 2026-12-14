@@ -284,13 +284,16 @@
      }
     },
     {
-     "ja": "救急車を呼ぶかどうかは、リーダーと看護師が決めます。",
-     "easy": "{救急車|きゅうきゅうしゃ}を {呼|よ}ぶか どうかは、リーダーと {看護師|かんごし}が {決|き}めます。",
-     "id": "Ketua tim dan perawat yang memutuskan apakah perlu memanggil ambulans.",
-     "my": "လူနာတင်ကား ခေါ်မခေါ်ကို ခေါင်းဆောင်နှင့် သူနာပြုက ဆုံးဖြတ်သည်။",
-     "vi": "Việc có gọi xe cấp cứu hay không do trưởng nhóm và y tá quyết định.",
+     "ja": "救急車を呼ぶ時は、リーダーか看護師が指示します。すぐに来られない時は、自分で119番に電話します。",
+     "easy": "{救急車|きゅうきゅうしゃ}を {呼|よ}ぶ ときは、リーダーか {看護師|かんごし}が {言|い}います。すぐに {来|こ}られない ときは、{自分|じぶん}で 119{番|ばん}に {電話|でんわ}します。",
+     "id": "Ketua tim atau perawat akan memberi instruksi untuk memanggil ambulans. Jika mereka tidak bisa segera datang, telepon 119 sendiri.",
+     "my": "လူနာတင်ကား ခေါ်ရန် ခေါင်းဆောင် သို့မဟုတ် သူနာပြုက ညွှန်ကြားမည်။ သူတို့ ချက်ချင်း မလာနိုင်လျှင် ကိုယ်တိုင် 119 ကို ဖုန်းဆက်ပါ။",
+     "vi": "Trưởng nhóm hoặc y tá sẽ hướng dẫn việc gọi xe cấp cứu. Nếu họ không đến ngay được, hãy tự gọi 119.",
      "say": {
-      "easy": "救急車を よぶか どうかは、リーダーと 看護師が きめます。"
+      "id": "Ketua tim atau perawat akan memberi instruksi untuk memanggil ambulans. Jika mereka tidak bisa segera datang, telepon satu satu sembilan sendiri.",
+      "my": "လူနာတင်ကား ခေါ်ရန် ခေါင်းဆောင် သို့မဟုတ် သူနာပြုက ညွှန်ကြားမည်။ သူတို့ ချက်ချင်း မလာနိုင်လျှင် ကိုယ်တိုင် တစ် တစ် ကိုး ကို ဖုန်းဆက်ပါ။",
+      "vi": "Trưởng nhóm hoặc y tá sẽ hướng dẫn việc gọi xe cấp cứu. Nếu họ không đến ngay được, hãy tự gọi một một chín.",
+      "easy": "救急車を よぶ ときは、リーダーか 看護師が いいます。すぐに こられない ときは、自分で いちいちきゅうばんに 電話します。"
      }
     },
     {
