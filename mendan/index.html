@@ -80,6 +80,7 @@ textarea{min-height:6em;resize:vertical}
 #said{font-size:.85rem;color:var(--soft);align-self:center}
 footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
 @media print{.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
+.t-how{margin:10px 0 0;line-height:1.9}
 </style>
 </head>
 <body>
@@ -88,12 +89,13 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
     <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
     <span class="tag">見本</span>
   </header>
-  <h1>面談のきろく</h1>
+  <h1 data-ui="title">面談のきろく</h1>
   <p class="lead">定期の面談で使う見本です。質問を本人の言葉で見せ、答えを選んでもらうと、日本語の記録にまとまります。</p>
 </div>
 
 <div class="bar"><div class="wrap">
   <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
+  <p class="t-how" data-ui="howto"></p>
   <p class="count" id="count" role="status"></p>
 </div></div>
 
@@ -108,7 +110,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
 <section class="staff" aria-label="面談する人が使うところ">
   <div class="wrap">
     <h2>記録をまとめる</h2>
-    <p class="who">ここから下は、面談をする人が日本語で使います。</p>
+    <p class="who">ここから下は、面談をする人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p>
     <div class="fields">
       <label>面談の日<input type="date" id="f-date"></label>
       <label>本人の名前<input type="text" id="f-name" autocomplete="off"></label>
@@ -129,7 +131,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
 (function(){
   var LANGS={easy:['やさしい日本語','ja'],vi:['Tiếng Việt','vi'],id:['Bahasa Indonesia','id'],ne:['नेपाली','ne'],en:['English','en']};
   var OPT={easy:['はい','いいえ','わからない'],vi:['Có','Không','Không rõ'],id:['Ya','Tidak','Tidak tahu'],ne:['हो','होइन','थाहा छैन'],en:['Yes','No','Not sure']};
-  var OPTJA=['はい','いいえ','わからない'];
+  var COUNT={"easy": "こたえた かず", "vi": "Đã trả lời", "id": "Sudah dijawab", "ne": "उत्तर दिइएका", "en": "Answered", "my": "ဖြေပြီး"}; var OPTJA=['はい','いいえ','わからない'];
   var HEAD={work:{ja:'仕事のこと',easy:'{仕事|しごと}のこと',vi:'Về công việc',id:'Tentang pekerjaan',ne:'कामको बारेमा',en:'About your work'},
             life:{ja:'くらしのこと',easy:'くらしのこと',vi:'Về cuộc sống',id:'Tentang kehidupan',ne:'जीवनको बारेमा',en:'About your daily life'}};
   /* bad: 確認が必要になる答え（0=はい, 1=いいえ）。kind: 確認の種類 */
@@ -167,7 +169,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
     });
     count();
   }
-  function count(){var n=ans.filter(function(a){return a!==null}).length;$('count').textContent='答えた数　'+n+' / '+Q.length;}
+  function count(){var n=ans.filter(function(a){return a!==null}).length;$('count').textContent=(COUNT[lang]||'答えた数')+'　'+n+' / '+Q.length;}
   $('langs').innerHTML=Object.keys(LANGS).map(function(k){return '<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+LANGS[k][1]+'">'+LANGS[k][0]+'</button>'}).join('');
   $('langs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;
     [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});render();});
@@ -199,6 +201,8 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
 </script>
 
 
+<script>window.TEKO_APP={ui:{"title": {"easy": "{面談|めんだん}の きろく", "vi": "Ghi chép buổi trao đổi", "id": "Catatan wawancara", "ne": "अन्तर्वार्ताको अभिलेख", "en": "Interview record"}, "howto": {"easy": "しつもんを {読|よ}んで、こたえを えらんで ください。わからない ときは、「わからない」を えらんで ください。こたえは、{面談|めんだん}を する {人|ひと}と いっしょに {見|み}ます。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Hãy đọc câu hỏi và chọn câu trả lời. Nếu không rõ, hãy chọn \"Không rõ\". Bạn sẽ xem câu trả lời cùng với người phỏng vấn. Màn hình này không gửi đi đâu cả.", "id": "Bacalah pertanyaan dan pilih jawaban. Jika tidak tahu, pilih \"Tidak tahu\". Jawaban dilihat bersama orang yang mewawancarai Anda. Layar ini tidak mengirim apa pun.", "ne": "प्रश्न पढ्नुहोस् र उत्तर छान्नुहोस्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। उत्तर अन्तर्वार्ता लिने व्यक्तिसँगै हेरिन्छ। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "Read each question and choose an answer. If you are not sure, choose \"Not sure\". You will look at the answers together with the interviewer. This screen does not send anything anywhere.", "my": "မေးခွန်းကို ဖတ်ပြီး အဖြေကို ရွေးပါ။ မသိလျှင် \"မသိ\" ကို ရွေးပါ။ အဖြေများကို တွေ့ဆုံမေးမြန်းသူနှင့် အတူ ကြည့်ပါမည်။ ဤမျက်နှာပြင်သည် မည်သည့်နေရာသို့မျှ မပို့ပါ။"}, "staffonly": {"vi": "Phần bên dưới do người phỏng vấn sử dụng.", "id": "Bagian di bawah ini dipakai oleh pewawancara.", "ne": "तलको भाग अन्तर्वार्ता लिने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the interviewer.", "my": "အောက်ပါအပိုင်းကို တွေ့ဆုံမေးမြန်းသူက အသုံးပြုသည်။"}, "note": false}};</script>
+<script src="/assets/teko-app.js?v=20261216" defer></script>
 <!--teko-tail--><div style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">このような道具を、その職場や園の内容に合わせてつくります。</p><p style="margin:0"><a href="/ryokin/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">料金の目安</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>

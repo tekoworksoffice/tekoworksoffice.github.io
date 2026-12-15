@@ -75,17 +75,17 @@
     },
     {
      "ja": "命にかかわる急な病気やけがのときは、119番に電話して救急車を呼びます。",
-     "easy": "{命|いのち}が あぶない {急|きゅう}な {病気|びょうき}や けがのときは、119{番|ばん}に {電話|でんわ}して、{救急車|きゅうきゅうしゃ}を {呼|よ}びます。",
+     "easy": "{急|きゅう}な {病気|びょうき}や けがで、{命|いのち}が あぶない ときは、119{番|ばん}に {電話|でんわ}します。{救急車|きゅうきゅうしゃ}を {呼|よ}びます。",
      "vi": "Khi bị bệnh hoặc bị thương đột ngột, nguy hiểm đến tính mạng, hãy gọi 119 để gọi xe cấp cứu.",
      "id": "Jika sakit atau luka mendadak yang membahayakan nyawa, telepon 119 untuk memanggil ambulans.",
      "ne": "ज्यान जोखिममा पार्ने अचानक बिरामी वा चोट लागेमा, ११९ मा फोन गरेर एम्बुलेन्स बोलाउनुहोस्।",
      "en": "For a sudden, life-threatening illness or injury, call 119 for an ambulance.",
      "say": {
-      "easy": "いのちが あぶない きゅうな 病気や けがのときは、いちいちきゅうばんに 電話して、救急車を よびます。",
       "vi": "Khi bị bệnh hoặc bị thương đột ngột, nguy hiểm đến tính mạng, hãy gọi một một chín để gọi xe cấp cứu.",
       "id": "Jika sakit atau luka mendadak yang membahayakan nyawa, telepon satu satu sembilan untuk memanggil ambulans.",
       "ne": "ज्यान जोखिममा पार्ने अचानक बिरामी वा चोट लागेमा, एक एक नौ मा फोन गरेर एम्बुलेन्स बोलाउनुहोस्।",
-      "en": "For a sudden, life-threatening illness or injury, call one one nine for an ambulance."
+      "en": "For a sudden, life-threatening illness or injury, call one one nine for an ambulance.",
+      "easy": "きゅうな 病気や けがで、いのちが あぶない ときは、いちいちきゅうばんに 電話します。救急車を よびます。"
      }
     }
    ]

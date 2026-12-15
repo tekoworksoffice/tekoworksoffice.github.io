@@ -93,7 +93,7 @@ body:not(.kazoku) .card{display:none}
     <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
     <span class="tag">見本</span>
   </header>
-  <h1>職場のしおり<span style="display:inline-block">（介護）</span></h1>
+  <h1 data-ui="title">職場のしおり<span style="display:inline-block">（介護）</span></h1>
   <p class="lead" id="lead"></p>
   <details class="about">
     <summary>この見本は、何のため？</summary>
@@ -113,9 +113,9 @@ body:not(.kazoku) .card{display:none}
 <div class="bar"><div class="wrap">
   <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
   <div class="opts">
-    <label>はやさ <select id="rate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.2">はやい</option></select></label>
-    <label id="origwrap"><input type="checkbox" id="orig"> 日本語の原文も表示</label>
-    <button type="button" class="pr" id="print">印刷する</button>
+    <label><span data-ui="rate">はやさ</span> <select id="rate"><option value="0.8" data-ui="slow">ゆっくり</option><option value="1" selected data-ui="normal">ふつう</option><option value="1.2" data-ui="fast">はやい</option></select></label>
+    <label id="origwrap"><input type="checkbox" id="orig"> <span data-ui="orig">日本語の原文も表示</span></label>
+    <button type="button" class="pr" id="print" data-ui="print">印刷する</button>
   </div>
   <p id="notice" role="status"></p>
 </div></div>
@@ -215,6 +215,8 @@ body:not(.kazoku) .card{display:none}
 </script>
 
 
+<script>window.TEKO_APP={ui:{"title": {"easy": "{職場|しょくば}の しおり（{介護|かいご}）", "vi": "Sổ tay nơi làm việc (điều dưỡng)", "id": "Buku panduan tempat kerja (perawatan lansia)", "my": "အလုပ်ခွင်လမ်းညွှန် (သက်ကြီးစောင့်ရှောက်မှု)"}},onlang:function(){var b=document.querySelector('.books button[aria-pressed="true"]'),n=document.querySelector('.t-note'),f=document.querySelector('.t-furi'),o=!!(b&&b.dataset.book!=="shokuin");if(n)n.hidden=o;if(o&&f)f.hidden=true;var h=document.querySelector('h1');if(o&&h&&h.dataset.ja!=null){h.innerHTML=h.dataset.ja;h.lang='ja';}}};</script>
+<script src="/assets/teko-app.js?v=20261216" defer></script>
 <!--teko-tail--><div class="teko-tail" style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">このような道具を、その施設の夜勤、言葉、連絡の順番に合わせてつくります。</p><p style="margin:0"><a href="/ryokin/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">料金の目安</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>
