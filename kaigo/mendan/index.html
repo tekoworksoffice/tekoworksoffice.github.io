@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tag{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--soft)}
 h1{font-size:1.9rem;line-height:1.5;margin-top:8px}
 .lead{color:var(--soft);margin-top:8px}
-.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:12px 0;margin-top:24px;z-index:2}
+.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 0;margin-top:16px;z-index:2}
 .langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .langs::-webkit-scrollbar{display:none}
 .langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
@@ -79,13 +79,15 @@ textarea{min-height:6em;resize:vertical}
 .acts button:hover{background:var(--ink);color:#fff}
 #said{font-size:.85rem;color:var(--soft);align-self:center}
 footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
-@media print{.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
+@media print{.play,.free,.t-how,.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
 details.about{margin:4px 0 18px;border:1px solid var(--line);border-radius:10px;padding:0 16px;font-size:.9rem;background:var(--tint)}
 details.about summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 details.about dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;line-height:1.8}
 details.about dt{color:#8A6A30;font-weight:700;white-space:nowrap}
 details.about dd{margin:0}
 .t-how{margin:10px 0 0;line-height:1.9}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.bar .langs{flex:1 1 0;min-width:0}.t-furi{flex:none;white-space:nowrap;font-size:.85rem;color:var(--soft)}.bar .count{flex-basis:100%;margin-top:2px}.q .play{float:right;margin:0 0 6px 10px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid #AEB5B0;background:#fff;cursor:pointer;font-size:.85rem}.free{margin:20px 0 0}.free label{display:block;font-weight:700;line-height:1.9}.free textarea{width:100%;min-height:96px;margin-top:8px;padding:10px;border:1px solid #AEB5B0;border-radius:8px;font:inherit;line-height:1.8}.rule{font-size:.85rem;line-height:1.9;color:var(--soft);margin:0 0 12px}.yes{font-weight:700}#say{font-size:.82rem;color:var(--warn);min-height:1.2em;margin:4px 0 0}
+
 </style>
 </head>
 <body>
@@ -103,10 +105,10 @@ details.about dd{margin:0}
   </dl></details>
 </div>
 
+<div class="wrap"><p class="t-how" data-ui="howto"></p><p class="t-how yes" data-ui="yes"></p></div>
 <div class="bar"><div class="wrap">
   <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
-  <p class="t-how" data-ui="howto"></p>
-  <p class="count" id="count" role="status"></p>
+  <p class="count" id="count" role="status"></p><p id="say" role="status"></p>
 </div></div>
 
 <main class="wrap">
@@ -114,13 +116,14 @@ details.about dd{margin:0}
   <ol class="qs" id="q-work"></ol>
   <h2 id="h-life"></h2>
   <ol class="qs" id="q-life"></ol>
+  <div class="free"><label for="f-free" data-ui="free" id="l-free"></label><textarea id="f-free"></textarea></div>
 </main>
 
 
 <section class="staff" aria-label="面談する人が使うところ">
   <div class="wrap">
     <h2>記録をまとめる</h2>
-    <p class="who">ここから下は、面談をする人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p>
+    <p class="who">ここから下は、面談をする人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p><p class="rule">どの問いも、「はい」が困っていることを表します（本人が「はい」と答えがちなため、向きをそろえました）。<br>本人の上司の前では、言いにくいことがあります。だれが面談するかは、事業所で決めてください。<br>1号特定技能の定期面談は、3か月に1回以上、本人と、監督する立場の人（上司など）とに、別々に行います（<a href="https://www.moj.go.jp/isa/content/001436662.pdf" rel="noopener">出入国在留管理庁の運用要領、令和7年4月改正</a>）。制度は改正が続くので、最新の運用要領で確かめてください。</p><p class="rule" id="online" hidden>オンラインで行う時は、本人の同意が要ります。録画を保存し、地方出入国在留管理局から求められたら見せられるようにします。初回、面談する人が替わった時、問題が疑われる時は、対面が望ましいとされています。</p>
     <div class="fields">
       <label>面談の日<input type="date" id="f-date"></label>
       <label>本人の名前<input type="text" id="f-name" autocomplete="off"></label>
@@ -150,10 +153,10 @@ details.about dd{margin:0}
    {g:'work',bad:0,kind:'lang',short:'申し送りの言葉で、分からないものがある',ja:'申し送りの言葉で、分からないものがありますか。',easy:'{申|もう}し{送|おく}りの ことばで、わからない ものが ありますか。',id:'Apakah ada kata dalam serah terima yang tidak Anda pahami?',my:'လွှဲပြောင်းရာတွင် သုံးသော စကားလုံးများထဲ နားမလည်သည်များ ရှိပါသလား။',vi:'Có từ nào trong lúc bàn giao mà bạn không hiểu không?'},
    {g:'work',bad:0,kind:'rec',short:'記録を書くのがむずかしい',ja:'記録を書くのが、むずかしいと感じますか。',easy:'{記録|きろく}を {書|か}くのが、むずかしいと {感|かん}じますか。',id:'Apakah Anda merasa sulit menulis catatan?',my:'မှတ်တမ်းရေးရတာ ခက်ခဲတယ်လို့ ခံစားရပါသလား။',vi:'Bạn có thấy việc viết ghi chép khó không?'},
    {g:'work',bad:0,kind:'harass',short:'ご利用者やご家族から、いやなことを言われる、またはされる',ja:'ご利用者やご家族から、いやなことを言われたり、されたりしましたか。',easy:'{利用者|りようしゃ}さんや {家族|かぞく}の {人|ひと}から、いやな ことを {言|い}われたり、されたり しましたか。',id:'Apakah Anda pernah mendengar kata-kata atau mengalami perlakuan yang tidak menyenangkan dari pengguna layanan atau keluarganya?',my:'ဝန်ဆောင်မှုအသုံးပြုသူ သို့မဟုတ် ၎င်း၏မိသားစုထံမှ မကောင်းသည့်စကား ကြားရခြင်း သို့မဟုတ် မကောင်းသည့်အပြုအမူ ခံရခြင်း ရှိပါသလား။',vi:'Bạn có từng bị người sử dụng dịch vụ hoặc gia đình họ nói hay đối xử khó chịu không?'},
-   {g:'work',bad:1,kind:'talk',short:'一緒に働く人に、聞きたいことを聞けている',ja:'一緒に働く人に、聞きたいことを聞けていますか。',easy:'いっしょに はたらく {人|ひと}に、{聞|き}きたい ことを {聞|き}けて いますか。',id:'Apakah Anda bisa bertanya kepada rekan kerja tentang hal yang ingin Anda tanyakan?',my:'အတူလုပ်ကိုင်သူများကို မေးချင်တာ မေးနိုင်ပါသလား။',vi:'Bạn có hỏi được đồng nghiệp những điều mình muốn hỏi không?'},
-   {g:'work',bad:1,kind:'labor',short:'休みや有給休暇がとれている',ja:'休みの日や有給休暇は、とれていますか。',easy:'{休|やす}みの {日|ひ}や {有給休暇|ゆうきゅうきゅうか}は、とれて いますか。',id:'Apakah Anda bisa mengambil hari libur dan cuti berbayar?',my:'နားရက်နှင့် လစာပါခွင့်ကို ယူနိုင်ပါသလား။',vi:'Bạn có được nghỉ vào ngày nghỉ và nghỉ phép có lương không?'},
+   {g:'work',bad:0,kind:'talk',short:'一緒に働く人に、聞きたいことを聞けないことがある',ja:'一緒に働く人に、聞きたいことを聞けないことがありますか。',easy:'いっしょに はたらく {人|ひと}に、{聞|き}きたい ことを {聞|き}けない ことが ありますか。',id:'Apakah pernah Anda tidak bisa bertanya kepada rekan kerja tentang hal yang ingin Anda tanyakan?',my:'အတူလုပ်ကိုင်သူများကို မေးချင်တာ မမေးနိုင်သည့်အခါ ရှိပါသလား။',vi:'Có khi nào bạn không hỏi được đồng nghiệp những điều mình muốn hỏi không?'},
+   {g:'work',bad:0,kind:'labor',short:'休みや有給休暇がとれないことがある',ja:'休みの日や有給休暇を、とれないことがありますか。',easy:'{休|やす}みの {日|ひ}や {有給休暇|ゆうきゅうきゅうか}を、とれない ことが ありますか。',id:'Apakah pernah Anda tidak bisa mengambil hari libur atau cuti berbayar?',my:'နားရက် သို့မဟုတ် လစာပါခွင့်ကို မယူနိုင်သည့်အခါ ရှိပါသလား။',vi:'Có khi nào bạn không được nghỉ vào ngày nghỉ, hoặc không được nghỉ phép có lương không?'},
    {g:'life',bad:0,kind:'body',short:'腰や体に痛いところがある',ja:'腰や体に、痛いところがありますか。',easy:'こしや {体|からだ}に、いたい ところが ありますか。',id:'Apakah ada bagian pinggang atau tubuh Anda yang terasa sakit?',my:'ခါး သို့မဟုတ် ခန္ဓာကိုယ်တွင် နာကျင်သည့်နေရာ ရှိပါသလား။',vi:'Bạn có bị đau lưng hay đau ở đâu trên cơ thể không?'},
-   {g:'life',bad:1,kind:'body',short:'よく眠れている',ja:'よく眠れていますか。',easy:'よく ねむれて いますか。',id:'Apakah Anda bisa tidur nyenyak?',my:'ကောင်းကောင်း အိပ်ပျော်ပါသလား။',vi:'Bạn có ngủ ngon không?'},
+   {g:'life',bad:0,kind:'body',short:'よく眠れないことがある',ja:'よく眠れないことがありますか。',easy:'よく ねむれない ことが ありますか。',id:'Apakah pernah Anda tidak bisa tidur nyenyak?',my:'ကောင်းကောင်း အိပ်မပျော်သည့်အခါ ရှိပါသလား။',vi:'Có khi nào bạn không ngủ ngon được không?'},
    {g:'life',bad:0,kind:'talk',short:'住まいやふだんの生活で困っている',ja:'住んでいるところや、ふだんの生活で、困っていることがありますか。',easy:'{住|す}んでいる ところや、{毎日|まいにち}の {生活|せいかつ}で、{困|こま}っている ことが ありますか。',id:'Apakah ada kesulitan di tempat tinggal atau dalam kehidupan sehari-hari?',my:'နေထိုင်ရာနေရာ သို့မဟုတ် နေ့စဉ်ဘဝတွင် အခက်အခဲ ရှိပါသလား။',vi:'Bạn có gặp khó khăn gì về chỗ ở hoặc trong cuộc sống hằng ngày không?'},
    {g:'life',bad:0,kind:'study',short:'日本語や介護福祉士の勉強で、手伝ってほしいことがある',ja:'日本語や介護福祉士の勉強で、手伝ってほしいことがありますか。',easy:'{日本語|にほんご}や {介護福祉士|かいごふくしし}の {勉強|べんきょう}で、てつだって ほしい ことが ありますか。',id:'Apakah ada hal yang ingin Anda minta bantuan untuk belajar bahasa Jepang atau ujian perawat bersertifikat (kaigo fukushishi)?',my:'ဂျပန်ဘာသာ သို့မဟုတ် ကိုင်ဂို ဖူကုရှိရှိ (အသိအမှတ်ပြု စောင့်ရှောက်သူ) စာမေးပွဲအတွက် လေ့လာရာတွင် ကူညီစေချင်သည်များ ရှိပါသလား။',vi:'Bạn có cần hỗ trợ gì trong việc học tiếng Nhật hoặc ôn thi chứng chỉ điều dưỡng viên chăm sóc (kaigo fukushishi) không?'},
    {g:'life',bad:0,kind:'talk',short:'ほかに相談したいことがある',ja:'ほかに、相談したいことがありますか。',easy:'ほかに、{相談|そうだん}したい ことが ありますか。',id:'Apakah ada hal lain yang ingin Anda bicarakan?',my:'တိုင်ပင်ချင်သည့် အခြားအရာ ရှိပါသလား။',vi:'Bạn còn điều gì khác muốn trao đổi không?'}
@@ -176,7 +179,7 @@ details.about dd{margin:0}
     ['work','life'].forEach(function(g){
       var h=$('h-'+g); h.lang=code; h.innerHTML=show(HEAD[g]);
       $('q-'+g).innerHTML=Q.map(function(q,i){ if(q.g!==g) return '';
-        return '<li class="q"><div class="main" lang="'+code+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>')+
+        return '<li class="q"><button type="button" class="play" data-play="'+i+'" lang="'+code+'">▶ '+esc((window.TEKO_T&&TEKO_T('listen'))||'聴く')+'</button><div class="main" lang="'+code+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>')+
           '<div class="ans" role="group" aria-label="答え">'+OPT[lang].map(function(o,k){
             return '<button type="button" data-q="'+i+'" data-a="'+k+'" aria-pressed="'+(ans[i]===k)+'" lang="'+code+'">'+esc(o)+(lang==='easy'?'':'<small lang="ja">'+OPTJA[k]+'</small>')+'</button>';}).join('')+'</div></li>';
       }).join('');
@@ -202,21 +205,29 @@ details.about dd{margin:0}
     else if(!blank.length) html+='<p class="ok">確認が必要な答えは、ありませんでした。</p>';
     if(blank.length) html+='<p class="ok">答えていない質問が '+blank.length+' 件あります。</p>';
     if(memo) html+='<p class="memo-out"><b>聞き取ったこと</b>\n'+esc(memo)+'</p>';
+    var free=$('f-free').value.trim();if(free) html+='<p class="memo-out"><b>本人が書いたこと（書いたままの言葉。訳は面談する人が確かめる）</b>\n'+esc(free)+'</p>';
     html+='<div class="acts"><button type="button" id="print">印刷する</button><button type="button" id="copy">文としてコピーする</button><span id="said" role="status"></span></div>';
     var text='面談の記録（介護）\n'+meta.map(function(m){return m[0]+'：'+m[1]}).join('\n')+'\n\n'+rows.map(function(r,i){return (i+1)+'. '+r.q.ja+' → '+r.text+(r.flag?'（要確認）':'')}).join('\n')+
-      (flags.length?'\n\n確認が必要な項目\n'+flags.map(function(r){return '・'+r.q.short+'：'+r.text}).join('\n'):'')+(memo?'\n\n聞き取ったこと\n'+memo:'');
+      (flags.length?'\n\n確認が必要な項目\n'+flags.map(function(r){return '・'+r.q.short+'：'+r.text}).join('\n'):'')+(memo?'\n\n聞き取ったこと\n'+memo:'')+($('f-free').value.trim()?'\n\n本人が書いたこと（書いたままの言葉。訳は面談する人が確かめる）\n'+$('f-free').value.trim():'');
     return {html:html,text:text};
   }
   $('make').addEventListener('click',function(){var o=build(),out=$('out');out.innerHTML=o.html;out.style.display='block';out.focus();out.scrollIntoView({behavior:'smooth',block:'start'});
     $('print').onclick=function(){window.print()};
     $('copy').onclick=function(){var s=$('said');(navigator.clipboard?navigator.clipboard.writeText(o.text):Promise.reject()).then(function(){s.textContent='コピーしました'},function(){s.textContent='コピーできませんでした。印刷をお使いください'})};});
+  var BCP={easy:'ja-JP',vi:'vi-VN',id:'id-ID',ne:'ne-NP',en:'en-US',my:'my-MM'};
+  document.querySelector('main').addEventListener('click',function(e){var b=e.target.closest('.play');if(!b)return;var q=Q[+b.dataset.play];var say=$('say');say.textContent='';
+    if(!('speechSynthesis' in window)){say.textContent='この端末では、声を出せません。';return;}
+    speechSynthesis.cancel();var t=lang==='easy'?q.ja:q[lang];var u=new SpeechSynthesisUtterance(t);u.lang=BCP[lang];u.rate=.9;
+    var vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(function(v){return v.lang&&v.lang.slice(0,2)===BCP[lang].slice(0,2)})){say.textContent='この端末には、この言葉の声が入っていないようです。';return;}
+    u.onerror=function(){say.textContent='この端末には、この言葉の声が入っていないようです。'};speechSynthesis.speak(u);});
+  $('f-how').addEventListener('change',function(){$('online').hidden=this.value!=='オンライン';});
   render();
 })();
 </script>
 
 
-<script>window.TEKO_APP={ui:{"title": {"easy": "{母語|ぼご}で こたえる {面談|めんだん}（{介護|かいご}）", "vi": "Buổi trao đổi bằng tiếng mẹ đẻ (điều dưỡng)", "id": "Wawancara dalam bahasa ibu (perawatan lansia)", "my": "မိခင်ဘာသာဖြင့် ဖြေဆိုသော တွေ့ဆုံမေးမြန်းခြင်း (သက်ကြီးစောင့်ရှောက်မှု)"}, "howto": {"easy": "しつもんを {読|よ}んで、こたえを えらんで ください。わからない ときは、「わからない」を えらんで ください。こたえは、{面談|めんだん}を する {人|ひと}と いっしょに {見|み}ます。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Hãy đọc câu hỏi và chọn câu trả lời. Nếu không rõ, hãy chọn \"Không rõ\". Bạn sẽ xem câu trả lời cùng với người phỏng vấn. Màn hình này không gửi đi đâu cả.", "id": "Bacalah pertanyaan dan pilih jawaban. Jika tidak tahu, pilih \"Tidak tahu\". Jawaban dilihat bersama orang yang mewawancarai Anda. Layar ini tidak mengirim apa pun.", "ne": "प्रश्न पढ्नुहोस् र उत्तर छान्नुहोस्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। उत्तर अन्तर्वार्ता लिने व्यक्तिसँगै हेरिन्छ। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "Read each question and choose an answer. If you are not sure, choose \"Not sure\". You will look at the answers together with the interviewer. This screen does not send anything anywhere.", "my": "မေးခွန်းကို ဖတ်ပြီး အဖြေကို ရွေးပါ။ မသိလျှင် \"မသိ\" ကို ရွေးပါ။ အဖြေများကို တွေ့ဆုံမေးမြန်းသူနှင့် အတူ ကြည့်ပါမည်။ ဤမျက်နှာပြင်သည် မည်သည့်နေရာသို့မျှ မပို့ပါ။"}, "staffonly": {"vi": "Phần bên dưới do người phỏng vấn sử dụng.", "id": "Bagian di bawah ini dipakai oleh pewawancara.", "ne": "तलको भाग अन्तर्वार्ता लिने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the interviewer.", "my": "အောက်ပါအပိုင်းကို တွေ့ဆုံမေးမြန်းသူက အသုံးပြုသည်။"}, "note": false}};</script>
-<script src="/assets/teko-app.js?v=20261216" defer></script>
+<script>window.TEKO_APP={ui:{"title": {"easy": "{母語|ぼご}で こたえる {面談|めんだん}（{介護|かいご}）", "vi": "Buổi trao đổi bằng tiếng mẹ đẻ (điều dưỡng)", "id": "Wawancara dalam bahasa ibu (perawatan lansia)", "my": "မိခင်ဘာသာဖြင့် ဖြေဆိုသော တွေ့ဆုံမေးမြန်းခြင်း (သက်ကြီးစောင့်ရှောက်မှု)"}, "howto": {"easy": "しつもんを {読|よ}んで、こたえを えらんで ください。わからない ときは、「わからない」を えらんで ください。こたえは、{面談|めんだん}を する {人|ひと}と いっしょに {見|み}ます。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Hãy đọc câu hỏi và chọn câu trả lời. Nếu không rõ, hãy chọn \"Không rõ\". Bạn sẽ xem câu trả lời cùng với người phỏng vấn. Màn hình này không gửi đi đâu cả.", "id": "Bacalah pertanyaan dan pilih jawaban. Jika tidak tahu, pilih \"Tidak tahu\". Jawaban dilihat bersama orang yang mewawancarai Anda. Layar ini tidak mengirim apa pun.", "ne": "प्रश्न पढ्नुहोस् र उत्तर छान्नुहोस्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। उत्तर अन्तर्वार्ता लिने व्यक्तिसँगै हेरिन्छ। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "Read each question and choose an answer. If you are not sure, choose \"Not sure\". You will look at the answers together with the interviewer. This screen does not send anything anywhere.", "my": "မေးခွန်းကို ဖတ်ပြီး အဖြေကို ရွေးပါ။ မသိလျှင် \"မသိ\" ကို ရွေးပါ။ အဖြေများကို တွေ့ဆုံမေးမြန်းသူနှင့် အတူ ကြည့်ပါမည်။ ဤမျက်နှာပြင်သည် မည်သည့်နေရာသို့မျှ မပို့ပါ။"}, "staffonly": {"vi": "Phần bên dưới do người phỏng vấn sử dụng.", "id": "Bagian di bawah ini dipakai oleh pewawancara.", "ne": "तलको भाग अन्तर्वार्ता लिने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the interviewer.", "my": "အောက်ပါအပိုင်းကို တွေ့ဆုံမေးမြန်းသူက အသုံးပြုသည်။"}, "note": false, "free": {"easy": "ほかに {伝|つた}えたい ことが あれば、{書|か}いて ください。{母語|ぼご}で {書|か}いて かまいません。", "vi": "Nếu có điều gì khác muốn nói, hãy viết vào đây. Bạn có thể viết bằng tiếng mẹ đẻ.", "id": "Jika ada hal lain yang ingin disampaikan, tulislah di sini. Boleh ditulis dalam bahasa ibu.", "my": "အခြား ပြောချင်တာ ရှိရင် ဒီမှာ ရေးပါ။ မိခင်ဘာသာဖြင့် ရေးနိုင်သည်။"}, "listen": {"easy": "{聴|き}く", "vi": "Nghe", "id": "Dengar", "my": "နားထောင်ရန်"}, "yes": {"easy": "「はい」は、{困|こま}って いる、と いう {意味|いみ}です。", "vi": "Trả lời \"Có\" nghĩa là bạn đang gặp khó khăn.", "id": "Jawaban \"Ya\" berarti Anda sedang mengalami kesulitan.", "my": "\"ဟုတ်\" ဆိုသည်မှာ အခက်အခဲ ရှိသည်ဟု ဆိုလိုသည်။"}}};</script>
+<script src="/assets/teko-app.js?v=20261216b" defer></script>
 <!--teko-tail--><div style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">このような面談を、その施設の質問と言葉でつくります。</p><p style="margin:0"><a href="/ryokin/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">料金の目安</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>
