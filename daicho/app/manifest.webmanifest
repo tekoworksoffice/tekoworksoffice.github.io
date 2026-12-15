@@ -1,0 +1,14 @@
+{
+ "name": "てこ台帳",
+ "short_name": "てこ台帳",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf8f3",
+ "theme_color": "#1f1d1a",
+ "lang": "ja",
+ "icons": [
+  {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+  {"src": "/assets/teko-logo-square-paper.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"}
+ ]
+}
