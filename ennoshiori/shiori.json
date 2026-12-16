@@ -191,13 +191,13 @@
     },
     {
      "ja": "宗教やアレルギーのために食べられないものがあるときは、入園の前に教えてください。",
-     "easy": "{宗教|しゅうきょう}や アレルギーで {食|た}べられない ものが あるときは、{入園|にゅうえん}の {前|まえ}に {教|おし}えてください。",
+     "easy": "{宗教|しゅうきょう}や アレルギーで、{食|た}べられない ものが ありますか。あるときは、{入園|にゅうえん}の {前|まえ}に {教|おし}えてください。",
      "zh": "如果因宗教或过敏有不能吃的食物，请在入园前告诉我们。",
      "vi": "Nếu có món không ăn được vì lý do tôn giáo hoặc dị ứng, hãy cho chúng tôi biết trước khi nhập học.",
      "pt": "Se houver alimentos que a criança não pode comer por religião ou alergia, avise-nos antes da matrícula.",
      "en": "If there are foods your child cannot eat because of religion or allergies, please tell us before enrollment.",
      "say": {
-      "easy": "宗教や アレルギーで たべられない ものが あるときは、入園の まえに おしえてください。"
+      "easy": "宗教や アレルギーで、たべられない ものが ありますか。あるときは、入園の まえに おしえてください。"
      }
     }
    ]

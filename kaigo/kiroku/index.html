@@ -83,8 +83,8 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
     <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
     <span class="tag">試作</span>
   </header>
-  <h1>記録の文例ボード</h1>
-  <p class="lead">上から順に押して選ぶと、記録の日本語の1文ができます。選んだことばの意味は、母語で確かめられます。</p>
+  <h1 data-ui="title">記録の文例ボード</h1>
+  <p class="lead" data-ui="howto">上から順に押して選ぶと、記録の日本語の1文ができます。選んだことばの意味は、母語で確かめられます。</p>
   <details class="about">
     <summary>この試作は、何のため？</summary>
     <dl>
@@ -102,10 +102,10 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
   <div class="out" aria-live="polite">
     <p class="s" id="sent" lang="ja"></p>
     <p class="means" id="means"></p>
-    <div class="acts"><button type="button" class="main" id="copy">文をコピー</button><button type="button" id="add">一覧に足す</button><button type="button" id="clear">はじめから</button></div>
+    <div class="acts"><button type="button" class="main" id="copy" data-ui="copy">文をコピー</button><button type="button" id="add" data-ui="add">一覧に足す</button><button type="button" id="clear" data-ui="clear">はじめから</button></div>
     <p id="said" role="status"></p>
   </div>
-  <div class="list" id="listwrap" hidden><h2>今日書いた文</h2><ol id="list"></ol><div class="acts"><button type="button" id="copyall">一覧をまとめてコピー</button></div></div>
+  <div class="list" id="listwrap" hidden><h2 data-ui="today">今日書いた文</h2><ol id="list"></ol><div class="acts"><button type="button" id="copyall" data-ui="copyall">一覧をまとめてコピー</button></div></div>
 </main>
 <div class="wrap">
   <footer>この試作の場所、出来事、伝える相手、言い方は、架空の施設の例です。記録の書き方の決まりは施設によって違うので、その施設の決まりでつくります。できた文が正しいかは、リーダーや施設が確かめてください。母語の意味は機械による翻訳をもとにしたもので、母語を話す人の確認はまだ受けていません。<a href="/kaigo/shokuba/">職場のしおり（介護）</a>の「記録の書き方」と組みで使う想定です。</footer>
@@ -225,6 +225,8 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
 })();
 </script>
 
+<script>window.TEKO_APP={ui:{"title": {"easy": "{記録|きろく}の {文例|ぶんれい}ボード", "id": "Papan contoh kalimat catatan", "my": "မှတ်တမ်း စာကြောင်းနမူနာ ဘုတ်", "vi": "Bảng mẫu câu ghi chép"}, "howto": {"easy": "{上|うえ}から じゅんに {押|お}して えらぶと、{記録|きろく}の {日本語|にほんご}の 1{文|ぶん}が できます。えらんだ ことばの {意味|いみ}は、{母語|ぼご}で たしかめられます。", "id": "Tekan dan pilih dari atas secara berurutan, maka jadilah satu kalimat catatan dalam bahasa Jepang. Arti kata yang dipilih bisa dicek dalam bahasa ibu.", "my": "အပေါ်မှ အစဉ်လိုက် နှိပ်ရွေးပါက ဂျပန်ဘာသာ မှတ်တမ်းစာကြောင်း တစ်ကြောင်း ရပါမည်။ ရွေးထားသော စကားလုံး၏ အဓိပ္ပာယ်ကို မိခင်ဘာသာဖြင့် စစ်ဆေးနိုင်သည်။", "vi": "Nhấn chọn lần lượt từ trên xuống, bạn sẽ có một câu ghi chép bằng tiếng Nhật. Có thể xem nghĩa của từ đã chọn bằng tiếng mẹ đẻ."}, "copy": {"easy": "{文|ぶん}を コピー", "id": "Salin kalimat", "my": "စာကြောင်း ကူးယူ", "vi": "Sao chép câu"}, "add": {"easy": "いちらんに たす", "id": "Tambah ke daftar", "my": "စာရင်းထဲ ထည့်", "vi": "Thêm vào danh sách"}, "clear": {"easy": "はじめから", "id": "Mulai dari awal", "my": "အစမှ", "vi": "Làm lại từ đầu"}, "today": {"easy": "きょう {書|か}いた {文|ぶん}", "id": "Kalimat yang ditulis hari ini", "my": "ယနေ့ ရေးခဲ့သော စာကြောင်းများ", "vi": "Các câu đã viết hôm nay"}, "copyall": {"easy": "いちらんを まとめて コピー", "id": "Salin semua daftar", "my": "စာရင်းအားလုံး ကူးယူ", "vi": "Sao chép cả danh sách"}}};</script>
+<script src="/assets/teko-app.js?v=20261216" defer></script>
 <!--teko-tail--><div class="teko-tail" style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">記録の言い方を、その施設の決まりでつくります。150,000円から（「多言語のしおり」と一緒なら100,000円）。</p><p style="margin:0"><a href="/kaigo/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">介護・福祉の現場で</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>
