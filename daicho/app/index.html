@@ -120,6 +120,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 .seg button:first-child{border-left:0}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .dlg .ocr{background:#fbf5e3!important;border-color:#d9b75a!important}
+.dlg .miss{background:#fdf1ee!important;border-color:var(--red)!important}
 .dlg .warnline{color:#8a6414;font-size:13px;margin:4px 0 0}
 .dlg input.big{font-size:26px!important;font-family:var(--mincho);font-weight:700;padding:8px 12px;font-variant-numeric:tabular-nums}
 .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -237,16 +238,16 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
     <label class="full">相手先<input name="party" list="partyList" autocomplete="off" placeholder="例：文具のまるや"></label>
     <div class="full kchips" id="ptyChips" hidden></div>
     <div class="full" id="lblKamoku"><label>科目<select name="kamoku"></select></label><div class="kchips" id="kChips"></div></div>
-    <details class="full more" id="entMore"><summary>内容・メモ・印（なくても入れられます）</summary><div class="grid">
-    <label class="full">内容<input name="desc" autocomplete="off"></label>
-    <label class="full">メモ<textarea name="memo"></textarea></label>
+    <label class="full">内容（但し書き・品名など）<input name="desc" autocomplete="off" placeholder="例：ホームページ制作費、文具"></label>
+    <label class="full">メモ（自由に。だれと・何のため など）<textarea name="memo" rows="2" placeholder="例：A社との打ち合わせ。3人分"></textarea></label>
+    <details class="full more" id="entMore"><summary>印を付ける・よく使う記録にする</summary><div class="grid">
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="flag" style="width:auto;margin:0">税理士や税務署に確かめたい（印を付けて、一覧に出します）</label>
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="tpl" style="width:auto;margin:0">よく使う記録として残す（次から、ボタン1つで同じ内容が入ります）</label>
     </div></details>
   </div>
   <datalist id="partyList"></datalist>
   <div class="err" id="entErr"></div>
-  <div class="row"><button type="button" class="left" id="entDel" hidden>消す</button><button type="button" id="entCancel">やめる</button><button class="on" id="entOk">入れる</button></div>
+  <div class="row"><button type="button" class="left" id="entDel" hidden>消す</button><button type="button" id="entCancel">やめる</button><button type="submit" id="entNext" hidden>入れて次を撮る</button><button class="on" id="entOk">入れる</button></div>
 </form></dialog>
 
 <dialog class="dlg" id="dealDlg"><form method="dialog" id="dealForm">
@@ -304,12 +305,12 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 </form></dialog>
 <input type="file" id="openFile" accept=".json,application/json" hidden>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
-<input type="file" id="galFile" accept="image/*" hidden>
+<input type="file" id="galFile" accept="image/*" multiple hidden>
 <dialog class="dlg" id="ocrDlg"><p id="ocrMsg" style="margin:0">領収書を読み取っています</p><progress id="ocrProg" max="1"></progress><p class="note" style="margin:8px 0 0">読み取りは、この端末の中で行います。写真も金額も、外へは送りません。</p></dialog>
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.6.2（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.6.4（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -415,7 +416,7 @@ function runChecks(){
 }
 
 // ── 保存と読み込み（手元のファイル）
-function setDirty(v){dirty=v;var b=$("btnSave");b.classList.toggle("dirty",v);b.textContent=v?(NARROW()?"保存する":"保存する（まだ保存していません）"):(D&&D.savedAt?"保存済み":"保存する");
+function setDirty(v){dirty=v;var b=$("btnSave");b.classList.toggle("dirty",v);b.textContent=(v||PH.length)?(NARROW()?"保存する":"保存する（まだ保存していません）")+(PH.length?"・写し"+PH.length:""):(D&&D.savedAt?"保存済み":"保存する");
   $("saveState").textContent=D&&D.savedAt?"最後の保存 "+D.savedAt:"";
   try{if(D&&D.settings.done){localStorage.setItem(DRAFT,JSON.stringify(D));localStorage.setItem(DRAFT+"-d",v?"1":"")}}catch(e){}}
 function changed(){setDirty(true);render()}
@@ -424,7 +425,8 @@ function save(){
   D.savedAt=nowStr();var text=JSON.stringify(D,null,1)+"\n";
   function done(){setDirty(false);render()}
   if(MOBILE&&navigator.canShare){var jf=null;try{jf=new File([text],fileName(),{type:"application/json"})}catch(x){}
-    if(jf&&navigator.canShare({files:[jf]})){navigator.share({files:[jf],title:fileName()}).then(done).catch(function(x){if(x&&x.name==="AbortError")return;download(text);done()});return}}
+    var fs=jf?[jf].concat(PH):[];if(PH.length&&!navigator.canShare({files:fs}))fs=[jf];
+    if(jf&&navigator.canShare({files:fs})){navigator.share({files:fs,title:fileName()}).then(function(){if(fs.length>1)PH=[];if(!PH.length)$("banner").innerHTML="";done()}).catch(function(x){if(x&&x.name==="AbortError")return;download(text);done()});return}}
   if(window.showSaveFilePicker){
     var pr=fileHandle?Promise.resolve(fileHandle):window.showSaveFilePicker({suggestedName:fileName(),types:[{description:"台帳のファイル",accept:{"application/json":[".json"]}}]});
     pr.then(function(h){fileHandle=h;return h.createWritable()}).then(function(w){return w.write(text).then(function(){return w.close()})}).then(done).catch(function(x){if(x&&x.name==="AbortError")return;download(text);done()});
@@ -480,6 +482,7 @@ function render(){
   var tabsEl=$("tabs");
   if(!D.settings.done){tabsEl.innerHTML="";$("bnav").innerHTML="";viewSet(true);return}
   drawNav();
+  if(HOSTED&&!ocrP&&!ocrWorker)setTimeout(function(){if(!ocrP&&!ocrWorker)getOcr().catch(function(){})},1200);
   tabsEl.innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("");
   Array.prototype.forEach.call(tabsEl.children,function(b){b.onclick=function(){tab=b.getAttribute("data-t");render()}});
   ({home:viewHome,ent:viewEnt,deal:viewDeal,sum:viewSum,set:viewSet,help:viewHelp})[tab]();
@@ -572,10 +575,10 @@ function guess(kind,party){var k=vkey(party);if(!k)return"";if(D.vendors[kind+":
   var best="",bl=0;Object.keys(D.vendors).forEach(function(v){if(v.indexOf(kind+":")!==0)return;var x=v.slice(kind.length+1);if(x.length<4)return;
     if((k.indexOf(x)===0||x.indexOf(k)===0)&&Math.min(x.length,k.length)>bl){bl=Math.min(x.length,k.length);best=D.vendors[v]}});return best}
 
-var entId=null,entPhoto=null;
+var entId=null,entPhoto=null,entOcrParty="",entNext=false,PH=[];
 function openEnt(id,pre){
   var f=$("entForm"),e=id?D.entries.filter(function(x){return x.id===id})[0]:(pre?Object.assign({date:today()},pre):{date:today(),kind:"out",amount:"",acct:(D.settings.accts[0]||{}).id,kamoku:""});f.tpl.checked=false;
-  entId=id;$("entTitle").textContent=id?"記録を直す":"記録を入れる";$("entDel").hidden=!id;$("entErr").textContent="";
+  entId=id;$("entTitle").textContent=id?"記録を直す":"記録を入れる";$("entDel").hidden=!id;$("entErr").textContent="";$("entNext").hidden=!(!id&&pre&&pre._photo&&MOBILE);entNext=false;
   f.acct.innerHTML=acctOptions(e.acct);f.acct2.innerHTML=acctOptions(e.acct2);
   f.regNo.value=e.regNo||"";f.taxRate.value=e.taxRate||"";
   var ph=(!id&&pre&&pre._photo)?pre._photo:null;entPhoto=ph;
@@ -598,17 +601,19 @@ function openEnt(id,pre){
   sync(e.kamoku);f.kind.onchange=function(){sync(f.kamoku.value)};
   Array.prototype.forEach.call($("kindSeg").children,function(b){b.onclick=function(){f.kind.value=b.getAttribute("data-k");sync(f.kamoku.value)}});
   f.kamoku.onchange=chips;
-  $("entMore").open=!!(e.desc||e.memo||e.flag);
-  var rd=(!id&&pre&&pre._read)||{};["date","amount","party"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.oninput=function(){el.classList.remove("ocr");warn()}});
+  $("entMore").open=!!e.flag;
+  var rd=(!id&&pre&&pre._read)||{};var ms=(!id&&pre&&pre._photo&&pre._read&&pre._miss)?pre._miss:[],MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};entOcrParty=(!id&&pre&&pre._ocrParty)||"";
+  ["date","amount","party","desc"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.classList.toggle("miss",ms.some(function(x){return MK[x]===k}));el.oninput=function(){el.classList.remove("ocr");el.classList.remove("miss");warn()}});
   f.date.onchange=warn;
   function cchips(box,list,fmt,set){var el=$(box);el.hidden=!list.length;el.innerHTML=list.length?'<span class="note" style="align-self:center">読み取った候補：</span>'+list.map(function(v,i){return'<button type="button" data-i="'+i+'">'+esc(fmt(v))+'</button>'}).join(""):"";
     Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.onclick=function(){set(list[+b.getAttribute("data-i")]);Array.prototype.forEach.call(el.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)})}})}
   var ca=(!id&&pre&&pre._cands)||[],cp=(!id&&pre&&pre._parties)||[];
-  cchips("amtChips",ca.length>1||(ca.length&&String(ca[0])!==String(f.amount.value))?ca:[],function(v){return yen(v)+"円"},function(v){f.amount.value=v;f.amount.classList.remove("ocr");warn()});
-  cchips("ptyChips",cp.length>1||(cp.length&&cp[0]!==f.party.value)?cp:[],function(v){return v},function(v){f.party.value=v;f.party.classList.remove("ocr");if(!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;chips()}}});
+  cchips("amtChips",ca.length>1||(ca.length&&String(ca[0])!==String(f.amount.value))?ca:[],function(v){return yen(v)+"円"},function(v){f.amount.value=v;f.amount.classList.remove("ocr");f.amount.classList.remove("miss");warn()});
+  cchips("ptyChips",cp.length>1||(cp.length&&cp[0]!==f.party.value)?cp:[],function(v){return v},function(v){f.party.value=v;f.party.classList.remove("ocr");f.party.classList.remove("miss");if(!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;chips()}}});
   var tx=(!id&&pre&&pre._text)||"";$("rcptText").hidden=!tx;$("rcptText").open=false;$("rcptText").querySelector("pre").textContent=tx;
   function warn(){var w=[],a=Math.round(+f.amount.value)||0;
     if(entPhoto&&a>=50000)w.push("領収書としては大きな額です。写真の合計と、けたが合っているか見てください。");
+    if(f.date.value&&f.date.value>today())w.push("今日より先の日付です。読み取りの誤り（0 と 9 など）がないか見てください。");
     if(D.settings.start&&f.date.value&&f.date.value<D.settings.start)w.push("台帳を使い始める日（"+md(D.settings.start)+"）より前の日付です。");
     $("entWarn").innerHTML=(a?'<p class="note" style="margin:0">'+yen(a)+'円</p>':'')+w.map(function(x){return'<p class="warnline">'+esc(x)+'</p>'}).join("")}
   warn();
@@ -616,6 +621,7 @@ function openEnt(id,pre){
   $("entDlg").showModal();
 }
 $("entCancel").onclick=function(){$("entDlg").close()};
+$("entNext").onclick=function(){entNext=true};$("entOk").onclick=function(){entNext=false};
 $("rcptImg").onclick=function(){this.classList.toggle("big");$("rcptBox").classList.toggle("bigwrap")};
 $("entDel").onclick=function(){if(!window.confirm("この記録を消しますか。"))return;D.entries=D.entries.filter(function(x){return x.id!==entId});$("entDlg").close();runChecks();changed()};
 $("entForm").onsubmit=function(ev){ev.preventDefault();var f=$("entForm"),amt=Math.round(+f.amount.value);
@@ -634,7 +640,9 @@ $("entForm").onsubmit=function(ev){ev.preventDefault();var f=$("entForm"),amt=Ma
   stamp(e);learn(e);
   if(f.tpl.checked){var nm=window.prompt("ボタンに出す名前（例：家賃、事務所の電気）",e.party||e.desc||"");if(nm)D.tpls.push({id:uid("t"),name:nm.trim().slice(0,16),kind:e.kind,amount:e.amount,acct:e.acct,acct2:e.acct2,kamoku:e.kamoku,party:e.party,desc:e.desc})}
   if(!entId)D.entries.push(e);$("entDlg").close();runChecks();changed();
-  if(photo&&e.rcpt)savePhoto(photo.blob,e.rcpt)};
+  if(photo&&e.rcpt)savePhoto(photo.blob,e.rcpt);
+  if(photo&&entOcrParty&&e.party&&vkey(entOcrParty)!==vkey(e.party))D.vendors["alias:"+vkey(entOcrParty)]=e.party;
+  if(entNext&&!RQ.length){entNext=false;$("camFile").click()}};
 
 // ── 請求と入金、支払調書との照らし合わせ
 function viewDeal(){
@@ -834,19 +842,20 @@ var MOBILE=/iPhone|iPad|Android/.test(navigator.userAgent);
 var ocrWorker=null;
 function startCam(){if(!D.settings.accts.length){window.alert("先に、設定で口座・カード・現金を1つ足してください。");return}$(MOBILE?"camFile":"galFile").click()}
 function startGal(){if(!D.settings.accts.length){window.alert("先に、設定で口座・カード・現金を1つ足してください。");return}$("galFile").click()}
-$("camFile").onchange=$("galFile").onchange=function(){var file=this.files[0];this.value="";if(file)readReceipt(file)};
+$("camFile").onchange=$("galFile").onchange=function(){var fs=Array.prototype.slice.call(this.files);this.value="";fs.forEach(readReceipt)};
 function ocrMsg(t,p){$("ocrMsg").textContent=t;var g=$("ocrProg");if(p==null)g.removeAttribute("value");else g.value=p}
 function loadScript(src,sri){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;if(sri){s.integrity=sri;s.crossOrigin="anonymous"}s.onload=ok;s.onerror=function(){ng(new Error("net"))};document.head.appendChild(s)})}
-function getOcr(){if(ocrWorker)return Promise.resolve(ocrWorker);
-  return(window.Tesseract?Promise.resolve():loadScript(OCR.lib,OCR.sri)).then(function(){
+var ocrP=null;
+function getOcr(){if(ocrWorker)return Promise.resolve(ocrWorker);if(ocrP)return ocrP;
+  return ocrP=(window.Tesseract?Promise.resolve():loadScript(OCR.lib,OCR.sri)).then(function(){
     return Tesseract.createWorker("jpn",1,{workerPath:OCR.worker,corePath:OCR.core,langPath:OCR.lang,
       logger:function(m){if(m.status==="recognizing text")ocrMsg("文字を読んでいます",m.progress);else if(/load|initializ/.test(m.status))ocrMsg("読み取りの準備をしています（はじめての時は少し時間がかかります）",m.progress)}})})
-   .then(function(w){ocrWorker=w;return w})}
+   .then(function(w){ocrWorker=w;return w},function(x){ocrP=null;throw x})}
 function loadImg(file){return new Promise(function(ok,ng){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){ok({im:im,url:u})};im.onerror=function(){ng(new Error("img"))};im.src=u})}
 function drawTo(im,scale){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));
   var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c}
 // 読み取り用：灰色にして、まわりの明るさと比べて白黒に分ける（影やむらのある写真、薄い感熱紙の文字を読みやすく）
-function forOcr(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo(im,Math.min(2.5,2400/big)),x=c.getContext("2d"),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),a=d.data,g=new Float32Array(W*H),I=new Float64Array((W+1)*(H+1)),i,j;
+function forOcr(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo(im,Math.min(2.5,2000/big)),x=c.getContext("2d"),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),a=d.data,g=new Float32Array(W*H),I=new Float64Array((W+1)*(H+1)),i,j;
   for(i=0;i<W*H;i++)g[i]=(a[i*4]*299+a[i*4+1]*587+a[i*4+2]*114)/1000;
   for(j=0;j<H;j++){var rs=0;for(i=0;i<W;i++){rs+=g[j*W+i];I[(j+1)*(W+1)+i+1]=I[j*(W+1)+i+1]+rs}}
   var r=Math.max(8,Math.round(Math.max(W,H)/60));
@@ -854,64 +863,122 @@ function forOcr(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo(
   x.putImageData(d,0,0);return c}
 function forKeep(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo(im,Math.min(1,1600/big));
   return new Promise(function(ok){c.toBlob(function(b){ok(b)},"image/jpeg",0.75)})}
-function readReceipt(file){
-  $("ocrDlg").showModal();ocrMsg("写真を整えています",null);var shot=null;
-  loadImg(file).then(function(o){shot=o;return forKeep(o.im)}).then(function(blob){shot.blob=blob;URL.revokeObjectURL(shot.url);shot.url=URL.createObjectURL(blob);
-    return getOcr().then(function(w){ocrMsg("文字を読んでいます",0);return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}})})
-  .then(function(p){$("ocrDlg").close();
+// 撮った・選んだ写真は順番に並べ、裏で次々に読む（何枚か続けて入れる時に、待たずに次へ進めるように）
+var RQ=[],rqBusy=false;
+function ocrOne(file){var shot=null;
+  return loadImg(file).then(function(o){shot=o;return forKeep(o.im)}).then(function(blob){shot.blob=blob;URL.revokeObjectURL(shot.url);shot.url=URL.createObjectURL(blob);
+    return getOcr().then(function(w){return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}})})
+   .then(function(p){return{shot:shot,p:p}})}
+function readReceipt(file){var it={file:file};it.pr=new Promise(function(ok){it.ok=ok});RQ.push(it);pump();if(!$("entDlg").open&&!$("ocrDlg").open)showNext()}
+function pump(){if(rqBusy)return;var it=RQ.filter(function(x){return!x.started})[0];if(!it)return;it.started=true;rqBusy=true;
+  ocrOne(it.file).then(function(res){it.res=res},function(){it.res={bad:true}}).then(function(){rqBusy=false;it.ok();pump()})}
+function showNext(){var it=RQ[0];if(!it)return;
+  if(!it.res){$("ocrDlg").showModal();ocrMsg(RQ.length>1?"領収書を読んでいます（あと "+RQ.length+" 枚）":"領収書を読んでいます",null)}
+  it.pr.then(function(){if(RQ[0]!==it)return;RQ.shift();if($("ocrDlg").open)$("ocrDlg").close();
+    if(it.res.bad){window.alert("写真を開けませんでした。別の写真で試してください。");showNext();return}
+    openFromRead(it.res.p,it.res.shot)})}
+$("entDlg").addEventListener("close",function(){if(RQ.length)setTimeout(showNext,60)});
+function openFromRead(p,shot){
     var party=p.party||"",acc=D.settings.rcptAcct&&acct(D.settings.rcptAcct)?D.settings.rcptAcct:(D.settings.accts[0]||{}).id;
     var kam=party?guess("out",party):"";
+    var rest=RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。「入れる」を押すと、次の領収書が出ます。':'';
     var note=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
-      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が、読み取って入れた所です。':'');
-    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||""})})
-  .catch(function(){$("ocrDlg").close();window.alert("写真を開けませんでした。別の写真で試してください。")})}
-// 読み取った文字から、日付・相手先・金額・登録番号・税率を拾う（拾えない所は空けて、本人が入れる）
+      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
+    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:p.miss})}
+
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 function normT(t){return String(t||"").replace(/[０-９Ａ-Ｚａ-ｚ％￥，．／：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[①-⑳]/g,function(c){return String(CIRC.indexOf(c)+1)})}
 function toNum(tok){tok=tok.replace(/[oO]/g,"0").replace(/[ilI|]/g,"1").replace(/[sS]/g,"5").replace(/-+$/,"");
   tok=tok.replace(/[.,](?=\d{3}(\D|$))/g,"");if(!/^\d{1,8}$/.test(tok))return null;var n=+tok;return n>0?n:null}
 function moneyIn(line){var c=line.replace(/\s+/g,""),m,out=[],re=/(?:[¥\\YVvWwy]+|円)?([0-9oOilI|sS][0-9oOilI|sS.,]*\d)-?(?:円)?/g;
   while((m=re.exec(c))){var n=toNum(m[1]);if(n!=null)out.push(n)}return out}
+// ── 領収書・レシートの言葉の表（相手によって書き方がばらばらなので、似た書き方と、読み取りで起きやすい見まちがいを、項目ごとにここへためる）
+// 足す時は、この表に足す。読み取りの拾い方は、すべてこの表を使う。
+var RW={
+ // 合計の額（上ほど確か）
+ total1:["領収金額","お買上金額","お買上げ金額","お買い上げ金額","お買上計","お買上げ計","お買い上げ計","お買上合計","お買上げ合計","お買上","お買上げ","ご請求額","ご請求金額","御請求額","御請求金額","請求金額","総合計","総計","総額","税込合計","合計金額","合計額","お会計","御会計","お支払金額","お支払い金額","お支払合計","お支払い合計","ご利用金額","ご利用額","利用金額","決済金額","精算金額","料金合計","TOTAL","Total","AMOUNT"],
+ total2:["合計","合言十","合計(税込)","会計","金額","計"],
+ pay:["クレジット","カード","電子マネー","交通系","QR","PayPay","楽天ペイ","d払い","au PAY","iD","QUICPay","Suica","PASMO","nanaco","WAON","Edy","支払","お支払"],
+ // 合計ではない行
+ notTotal:["小計","対象","税抜","本体","消費税","内税","外税","税額","税等","内消費","預","釣","おつり","つり銭","ポイント","割引","値引","引","点数","個数","数量","単価","TEL","電話","登録","No","伝票","レジ","担当","責","免税","残高","チャージ"],
+ deposit:["お預り","お預かり","預り","預かり","お預","現金"],
+ change:["お釣り","お釣","おつり","釣り","釣銭","つり銭","釣"],
+ // 日付の見出し
+ date:["発行日","日付","ご利用日","利用日","取引日","領収日","お買上日","年月日"],
+ // 但し書き（内容）
+ desc:["但し書き","但書き","但書","但し","但","ただし","品名","品目","摘要","ご用途","用途","内容"],
+ // 宛名（こちらの名前。相手先にしない）
+ to:["様","御中","殿","さま","様分"],
+ // 会社・お店らしい言葉（相手先を先に選ぶ）
+ shop:["株式会社","(株)","㈱","有限会社","(有)","㈲","合同会社","合資会社","合名会社","一般社団法人","一般財団法人","公益社団法人","公益財団法人","NPO法人","特定非営利活動法人","社会福祉法人","医療法人","学校法人","協同組合","生協","本店","支店","営業所","店","商店","商会","事務所","企画","工房","堂","屋","館","亭","庵","カフェ","喫茶","珈琲","コーヒー","食堂","レストラン","薬局","ドラッグ","書店","書房","ストア","マート","スーパー","ホテル","旅館","タクシー","交通","鉄道","郵便局","クリニック","医院","病院","歯科","会館","センター","文具","電機","電器","サービス","STORE","SHOP","Cafe","CAFE"],
+ issuer:["発行者","発行元","上記正に領収","上記の金額正に"],
+ // 登録番号の見出し
+ reg:["適格請求書発行事業者登録番号","事業者登録番号","登録番号","インボイス番号","登録No","T番号"],
+ // 読み取りで起きやすい見まちがい（左を右に直してから拾う）
+ fix:[["台計","合計"],["含計","合計"],["合訂","合計"],["合針","合計"],["合許","合計"],["合言十","合計"],["告計","合計"],["會計","会計"],["全額","金額"],["金頚","金額"],["領収金頚","領収金額"],["小言十","小計"],["お買土","お買上"],["お買止","お買上"],["但レ","但し"],["伹し","但し"],["伹","但"],["午","年"],["牟","年"],["円也","円"],["円-","円"],["半","¥"],["羊","¥"],["Ұ","¥"]]
+};
+function rwRe(list,flag){return new RegExp(list.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|"),flag||"")}
+var RX={total1:rwRe(RW.total1),total2:rwRe(RW.total2),pay:rwRe(RW.pay),notTotal:rwRe(RW.notTotal),dep:rwRe(RW.deposit),chg:rwRe(RW.change),desc:rwRe(RW.desc),to:rwRe(RW.to),shop:rwRe(RW.shop),issuer:rwRe(RW.issuer),reg:rwRe(RW.reg),date:rwRe(RW.date)};
+// 読み取った文字から、日付・相手先・金額・但し書き・登録番号・税率を拾う（拾えない所は空けて、本人が入れる）
 function parseReceipt(text){
-  var L=normT(text).split(/\n/).map(function(l){return l.trim()}).filter(Boolean),C=L.map(function(l){return l.replace(/\s+/g,"")}),all=C.join("\n"),r={miss:[]},m;
-  // 日付
-  var ds=[];var re1=/(20\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((m=re1.exec(all)))ds.push([+m[1],+m[2],+m[3]]);
-  var re2=/[令念全信]和?(\d{1,2}|元)年(\d{1,2})月(\d{1,2})日/g;while((m=re2.exec(all)))ds.push([2018+(m[1]==="元"?1:+m[1]),+m[2],+m[3]]);
-  var re3=/(?:^|[^\d])(\d{2})[\/.](\d{1,2})[\/.](\d{1,2})(?:[^\d]|$)/g;while((m=re3.exec(all)))ds.push([2000+(+m[1]),+m[2],+m[3]]);
-  ds=ds.filter(function(d){return d[1]>=1&&d[1]<=12&&d[2]>=1&&d[2]<=31&&d[0]>=2019&&d[0]<=new Date().getFullYear()+1});
+  var L=normT(text).split(/\n/).map(function(l){return l.trim()}).filter(Boolean),r={miss:[]},m,i;
+  var C=L.map(function(l){var c=l.replace(/\s+/g,"");RW.fix.forEach(function(f){c=c.split(f[0]).join(f[1])});return c.replace(/(\d)[。・'`’](?=\d{3}(\D|$))/g,"$1,")});
+  var all=C.join("\n");
+  // 日付：西暦・和暦・2けたの年・月日だけ。見出しのある行を先に。年の 0 が 9 に読まれる（2926）のも直す
+  function dates(s){var ds=[],x;
+    var re1=/(2[09]\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((x=re1.exec(s)))ds.push([+("20"+x[1].slice(2)),+x[2],+x[3]]);
+    var re2=/(?:令和|令|R|r)(\d{1,2}|元)[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((x=re2.exec(s)))ds.push([2018+(x[1]==="元"?1:+x[1]),+x[2],+x[3]]);
+    var re3=/(?:^|[^\d])(\d{2})[\/.](\d{1,2})[\/.](\d{1,2})(?:[^\d]|$)/g;while((x=re3.exec(s)))ds.push([2000+(+x[1]),+x[2],+x[3]]);
+    var re4=/(?:^|[^\d年])(\d{1,2})月(\d{1,2})日/g;while((x=re4.exec(s)))ds.push([new Date().getFullYear(),+x[1],+x[2]]);
+    return ds.filter(function(d){return d[1]>=1&&d[1]<=12&&d[2]>=1&&d[2]<=31&&d[0]>=2019&&d[0]<=new Date().getFullYear()+1})}
+  var dl=C.filter(function(c){return RX.date.test(c)}).join("\n"),ds=dates(dl);if(!ds.length)ds=dates(all);if(!ds.length)ds=dates(L.join("\n"));
   if(ds.length)r.date=ds[0][0]+"-"+p2(ds[0][1])+"-"+p2(ds[0][2]);else r.miss.push("日付");
-  // 登録番号（T と13けた。T は f や 7 に読まれることがある）
-  m=all.match(/[TＴf7]([0-9SOoIil]{13})(?![0-9])/)||all.match(/登録.{0,8}?(\d{13})(?!\d)/)||all.match(/(?:^|\D)(\d{13})(?!\d)/);
+  // 登録番号（T と13けた。T は 7・f・丁 に読まれることがある）
+  m=all.match(/[TＴf7丁Ｔ]([0-9SOoIil]{13})(?![0-9])/)||all.match(new RegExp("(?:"+RX.reg.source+").{0,8}?(\\d{13})(?!\\d)"))||all.match(/(?:^|\D)(\d{13})(?!\d)/);
   if(m){var rn=m[1].replace(/S/g,"5").replace(/[Oo]/g,"0").replace(/[Iil]/g,"1");if(/^\d{13}$/.test(rn))r.regNo="T"+rn}
-  // 金額：合計の行を先に。小計・対象・税・預り・釣りの行は使わない。読み取りが崩れた時のために候補も集める
-  C=C.map(function(c){return c.replace(/(\d)[。・'`’](?=\d{3}(\D|$))/g,"$1,")});
-  var KEY=[/領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計/,/合計|合言十|合.計|^計[¥\\Y円\d]/,/クレジット|電子マネー|お支払|支払金額|ご利用額/],NG=/小計|対象|消費|内税|税等|預|釣|ポイント|割引|値引|点数|個数|TEL|電話|登録/,amt=null,KR=/^.*?(領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計|合計|合言十|合.計|^計|クレジット|電子マネー|お支払|支払金額|ご利用額)/;
-  var cand=[];function add(n){if(n&&n>0&&n<=2000000&&cand.indexOf(n)<0)cand.push(n)}
-  KEY.some(function(k){for(var i=0;i<C.length;i++){if(!k.test(C[i])||NG.test(C[i].replace(k,"")))continue;
-    var v=moneyIn(C[i].replace(KR,""));if(!v.length&&C[i+1]&&/^[¥\\YVvWwy]*[0-9oOilI|sS.,]+円?-?$/.test(C[i+1]))v=moneyIn(C[i+1]);
-    if(v.length){amt=v[v.length-1];add(amt);var cm=String(amt).match(/^(\d{1,3})0(\d{3})$/);if(cm)add(+(cm[1]+cm[2]));return true}}return false});
-  // 預り − 釣り（現金で払った時は、ここから合計が分かる）
-  function lineAmt(re){for(var i=0;i<C.length;i++)if(re.test(C[i])){var v=moneyIn(C[i].replace(/^.*?(預り?|お預|現金|釣り?銭?|お釣)/,""));if(v.length)return v[v.length-1]}return null}
-  var dep=lineAmt(/預|^現金/),chg=lineAmt(/釣/);if(dep&&chg!=null&&dep>chg){add(dep-chg);if(amt==null)amt=dep-chg}
-  // ¥ や 円 の付いた額（明細の行も含む）。合計が読めない時は、いちばん大きい額を案に
-  var marked=[];C.forEach(function(c){if(/預|釣|TEL|電話|登録|〒|年.*月/.test(c))return;if(/[¥\\]|円/.test(c))moneyIn(c.replace(/^.*?(?=[¥\\]|\d+円)/,"")).forEach(function(n){if(n<=2000000)marked.push(n)})});
+  // 金額
+  var cand=[],amt=null;function add(n){if(n&&n>0&&n<=2000000&&cand.indexOf(n)<0)cand.push(n)}
+  function after(c,re){var x=c.match(re);return x?c.slice(x.index+x[0].length):c}
+  function fromLine(i,re){var v=moneyIn(after(C[i],re));if(!v.length&&C[i+1]&&/^[¥\\YVvWwy]*[0-9oOilI|sS.,]+円?[-※*]?$/.test(C[i+1]))v=moneyIn(C[i+1]);return v.length?v[v.length-1]:null}
+  [RX.total1,RX.total2,RX.pay].some(function(re){for(var i=0;i<C.length;i++){if(!re.test(C[i]))continue;var km=C[i].match(re),pre=C[i].slice(0,km.index+km[0].length);if(RX.notTotal.test(pre)&&!RX.total1.test(pre))continue;
+    var v=fromLine(i,re);if(v!=null){amt=v;add(v);var cm=String(v).match(/^(\d{1,3})0(\d{3})$/);if(cm)add(+(cm[1]+cm[2]));return true}}return false});
+  // 「金 12,345 円」「¥12,345-」の形（領収書）
+  for(i=0;i<C.length;i++){var g=C[i].match(/^(?:金|¥|\\)[¥\\]?([0-9oOilI|sS,.]+)(?:円|-|※|\*|$)/);if(g){var gn=toNum(g[1]);if(gn){add(gn);if(amt==null)amt=gn}}}
+  // 預り − 釣り
+  function lineAmt(re){for(var i=0;i<C.length;i++)if(re.test(C[i])){var v=moneyIn(after(C[i],re));if(v.length)return v[v.length-1]}return null}
+  var dep=lineAmt(RX.dep),chg=lineAmt(RX.chg);if(dep&&chg!=null&&dep>chg){add(dep-chg);if(amt==null)amt=dep-chg}
+  // ¥・円の付いた額
+  var marked=[];C.forEach(function(c){if(RX.dep.test(c)||RX.chg.test(c)||/TEL|電話|登録|〒|年.*月/.test(c))return;if(/[¥\\]|円/.test(c))moneyIn(c.replace(/^.*?(?=[¥\\]|[\d,.]+円)/,"")).forEach(function(n){if(n<=2000000)marked.push(n)})});
   marked.sort(function(a,b){return b-a}).forEach(add);if(amt==null&&marked.length)amt=marked[0];
-  r.cands=cand.slice(0,6);
-  if(amt!=null)r.amount=amt;else r.miss.push("金額");
+  // それでもなければ、けた区切りのある数（1,234）のいちばん大きいもの
+  if(amt==null){var cs=[];C.forEach(function(c){if(/TEL|電話|登録|〒/.test(c))return;var x,re=/(\d{1,3}(?:,\d{3})+)/g;while((x=re.exec(c)))cs.push(+x[1].replace(/,/g,""))});cs.sort(function(a,b){return b-a});cs.forEach(add);if(cs.length)amt=cs[0]}
+  r.cands=cand.slice(0,6);if(amt!=null)r.amount=amt;else r.miss.push("金額");
   // 税率
-  var has10=/10[%X]|10%/.test(all),has8=/(^|[^0-9])8[%X]|軽減/.test(all);r.rate=has10&&has8?"10%と8%":has8?"8%":has10?"10%":"";
-  // 相手先：上のほうの、店の名前らしい行
-  var SKIP=/領収|レシート|^様|様$|TEL|電話|〒|[都道府県].*[市区町村郡]|\d{2,}[-‐]\d|^\d|登録|No\.|レジ|年.*月|\/\d/;
-  r.parties=[];for(var i=0;i<Math.min(8,C.length);i++){var s=C[i];var jp=(s.match(/[\u3041-\u30fa\u4e00-\u9fff]/g)||[]).length;if(jp>=2&&!SKIP.test(s)&&!/[¥\\]|円|\d{3,}|合計|税|対象|小計/.test(s)){s=s.replace(/^[^\u3040-\u30fa\u30fc\u4e00-\u9fffA-Za-z0-9]+/,"").replace(/^ー+/,"").replace(/[ー\-—‐~.。・、_|:;'"’`]+$/,"").replace(/(ー{2,}|の)$/,"").slice(0,40);if(s.length>=2&&r.parties.indexOf(s)<0)r.parties.push(s);if(r.parties.length>=3)break}}
-  r.party=r.parties[0]||"";
+  var has10=/10[%X]|10%|標準/.test(all),has8=/(^|[^0-9])8[%X]|軽減|軽税/.test(all);r.rate=has10&&has8?"10%と8%":has8?"8%":has10?"10%":"";
+  // 但し書き（内容）。なければ、品名の行（¥の付いた最初の行の名前）
+  for(i=0;i<C.length;i++){var mm=C[i].match(new RegExp("(?:"+RX.desc.source+")[、,:：.]?(.+)"));if(mm&&!/^(番号|日)/.test(mm[1])){var dsc=mm[1].replace(/(上記|として).*$/,"").replace(/[、。.\s]+$/,"");if(dsc.length>=2&&!/^[\d,¥\\円]+$/.test(dsc)){r.desc=dsc.slice(0,40);break}}}
+  if(!r.desc){for(i=0;i<C.length;i++){var it=C[i].match(/^([ぁ-ヺー一-鿿A-Za-z]{2,16})[*※]?[¥\\]?\d/);if(it&&!RX.date.test(it[1])&&!/日$|年|月|時/.test(it[1])&&!RX.notTotal.test(it[1])&&!RX.total1.test(it[1])&&!RX.total2.test(it[1])&&!RX.dep.test(it[1])&&!RX.chg.test(it[1])){r.desc=it[1]+(C.filter(function(c){return/[¥\\]\d|\d円/.test(c)}).length>2?" ほか":"");break}}}
+  if(!r.desc)r.miss.push("内容");
+  // 相手先：宛名（様・御中・殿）と、この台帳の名前は除く。会社・お店らしい行を先に、次に「上記正に領収」より下の行、なければ上のほうの名前らしい行
+  var me=vkey(D&&D.settings?D.settings.name:"");
+  var SKIP=new RegExp("領収|収書|収証|レシート|"+RX.to.source+"|TEL|電話|〒|[都道府県].*[市区町村郡]|\\d{2,}[-‐]\\d|^\\d|"+RX.reg.source+"|No\\.|レジ|年.*月|\\/\\d|"+RX.desc.source+"|として|上記|内訳|[¥\\\\]|円|\\d{3,}|合計|税|対象|小計|"+RX.issuer.source);
+  function clean(x){return x.replace(/^[^぀-ヺー一-鿿A-Za-z0-9㈱㈲(]+/,"").replace(/^ー+/,"").replace(/[ー\-—‐~.。・、_|:;'"’`印]+$/,"").replace(/(ー{2,}|の)$/,"").slice(0,40)}
+  var iss=-1;C.forEach(function(c,i){if(iss<0&&RX.issuer.test(c))iss=i});
+  var ok=C.map(function(x,i){var jp=(x.match(/[ぁ-ヺ一-鿿]/g)||[]).length;return{i:i,s:clean(x),ok:(jp>=2||/[A-Za-z]{3,}/.test(x))&&!SKIP.test(x)&&!(me&&me.length>=2&&vkey(x).indexOf(me)>=0)}}).filter(function(o){return o.ok&&o.s.length>=2});
+  var co=ok.filter(function(o){return RX.shop.test(o.s)}),af=ok.filter(function(o){return iss>=0&&o.i>iss}),top=ok.filter(function(o){return o.i<8});
+  r.parties=[];co.concat(af,top).forEach(function(o){if(r.parties.length<3&&r.parties.indexOf(o.s)<0)r.parties.push(o.s)});
+  // 前に直した名前（読み取りの名前 → 本人が直した名前）を覚えていれば、それを使う
+  var al=D&&D.vendors?r.parties.map(function(p){return D.vendors["alias:"+vkey(p)]}).filter(Boolean):[];
+  r.ocrParty=r.parties[0]||"";r.party=al[0]||r.parties[0]||"";if(al[0]&&r.parties.indexOf(al[0])<0)r.parties.unshift(al[0]);
   if(!r.party)r.miss.push("相手先");
   r.text=L.join("\n");return r}
 function savePhoto(blob,name){
   var file=null;try{file=new File([blob],name,{type:"image/jpeg"})}catch(x){}
-  var msg='<div class="banner">写しのファイル「'+esc(name)+'」を、台帳のファイルと同じ置き場に保存してください。紙の領収書は、これまでどおり保管してください。<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&MOBILE){navigator.share({files:[file],title:name}).catch(function(){})}
-  else{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
-  $("banner").innerHTML=msg}
+  // スマホ：写しは、台帳を「保存する」時に、台帳のファイルとまとめて置き場へ（1枚ごとに共有の画面を出さない）
+  if(file&&MOBILE&&navigator.canShare&&navigator.canShare({files:[file]})){PH.push(file);setDirty(true);
+    $("banner").innerHTML='<div class="banner">写し '+PH.length+' 枚は、「保存する」を押した時に、台帳のファイルと一緒に置き場へ保存します。紙の領収書は、これまでどおり保管してください。<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';return}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  $("banner").innerHTML='<div class="banner">写しのファイル「'+esc(name)+'」を、台帳のファイルと同じ置き場に保存してください。紙の領収書は、これまでどおり保管してください。<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'}
 
 // ── 明細の読み込み
 var imp={rows:[],name:""};
