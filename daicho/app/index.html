@@ -337,7 +337,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.7.3（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.7.4（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -918,7 +918,7 @@ function openFromRead(p,shot){
     var party=p.party||"",acc=D.settings.rcptAcct&&acct(D.settings.rcptAcct)?D.settings.rcptAcct:(D.settings.accts[0]||{}).id;
     var kam=party?guess("out",party):"";
     var rest=RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。「入れる」を押すと、次の領収書が出ます。':'';
-    var note=p.pending?'<b>写真の文字を読んでいます。</b>読み終わると、空いている欄に入ります。待たずに、写真の文字を押して入れることもできます。'+rest:p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
+    var note=p.pending?'<b>写真の文字を読み取っています。</b>'+rest:p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
       :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
     openEnt(null,{date:p.date||(p.pending?"":today()),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)});
     if(!p.fail){gStart(["amount","date","party","desc"]);G.pending=!!p.pending;gShow()}}
@@ -940,11 +940,12 @@ var pickKey=null,G={keys:[],i:0},GN={amount:"金額",date:"日付",party:"相手
   GQ={amount:"金額はいくらですか？",date:"日付はいつですか？",party:"どこのお店・会社ですか？",desc:"何の代金ですか？（但し書き・品名）"},
   GT={amount:"合計の金額",date:"日付",party:"お店・会社の名前",desc:"但し書きか品名"};
 function gVal(k){var v=$("entForm")[k].value;if(v===""||v==null)return"";if(k==="amount")return yen(v)+"円";if(k==="date"){var m=String(v).match(/(\d+)-(\d+)-(\d+)/);return m?(+m[1])+"年"+(+m[2])+"月"+(+m[3])+"日":v}return v}
-function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var el=$("entForm")[k],miss=el.classList.contains("miss"),v=miss?"":gVal(k),gi=$("gIn");
+function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var wait=!!G.pending;$("pickDlg").querySelector(".gvw").style.display=wait?"none":"";$("gOk").hidden=wait;$("pickClose").hidden=wait;
+  if(wait){$("gSteps").innerHTML=G.keys.map(function(x){return'<span>'+GN[x]+'</span>'}).join("");$("gQ").textContent="写真を読み取っています…";$("pickMsg").innerHTML="少しお待ちください。";$("pickBand").hidden=true;return}var el=$("entForm")[k],miss=el.classList.contains("miss"),v=miss?"":gVal(k),gi=$("gIn");
   $("gSteps").innerHTML=G.keys.map(function(x,i){return'<span class="'+(i===G.i?"on":i<G.i?"done":"")+'">'+(i<G.i?"✓":"")+GN[x]+'</span>'}).join("");
   $("gQ").textContent=GQ[k];gi.type=k==="date"?"date":"text";gi.inputMode=k==="amount"?"numeric":"text";$("gUnit").textContent=k==="amount"?"円":"";
-  gi.value=k==="amount"?(el.value===""?"":yen(el.value)):el.value;gi.placeholder=k==="amount"?"0":k==="party"?"例：文具のまるや":k==="desc"?"例：文具":"";gi.classList.toggle("miss",!G.pending&&(miss||!el.value));gi.placeholder=G.pending&&!el.value?"読み取り中…":gi.placeholder;
-  $("pickMsg").innerHTML=msg||((v?'違う時は、上の欄を直すか、':(G.pending?'<b>読み取り中です。</b>待たずに、':k==="date"&&el.value?'<b>日付が読めませんでした</b>（いまは仮に今日）。':'<b>まだ読めていません。</b>'))+'写真の<b>'+GT[k]+'</b>を指で押してください。指でなぞって囲むと、囲んだ所だけを読みます。');
+  gi.value=k==="amount"?(el.value===""?"":yen(el.value)):el.value;gi.placeholder=k==="amount"?"0":k==="party"?"例：文具のまるや":k==="desc"?"例：文具":"";gi.classList.toggle("miss",miss||!el.value);
+  $("pickMsg").innerHTML=msg||((v?'違う時は、上の欄を直すか、':(k==="date"&&el.value?'<b>日付が読めませんでした</b>（いまは仮に今日）。':'<b>まだ読めていません。</b>'))+'写真の<b>'+GT[k]+'</b>を指で押してください。指でなぞって囲むと、囲んだ所だけを読みます。');
   var last=G.i>=G.keys.length-1;$("gOk").textContent=last?"これでよい・おわり":"これでよい・次へ";
   $("pickClose").textContent=G.keys.length===1?"入力画面に戻る":"質問をやめて、入力画面で入れる";if(!keepBand)$("pickBand").hidden=true}
 $("gIn").oninput=function(){var k=pickKey,el=$("entForm")[k],v=this.value;if(k==="amount"){v=normT(v).replace(/[^\d]/g,"");}
@@ -990,7 +991,7 @@ function segAt(line,tx,full){var ws=(line.words||[]).filter(function(x){return x
   if(bi<gs.length-1&&/^(但し?書?き?|ただし|品名|摘要|金額|合計|日付|名称)[:：、]?$/.test(gs[bi].map(function(x){return x.text}).join("").replace(/\s/g,"")))bi++;
   var g=gs[bi];return one(g.map(function(x){return x.text}).join(""),g[0].bbox.x0,g[g.length-1].bbox.x1)}
 // 押した所（fx,fy）か、なぞって囲んだ枠（box）だけを読む
-function pickRead(fx,fy,box){var im=$("pickImg"),W=im.naturalWidth,H=im.naturalHeight;
+function pickRead(fx,fy,box){if(G.pending)return;var im=$("pickImg"),W=im.naturalWidth,H=im.naturalHeight;
   var bh=Math.max(40,Math.min(H*0.2,W*0.16)),wide=pickKey==="party"||pickKey==="desc",x0=wide?0:Math.max(0,fx-W*0.38),x1=wide?W:Math.min(W,fx+W*0.38),y0=Math.max(0,fy-bh/2),y1=Math.min(H,fy+bh/2);
   if(box){x0=box[0];y0=box[1];x1=box[2];y1=box[3]}
   var b=$("pickBand");b.hidden=false;b.style.left=(x0/W*100)+"%";b.style.width=((x1-x0)/W*100)+"%";b.style.top=(y0/H*100)+"%";b.style.height=((y1-y0)/H*100)+"%";
