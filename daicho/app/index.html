@@ -119,6 +119,8 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 .seg button{border:0;border-left:1px solid #cfc8b8;border-radius:0;background:#fff;padding:10px 4px;font-size:14px;min-height:44px}
 .seg button:first-child{border-left:0}
 .seg button.on{background:var(--ink);color:var(--paper)}
+.dlg .ocr{background:#fbf5e3!important;border-color:#d9b75a!important}
+.dlg .warnline{color:#8a6414;font-size:13px;margin:4px 0 0}
 .dlg input.big{font-size:26px!important;font-family:var(--mincho);font-weight:700;padding:8px 12px;font-variant-numeric:tabular-nums}
 .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .kchips button{border-radius:999px;padding:5px 12px;font-size:13px;background:#fff}
@@ -227,6 +229,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
       <p class="note" id="kindHint" style="margin:4px 0 0"></p>
       <select name="kind" hidden><option value="out">支払い（経費）</option><option value="in">入金（収入）</option><option value="move">移す（口座からカードの引き落とし など）</option><option value="ref">数えない（請求の入金など、ほかで記録したもの）</option></select></div>
     <label class="full">金額（円）<input type="number" name="amount" class="big" min="0" step="1" inputmode="numeric" required placeholder="0"></label>
+    <div class="full" id="entWarn" style="margin-top:-6px"></div>
     <label>日付<input type="date" name="date" required></label>
     <label id="lblAcct">払った所<select name="acct"></select></label>
     <label id="lblAcct2" hidden>移した先<select name="acct2"></select></label>
@@ -594,6 +597,13 @@ function openEnt(id,pre){
   Array.prototype.forEach.call($("kindSeg").children,function(b){b.onclick=function(){f.kind.value=b.getAttribute("data-k");sync(f.kamoku.value)}});
   f.kamoku.onchange=chips;
   $("entMore").open=!!(e.desc||e.memo||e.flag);
+  var rd=(!id&&pre&&pre._read)||{};["date","amount","party"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.oninput=function(){el.classList.remove("ocr");warn()}});
+  f.date.onchange=warn;
+  function warn(){var w=[],a=Math.round(+f.amount.value)||0;
+    if(entPhoto&&a>=50000)w.push("領収書としては大きな額です。写真の合計と、けたが合っているか見てください。");
+    if(D.settings.start&&f.date.value&&f.date.value<D.settings.start)w.push("台帳を使い始める日（"+md(D.settings.start)+"）より前の日付です。");
+    $("entWarn").innerHTML=(a?'<p class="note" style="margin:0">'+yen(a)+'円</p>':'')+w.map(function(x){return'<p class="warnline">'+esc(x)+'</p>'}).join("")}
+  warn();
   f.party.onchange=function(){if(!f.kamoku.value){var g=guess(f.kind.value,f.party.value);if(g){f.kamoku.value=g;chips()}}};
   $("entDlg").showModal();
 }
@@ -604,6 +614,8 @@ $("entForm").onsubmit=function(ev){ev.preventDefault();var f=$("entForm"),amt=Ma
   if(!f.date.value||!(amt>=0)){$("entErr").textContent="日付と金額を入れてください。";return}
   if(!D.settings.accts.length){$("entErr").textContent="先に、設定で口座・カードを1つ足してください。";return}
   if(f.kind.value==="move"&&f.acct.value===f.acct2.value){$("entErr").textContent="移したもとと先が同じです。";return}
+  if(entPhoto&&!entId&&amt>=50000&&!window.confirm("金額は "+yen(amt)+"円 です。写真の合計と合っていますか。"))return;
+  if(entPhoto&&!entId&&f.party.value.trim().length<2){$("entErr").textContent="相手先（お店の名前）を入れてください。あとで探す時と、科目を自動で当てる時に使います。";f.party.focus();return}
   var e=entId?D.entries.filter(function(x){return x.id===entId})[0]:{id:uid("e")};
   e.date=f.date.value;e.kind=f.kind.value;e.amount=amt;e.acct=f.acct.value;e.acct2=e.kind==="move"?f.acct2.value:"";e.kamoku=(e.kind==="in"||e.kind==="out")?f.kamoku.value:"";
   e.party=f.party.value.trim();e.desc=f.desc.value.trim();e.memo=f.memo.value.trim();e.flag=f.flag.checked;
@@ -840,8 +852,8 @@ function readReceipt(file){
     var party=p.party||"",acc=D.settings.rcptAcct&&acct(D.settings.rcptAcct)?D.settings.rcptAcct:(D.settings.accts[0]||{}).id;
     var kam=party?guess("out",party):"";
     var note=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
-      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'');
-    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note})})
+      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が、読み取って入れた所です。':'');
+    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party}})})
   .catch(function(){$("ocrDlg").close();window.alert("写真を開けませんでした。別の写真で試してください。")})}
 // 読み取った文字から、日付・相手先・金額・登録番号・税率を拾う（拾えない所は空けて、本人が入れる）
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
