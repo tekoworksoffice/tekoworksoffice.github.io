@@ -6,6 +6,7 @@
 つくり直したら manifest.json の version を新しくする（ブラウザの古い控えを使わせない）。
 
 先に yomi.py で say.easy を整え、一覧を目で点検してから使う（手順は claude/onsei-yomi.md）。
+はじめに yomi.py --check を自分で走らせ、外れがあれば声をつくらずに止まる。
 
 使い方：
   python3 -I .github/onsei/gen.py            変わった項目だけつくる
@@ -50,6 +51,13 @@ async def synth(text, voice, out):
 
 def main():
     dry, seed = '--dry' in sys.argv, '--seed' in sys.argv
+    # 読みの点検を通らないうちは、声をつくらない（数字・助数詞・熟語の読み。yomi.py --check）
+    import subprocess
+    r = subprocess.run([sys.executable, '-I', str(pathlib.Path(__file__).with_name('yomi.py')), '--check'], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout[-3000:])
+        print('読みの点検で外れがあるので、声をつくりません。yomi.py --write で直し、一覧を目で読んでから、もう一度。')
+        raise SystemExit(1)
     for page, adir in PAGES.items():
         d = json.loads((ROOT / page).read_text(encoding='utf-8'))
         mf = ROOT / adir / 'manifest.json'

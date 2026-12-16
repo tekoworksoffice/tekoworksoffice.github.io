@@ -48,7 +48,7 @@
      "ne": "काम बिहान ८:३० बजे सुरु हुन्छ र बेलुका ५:३० बजे सकिन्छ।",
      "en": "Work starts at 8:30 in the morning and ends at 5:30 in the evening.",
      "say": {
-      "easy": "仕事は 午前8じ30ぷんに はじまります。午後5じ30ぷんに おわります。"
+      "easy": "仕事は 午前はちじさんじゅっぷんに はじまります。午後ごじさんじゅっぷんに おわります。"
      }
     },
     {
@@ -59,7 +59,7 @@
      "ne": "दिउँसोको विश्राम १२ बजेदेखि १ घण्टाको हुन्छ।",
      "en": "The lunch break is one hour, from 12 o'clock.",
      "say": {
-      "easy": "ひるの やすみは、12じから 1時間です。"
+      "easy": "ひるの やすみは、じゅうにじから いちじかんです。"
      }
     },
     {
@@ -92,7 +92,7 @@
      "ne": "तलब हरेक महिनाको २५ तारिखमा बैंक खातामा जम्मा हुन्छ।",
      "en": "Your pay goes into your bank account on the 25th of every month.",
      "say": {
-      "easy": "給料は、まいつき25にちに、銀行の 口座に はいります。"
+      "easy": "給料は、まいつきにじゅうごにちに、銀行の 口座に はいります。"
      }
     }
    ]
@@ -255,7 +255,7 @@
      "ne": "आपतकालीन अवस्था हो, एम्बुलेन्स चाहियो।",
      "en": "This is an emergency. I need an ambulance.",
      "say": {
-      "easy": "きゅうきゅうです。"
+      "easy": "救急です。"
      }
     },
     {
@@ -272,7 +272,8 @@
       "id": "Alamatnya",
       "ne": "ठेगाना",
       "en": "The address is"
-     }
+     },
+     "sayLock": true
     },
     {
      "ja": "人が倒れています。",
@@ -280,7 +281,10 @@
      "vi": "Có người bị ngã gục.",
      "id": "Ada orang yang jatuh dan tergeletak.",
      "ne": "एकजना मानिस ढलेर लडेका छन्।",
-     "en": "Someone has collapsed."
+     "en": "Someone has collapsed.",
+     "say": {
+      "easy": "ひとが たおれて います。"
+     }
     },
     {
      "ja": "呼んでも、答えません。",
@@ -288,7 +292,10 @@
      "vi": "Gọi mà người đó không trả lời.",
      "id": "Dipanggil tetapi tidak menjawab.",
      "ne": "बोलाउँदा पनि जवाफ दिनुहुन्न।",
-     "en": "They do not answer when I call them."
+     "en": "They do not answer when I call them.",
+     "say": {
+      "easy": "よんでも、こたえません。"
+     }
     },
     {
      "ja": "血がたくさん出ています。",
@@ -307,7 +314,10 @@
      "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch.",
      "id": "Saya kurang paham bahasa Jepang. Tolong sambungkan dengan penerjemah.",
      "ne": "मलाई जापानी भाषा राम्रोसँग बुझिँदैन। कृपया दोभाषे जोडिदिनुहोस्।",
-     "en": "I do not understand Japanese well. Please connect me to an interpreter."
+     "en": "I do not understand Japanese well. Please connect me to an interpreter.",
+     "say": {
+      "easy": "日本語が よく わかりません。通訳を おねがいします。"
+     }
     }
    ]
   }

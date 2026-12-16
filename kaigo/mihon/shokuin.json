@@ -157,7 +157,7 @@
      "my": "ရုံးဖုန်း: 00-0000-0000 (နမူနာဖြစ်၍ နံပါတ်အစစ် မဟုတ်ပါ)",
      "vi": "Điện thoại văn phòng: 00-0000-0000 (đây là mẫu, không phải số thật)",
      "say": {
-      "easy": "じぎょうしょの でんわ。ぜろ ぜろ、ぜろ ぜろ ぜろ ぜろ、ぜろ ぜろ ぜろ ぜろ。みほんなので、ほんとうの ばんごうでは ありません。",
+      "easy": "事業所の 電話：ぜろぜろ、ぜろぜろぜろぜろ、ぜろぜろぜろぜろ（見本なので、本当の 番号では ありません）",
       "id": "Telepon kantor: nol nol, nol nol nol nol, nol nol nol nol. Ini contoh, bukan nomor asli.",
       "my": "ရုံးဖုန်း။ သုည သုည၊ သုည သုည သုည သုည၊ သုည သုည သုည သုည။ နမူနာဖြစ်၍ နံပါတ်အစစ် မဟုတ်ပါ။",
       "vi": "Điện thoại văn phòng: không không, không không không không, không không không không. Đây là mẫu, không phải số thật."
@@ -329,7 +329,7 @@
      "my": "အရေးပေါ်ပါ။ လူနာတင်ကား လိုပါသည်။",
      "vi": "Tôi cần cấp cứu (xe cứu thương).",
      "say": {
-      "easy": "きゅうきゅうです。"
+      "easy": "救急です。"
      }
     },
     {
@@ -344,21 +344,28 @@
       "vi": "Địa chỉ là",
       "id": "Alamatnya",
       "my": "လိပ်စာက"
-     }
+     },
+     "sayLock": true
     },
     {
      "ja": "人が倒れています。",
      "easy": "{人|ひと}が {倒|たお}れて います。",
      "id": "Ada orang yang jatuh dan tergeletak.",
      "my": "လူတစ်ယောက် လဲကျနေပါသည်။",
-     "vi": "Có người bị ngã gục."
+     "vi": "Có người bị ngã gục.",
+     "say": {
+      "easy": "ひとが たおれて います。"
+     }
     },
     {
      "ja": "呼んでも、答えません。",
      "easy": "{呼|よ}んでも、{答|こた}えません。",
      "id": "Dipanggil tetapi tidak menjawab.",
      "my": "ခေါ်သော်လည်း မထူးပါ။",
-     "vi": "Gọi mà người đó không trả lời."
+     "vi": "Gọi mà người đó không trả lời.",
+     "say": {
+      "easy": "よんでも、こたえません。"
+     }
     },
     {
      "ja": "血がたくさん出ています。",
@@ -375,7 +382,10 @@
      "easy": "{日本語|にほんご}が よく わかりません。{通訳|つうやく}を おねがいします。",
      "id": "Saya kurang paham bahasa Jepang. Tolong sambungkan dengan penerjemah.",
      "my": "ဂျပန်စကား သိပ်နားမလည်ပါ။ စကားပြန်နှင့် ဆက်ပေးပါ။",
-     "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch."
+     "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch.",
+     "say": {
+      "easy": "日本語が よく わかりません。通訳を おねがいします。"
+     }
     }
    ]
   }

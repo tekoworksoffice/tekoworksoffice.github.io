@@ -1,0 +1,20 @@
+# 見本の声の読みの点検（2026-12-16）。shiori.json などや、読みの道具を変えた PR で走る。
+# 数字・助数詞の読み（朝 9時 → あさ くじ）、熟語の読み（辞書と振りがなの違い）、say.easy が決まりどおりか。
+name: 声の読みの点検
+on:
+  pull_request:
+    paths:
+      - '**/*.json'
+      - '.github/onsei/**'
+      - '.github/workflows/yomi.yml'
+jobs:
+  yomi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pykakasi
+      - run: python3 -I .github/onsei/kazu.py
+      - run: python3 -I .github/onsei/yomi.py --check
