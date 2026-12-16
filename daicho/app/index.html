@@ -127,7 +127,8 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 #pickDlg{padding:0;background:#111}#pickDlg .ph{position:relative}#pickDlg img{display:block;width:100%;height:auto;touch-action:manipulation}
 #pickDlg .pbar{width:100%;box-sizing:border-box;position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
 #pickDlg .pbar span{flex:1}#pickDlg .pbar button{flex:none;background:#fff;color:var(--ink);min-height:40px}
-#pickDlg .band{position:absolute;border:3px solid var(--brass2);background:rgba(201,169,97,.18);pointer-events:none}
+#pickDlg .band{position:absolute;border:3px solid var(--brass2);background:transparent;pointer-events:none;box-sizing:border-box}
+#pickDlg .zcap{position:absolute;left:10px;bottom:12px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;pointer-events:none}
 #pickDlg .gp{position:sticky;top:0;z-index:3;background:#fff;color:var(--ink);padding:10px 14px 12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #pickDlg .gsteps{display:flex;gap:6px;margin:0 0 8px;font-size:12px}#pickDlg .gsteps span{flex:1;text-align:center;padding:3px 0;border-radius:999px;background:#eee;color:#777}
 #pickDlg .gsteps span.on{background:var(--ink);color:#fff;font-weight:700}#pickDlg .gsteps span.done{background:var(--brass-soft);color:var(--ink)}
@@ -135,7 +136,13 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 #pickDlg .gh{font-size:14px;margin:4px 0 8px;line-height:1.5}#pickDlg .gh b{background:var(--brass-soft);padding:0 3px}
 #pickDlg .gb{display:flex;gap:8px}#pickDlg .gb button{min-height:48px;font-size:16px}#pickDlg .gb .gok{flex:2;background:var(--ink);color:#fff;border-color:var(--ink)}#pickDlg .gb .gok.wait{background:#bbb;border-color:#bbb}
 #pickDlg .gb .ghand{flex:1}#pickDlg .gx{display:flex;justify-content:space-between;margin-top:8px;font-size:13px}#pickDlg .gx button{min-height:32px;padding:2px 8px;font-size:13px;background:none;border:none;text-decoration:underline;color:var(--ink)}
-#pickDlg .ph::after{content:"";display:block;height:30vh}
+#pickDlg[open]{display:flex;flex-direction:column;overflow:hidden;height:92vh}#pickDlg .gp{position:relative;flex:none}
+#pickDlg .ph{flex:1;min-height:0;overflow:hidden;touch-action:none;position:relative;background:#111}
+#pickDlg #phIn{position:absolute;left:0;top:0;transform-origin:0 0}#pickDlg #phIn img{width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pickDlg .zb{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:2}#pickDlg .zb button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font-size:24px;background:rgba(255,255,255,.92);color:var(--ink);border:1px solid var(--line)}#pickDlg .zb button.s{font-size:12px}
+#pickDlg .gvw{display:flex;align-items:center;gap:6px;margin:2px 0}#pickDlg .gvw input{flex:1;min-width:0;font-size:22px;font-weight:700;padding:6px 10px;min-height:48px;border:2px solid var(--brass);border-radius:6px;background:#fffdf6}
+#pickDlg .gvw input.miss{border-color:var(--red);background:#fdf1ee}#pickDlg .gvw span{font-size:18px;font-weight:700}
+#pickDlg .gb .gok{flex:1}
 .dlg .miss{background:#fdf1ee!important;border-color:var(--red)!important}
 .dlg .warnline{color:#8a6414;font-size:13px;margin:4px 0 0}
 .dlg input.big{font-size:26px!important;font-family:var(--mincho);font-weight:700;padding:8px 12px;font-variant-numeric:tabular-nums}
@@ -201,6 +208,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   .alerts li button{margin-left:6px;vertical-align:middle}
   .cardhead > div{display:none}
   dialog.dlg,dialog.dlg.wide{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border-radius:0}
+  #pickDlg[open]{height:100%}
   .dlg form{padding:16px 16px 0}
   .dlg .row{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));flex-wrap:nowrap}
   .dlg .row button.on{flex:1;min-height:52px;font-size:17px;border-radius:10px}
@@ -322,14 +330,14 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 <input type="file" id="openFile" accept=".json,application/json" hidden>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
 <input type="file" id="galFile" accept="image/*" multiple hidden>
-<dialog class="dlg wide" id="pickDlg"><div class="gp"><div class="gsteps" id="gSteps"></div><p class="gq" id="gQ"></p><div class="gv" id="gV"></div><p class="gh" id="pickMsg"></p>
-<div class="gb"><button type="button" class="gok" id="gOk">合っている・次へ</button><button type="button" class="ghand" id="gHand">手で入れる</button></div>
-<div class="gx"><button type="button" id="gAll">残りは入力画面で見る</button><button type="button" id="pickClose">やめる</button></div></div><div class="ph"><img id="pickImg" alt="領収書の写真"><div class="band" id="pickBand" hidden></div></div></dialog>
+<dialog class="dlg wide" id="pickDlg"><div class="gp"><div class="gsteps" id="gSteps"></div><p class="gq" id="gQ"></p><div class="gvw"><input id="gIn" autocomplete="off"><span id="gUnit"></span></div><p class="gh" id="pickMsg"></p>
+<div class="gb"><button type="button" class="gok" id="gOk">これでよい・次へ</button></div>
+<div class="gx"><button type="button" id="gAll">残りは入力画面で見る</button><button type="button" id="pickClose">やめる</button></div></div><div class="ph" id="phBox"><div id="phIn"><img id="pickImg" alt="領収書の写真" draggable="false"><div class="band" id="pickBand" hidden></div></div><div class="zcap">2本の指で広げる・動かす</div><div class="zb"><button type="button" id="zIn" aria-label="写真を大きく">＋</button><button type="button" id="zOut" aria-label="写真を小さく">－</button><button type="button" class="s" id="zFit">全体</button></div></div></dialog>
 <dialog class="dlg" id="ocrDlg"><p id="ocrMsg" style="margin:0">領収書を読み取っています</p><progress id="ocrProg" max="1"></progress><p class="note" style="margin:8px 0 0">読み取りは、この端末の中で行います。写真も金額も、外へは送りません。</p></dialog>
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.7.1（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.7.2（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -914,40 +922,76 @@ var pickKey=null,G={keys:[],i:0},GN={amount:"金額",date:"日付",party:"相手
   GQ={amount:"金額はいくらですか？",date:"日付はいつですか？",party:"どこのお店・会社ですか？",desc:"何の代金ですか？（但し書き・品名）"},
   GT={amount:"合計の金額",date:"日付",party:"お店・会社の名前",desc:"但し書きか品名"};
 function gVal(k){var v=$("entForm")[k].value;if(v===""||v==null)return"";if(k==="amount")return yen(v)+"円";if(k==="date"){var m=String(v).match(/(\d+)-(\d+)-(\d+)/);return m?(+m[1])+"年"+(+m[2])+"月"+(+m[3])+"日":v}return v}
-function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var v=gVal(k),el=$("entForm")[k];if(el.classList.contains("miss"))v="";
+function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var el=$("entForm")[k],miss=el.classList.contains("miss"),v=miss?"":gVal(k),gi=$("gIn");
   $("gSteps").innerHTML=G.keys.map(function(x,i){return'<span class="'+(i===G.i?"on":i<G.i?"done":"")+'">'+(i<G.i?"✓":"")+GN[x]+'</span>'}).join("");
-  $("gQ").textContent=GQ[k];$("gV").textContent=v||(k==="date"&&el.value?"読めていません（いまは仮に"+gVal(k)+"）":"まだ読めていません");$("gV").classList.toggle("none",!v);
-  $("pickMsg").innerHTML=msg||(v?'違っていたら、下の写真の<b>'+GT[k]+'</b>を指で押してください。そこだけ読み直します。':'下の写真の<b>'+GT[k]+'</b>を、指で押してください。');
-  var last=G.i>=G.keys.length-1;$("gOk").textContent=v?(last?"合っている・おわり":"合っている・次へ"):(last?"読めないまま おわる":"読めないまま 次へ");$("gOk").classList.toggle("wait",!v);
+  $("gQ").textContent=GQ[k];gi.type=k==="date"?"date":"text";gi.inputMode=k==="amount"?"numeric":"text";$("gUnit").textContent=k==="amount"?"円":"";
+  gi.value=k==="amount"?(el.value===""?"":yen(el.value)):el.value;gi.placeholder=k==="amount"?"0":k==="party"?"例：文具のまるや":k==="desc"?"例：文具":"";gi.classList.toggle("miss",miss||!el.value);
+  $("pickMsg").innerHTML=msg||((v?'違う時は、上の欄を直すか、':(k==="date"&&el.value?'<b>日付が読めませんでした</b>（いまは仮に今日）。':'<b>まだ読めていません。</b>'))+'写真の<b>'+GT[k]+'</b>を指で押してください。指でなぞって囲むと、囲んだ所だけを読みます。');
+  var last=G.i>=G.keys.length-1;$("gOk").textContent=last?"これでよい・おわり":"これでよい・次へ";
   $("gAll").hidden=last||G.keys.length===1;if(!keepBand)$("pickBand").hidden=true}
-function gStart(keys){if(!entPhoto)return;G={keys:keys,i:0};$("pickImg").src=entPhoto.url;gShow();$("pickDlg").showModal();$("pickDlg").scrollTop=0}
-function gNext(){if(G.i>=G.keys.length-1){$("pickDlg").close();return}G.i++;gShow();$("pickDlg").scrollTop=0}
+$("gIn").oninput=function(){var k=pickKey,el=$("entForm")[k],v=this.value;if(k==="amount"){v=normT(v).replace(/[^\d]/g,"");}
+  el.value=v;el.classList.remove("ocr");el.classList.remove("miss");this.classList.toggle("miss",!v);if(el.oninput)el.oninput.call(el);
+  if(k==="party"&&v&&!$("entForm").kamoku.value){var g=guess($("entForm").kind.value,v);if(g){$("entForm").kamoku.value=g;$("entForm").kamoku.dispatchEvent(new Event("change"))}}};
+$("gIn").onblur=function(){if(pickKey==="amount"&&this.value)this.value=yen(normT(this.value).replace(/[^\d]/g,""))};
+$("gIn").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();this.blur();gNext()}};
+// 写真だけを拡大する（入力の部分は大きくしない）。2本の指で広げる・動かす、＋－の丸、「全体」
+var Z={s:1,x:0,y:0};function zApply(){$("phIn").style.transform="translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")"}
+function zFit(){var bx=$("phBox"),im=$("pickImg"),bw=bx.clientWidth,bh=bx.clientHeight,ar=(im.naturalHeight||1)/(im.naturalWidth||1),w=Math.min(bw,bh/ar);$("phIn").style.width=w+"px";Z={s:1,x:(bw-w)/2,y:Math.max(0,(bh-w*ar)/2)};zApply()}
+function zBy(f,cx,cy){var bx=$("phBox"),r=bx.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}cx-=r.left;cy-=r.top;var ns=Math.max(1,Math.min(8,Z.s*f));f=ns/Z.s;Z.x=cx-(cx-Z.x)*f;Z.y=cy-(cy-Z.y)*f;Z.s=ns;if(ns===1)zFit();else zApply()}
+$("zIn").onclick=function(){zBy(1.6)};$("zOut").onclick=function(){zBy(1/1.6)};$("zFit").onclick=zFit;
+$("pickImg").onload=function(){if($("pickDlg").open)zFit()};
+(function(){var P={},st=null,pin=null;function pts(){return Object.keys(P).map(function(k){return P[k]})}
+  var bx=$("phBox");
+  bx.addEventListener("pointerdown",function(e){if(e.target.closest(".zb"))return;bx.setPointerCapture(e.pointerId);P[e.pointerId]={x:e.clientX,y:e.clientY};var a=pts();
+    if(a.length===1){st={x:e.clientX,y:e.clientY,drag:false};pin=null}else if(a.length===2){st=null;$("pickBand").hidden=true;pin={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx:(a[0].x+a[1].x)/2,cy:(a[0].y+a[1].y)/2}}});
+  bx.addEventListener("pointermove",function(e){if(!P[e.pointerId])return;P[e.pointerId]={x:e.clientX,y:e.clientY};var a=pts();
+    if(pin&&a.length>=2){var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;Z.x+=cx-pin.cx;Z.y+=cy-pin.cy;zApply();zBy(d/pin.d,cx,cy);pin={d:d,cx:cx,cy:cy};return}
+    if(st&&a.length===1){if(!st.drag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10)st.drag=true;if(st.drag)bandAt(st.x,st.y,e.clientX,e.clientY)}});
+  function end(e){if(!P[e.pointerId])return;delete P[e.pointerId];if(pin){if(pts().length<2)pin=null;st=null;return}
+    if(!st)return;var s0=st;st=null;var im=$("pickImg"),R=im.getBoundingClientRect(),W=im.naturalWidth,H=im.naturalHeight,cl=function(v,m){return Math.max(0,Math.min(m,v))};
+    if(s0.drag){var x0=cl((Math.min(s0.x,e.clientX)-R.left)/R.width*W,W),x1=cl((Math.max(s0.x,e.clientX)-R.left)/R.width*W,W),y0=cl((Math.min(s0.y,e.clientY)-R.top)/R.height*H,H),y1=cl((Math.max(s0.y,e.clientY)-R.top)/R.height*H,H);
+      if(x1-x0>8&&y1-y0>6)pickRead((x0+x1)/2,(y0+y1)/2,[x0,y0,x1,y1])}
+    else if(e.clientX>=R.left&&e.clientX<=R.right&&e.clientY>=R.top&&e.clientY<=R.bottom)pickRead((e.clientX-R.left)/R.width*W,(e.clientY-R.top)/R.height*H)}
+  bx.addEventListener("pointerup",end);bx.addEventListener("pointercancel",function(e){delete P[e.pointerId];st=null;pin=null});
+  bx.addEventListener("wheel",function(e){e.preventDefault();zBy(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+  function bandAt(ax,ay,bx2,by){var im=$("pickImg"),R=im.getBoundingClientRect(),b=$("pickBand");b.hidden=false;
+    b.style.left=((Math.min(ax,bx2)-R.left)/R.width*100)+"%";b.style.width=(Math.abs(bx2-ax)/R.width*100)+"%";b.style.top=((Math.min(ay,by)-R.top)/R.height*100)+"%";b.style.height=(Math.abs(by-ay)/R.height*100)+"%"}})();
+function gStart(keys){if(!entPhoto)return;G={keys:keys,i:0};var im=$("pickImg");gShow();$("pickDlg").showModal();if(im.src!==entPhoto.url)im.src=entPhoto.url;else zFit();setTimeout(zFit,30)}
+function gNext(){if(G.i>=G.keys.length-1){$("pickDlg").close();return}G.i++;gShow()}
 $("gOk").onclick=gNext;$("gAll").onclick=function(){$("pickDlg").close()};
-$("gHand").onclick=function(){var k=G.keys[G.i];$("pickDlg").close();var el=$("entForm")[k];setTimeout(function(){el.scrollIntoView({block:"center"});el.focus()},80)};
 Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.onclick=function(){gStart([b.getAttribute("data-pick")])}});
 $("pickClose").onclick=function(){$("pickDlg").close()};
 function cropGray(im,x,y,w,h,sc){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,x,y,w,h,0,0,c.width,c.height);
   var d=g.getImageData(0,0,c.width,c.height),a=d.data,lo=255,hi=0,i,v;for(i=0;i<a.length;i+=4){v=(a[i]*299+a[i+1]*587+a[i+2]*114)/1000|0;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
   var r=Math.max(1,hi-lo);for(i=0;i<a.length;i+=4){v=Math.max(0,Math.min(255,(a[i]-lo)*255/r));a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
   var o=document.createElement("canvas");o.width=c.width+40;o.height=c.height+40;var og=o.getContext("2d");og.fillStyle="#fff";og.fillRect(0,0,o.width,o.height);og.drawImage(c,20,20);return o}
-$("pickImg").onclick=function(ev){var im=this,R=im.getBoundingClientRect(),W=im.naturalWidth,H=im.naturalHeight,fx=(ev.clientX-R.left)/R.width*W,fy=(ev.clientY-R.top)/R.height*H;
+// 行の中で、押した所を含む ひと固まり（大きな空きで区切る）だけを取る
+function segAt(line,tx){var ws=(line.words||[]).filter(function(x){return x.text.trim()});if(ws.length<2)return line.text;
+  var hh=Math.max(8,line.bbox.y1-line.bbox.y0),gs=[[ws[0]]];for(var i=1;i<ws.length;i++){if(ws[i].bbox.x0-ws[i-1].bbox.x1>hh*1.2)gs.push([]);gs[gs.length-1].push(ws[i])}
+  if(gs.length<2)return line.text;var bi=0,bd=1e9;gs.forEach(function(g,i){var a=g[0].bbox.x0,z=g[g.length-1].bbox.x1,d=tx<a?a-tx:tx>z?tx-z:0;if(d<bd){bd=d;bi=i}});
+  return gs[bi].map(function(x){return x.text}).join("")}
+// 押した所（fx,fy）か、なぞって囲んだ枠（box）だけを読む
+function pickRead(fx,fy,box){var im=$("pickImg"),W=im.naturalWidth,H=im.naturalHeight;
   var bh=Math.max(40,Math.min(H*0.2,W*0.16)),wide=pickKey==="party"||pickKey==="desc",x0=wide?0:Math.max(0,fx-W*0.38),x1=wide?W:Math.min(W,fx+W*0.38),y0=Math.max(0,fy-bh/2),y1=Math.min(H,fy+bh/2);
+  if(box){x0=box[0];y0=box[1];x1=box[2];y1=box[3]}
   var b=$("pickBand");b.hidden=false;b.style.left=(x0/W*100)+"%";b.style.width=((x1-x0)/W*100)+"%";b.style.top=(y0/H*100)+"%";b.style.height=((y1-y0)/H*100)+"%";
   $("pickMsg").innerHTML="<b>読んでいます…</b>";var key=pickKey,sc=Math.min(3,Math.max(1,300/(y1-y0))),cv=cropGray(im,x0,y0,x1-x0,y1-y0,sc),ty=(fy-y0)*sc+20;
   var W2={amount:"0123456789,.¥\\円-",date:"0123456789年月日/.-"}[key]||"";
   // 1回目：押した所のまわりを読み、押した所にいちばん近い行を見つける。2回目：金額と日付は、その行だけを数字に絞って読み直す
-  var th=Math.max(24,W*0.07),ty0=Math.max(0,fy-th/2),th1=Math.min(H,fy+th/2)-ty0,thins=W2?[[0.12,0.22],[0.2,0.3],[0.38,0.38]].map(function(q){var a=Math.max(0,fx-W*q[0]),z=Math.min(W,fx+W*q[1]);return cropGray(im,a,ty0,z-a,th1,Math.min(4,Math.max(1,150/th)))}):[];
+  var tx=(fx-x0)*sc+20,th=Math.max(24,W*0.07),ty0=Math.max(0,fy-th/2),th1=Math.min(H,fy+th/2)-ty0,thins=box?[]:W2?[[0.12,0.22],[0.2,0.3],[0.38,0.38]].map(function(q){var a=Math.max(0,fx-W*q[0]),z=Math.min(W,fx+W*q[1]);return cropGray(im,a,ty0,z-a,th1,Math.min(4,Math.max(1,150/th)))}):[];
   function okv(t){var c=normT(t).replace(/\s+/g,"");if(key==="amount")return moneyIn(c).filter(function(n){return n<=2000000&&n>=10}).length>0;return!!(parseReceipt(t).date)}
   withOcr(function(w){var reset=function(){return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"3"})};
     // 0回目：金額と日付は、押した所の細い帯を、数字に絞って読む（大きな字に強い）
     // 幅を変えて3通り読み、数字のいちばん長く読めたものを使う
     function score(t){var c=normT(t).replace(/\s+/g,"");if(!okv(t))return-1;return key==="amount"?Math.max.apply(null,moneyIn(c).map(function(n){return String(n).length})):c.replace(/\D/g,"").length}
     var first=thins.length?w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){var out=[];return thins.reduce(function(pr,cv0){return pr.then(function(){return w.recognize(cv0).then(function(r0){out.push(r0.data.text)})})},Promise.resolve()).then(function(){var bt=null,bs=-1;out.forEach(function(t){var sc0=score(t);if(sc0>bs){bs=sc0;bt=t}});return bs>0?bt:null})}):Promise.resolve(null);
+    if(box){var bw=box[2]-box[0],bh2=box[3]-box[1],one=bw/bh2>2.5,bc=cropGray(im,box[0],box[1],bw,bh2,Math.min(4,Math.max(1,(one?90:300)/bh2)));
+      return w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:one?"7":"6"}).then(function(){return w.recognize(bc)}).then(function(r){return reset().then(function(){return W2?r.data.text:r.data.text.replace(/\n+/g," ")})})}
     return first.then(function(t0){if(t0!=null)return reset().then(function(){return t0});
     return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"6"}).then(function(){return w.recognize(cv,{},{text:true,blocks:true})}).then(function(r){var best=null,bd=1e9;
       (r.data.blocks||[]).forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(l){var cy=(l.bbox.y0+l.bbox.y1)/2,dd=Math.abs(cy-ty)-(ty>=l.bbox.y0&&ty<=l.bbox.y1?1000:0);if(l.text.trim()&&dd<bd){bd=dd;best=l}})})});
       if(!best)return reset().then(function(){return r.data.text});
-      if(!W2)return reset().then(function(){return best.text});
+      if(!W2)return reset().then(function(){return segAt(best,tx)});
       var bb=best.bbox,pad=Math.round((bb.y1-bb.y0)*0.25),lc=document.createElement("canvas");lc.width=bb.x1-bb.x0+40;lc.height=bb.y1-bb.y0+2*pad+20;var lg=lc.getContext("2d");lg.fillStyle="#fff";lg.fillRect(0,0,lc.width,lc.height);lg.drawImage(cv,bb.x0,Math.max(0,bb.y0-pad),bb.x1-bb.x0,bb.y1-bb.y0+2*pad,20,10,bb.x1-bb.x0,bb.y1-bb.y0+2*pad);
       return w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){return w.recognize(lc)}).then(function(r2){return reset().then(function(){return r2.data.text+"\n"+best.text})})})},function(x){reset();throw x})})
   .then(function(t){var f=$("entForm"),v=null,c=normT(t).replace(/\s+/g,"");
@@ -957,7 +1001,7 @@ $("pickImg").onclick=function(ev){var im=this,R=im.getBoundingClientRect(),W=im.
     if(v==null||v===""){gShow("読めませんでした。<b>"+GT[key]+"</b>の文字の真ん中を、もう一度押してください。写真を指2本で広げると押しやすくなります。");return}
     f[key].value=v;f[key].classList.remove("miss");f[key].classList.add("ocr");var pb=document.querySelector('[data-pick="'+key+'"]');if(pb)pb.classList.remove("hot");
     if(key==="party"&&!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;f.kamoku.dispatchEvent(new Event("change"))}}
-    if(f[key].oninput)f[key].oninput.call(f[key]);f[key].classList.add("ocr");if(pickKey===key)gShow('<b>読み直しました。</b>合っていれば上のボタンを、違えば もう一度写真を押してください。',true)})
+    if(f[key].oninput)f[key].oninput.call(f[key]);f[key].classList.add("ocr");if(pickKey===key)gShow('<b>読み直しました。</b>違う所は、上の欄で直せます。余計な字が付いた時は、指でなぞって狭く囲んでください。',true)})
   .catch(function(){gShow("読み取りの部品が使えません。「手で入れる」を押してください。")})};
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 function normT(t){return String(t||"").replace(/[０-９Ａ-Ｚａ-ｚ％￥，．／：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[①-⑳]/g,function(c){return String(CIRC.indexOf(c)+1)})}
