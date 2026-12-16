@@ -263,6 +263,82 @@
      }
     }
    ]
+  },
+  {
+   "id": 5,
+   "title": {
+    "ja": "119番に電話したときに、言うことば",
+    "easy": "119{番|ばん}に {電話|でんわ}した ときに、{言|い}う ことば",
+    "vi": "Những câu nói khi gọi 119",
+    "id": "Kalimat saat menelepon 119",
+    "ne": "११९ मा फोन गर्दा भन्ने कुरा",
+    "en": "What to say when you call 119"
+   },
+   "speak": true,
+   "items": [
+    {
+     "ja": "救急です。",
+     "easy": "{救急|きゅうきゅう}です。",
+     "vi": "Tôi cần cấp cứu (xe cứu thương).",
+     "id": "Ini darurat, saya butuh ambulans.",
+     "ne": "आपतकालीन अवस्था हो, एम्बुलेन्स चाहियो।",
+     "en": "This is an emergency. I need an ambulance.",
+     "say": {
+      "easy": "きゅうきゅうです。"
+     }
+    },
+    {
+     "ja": "住所は、＿＿＿です。",
+     "easy": "{住所|じゅうしょ}は、＿＿＿です。",
+     "vi": "Địa chỉ là ＿＿＿.",
+     "id": "Alamatnya ＿＿＿.",
+     "ne": "ठेगाना ＿＿＿ हो।",
+     "en": "The address is ＿＿＿.",
+     "fill": "addr",
+     "say": {
+      "easy": "じゅうしょは、",
+      "vi": "Địa chỉ là",
+      "id": "Alamatnya",
+      "ne": "ठेगाना",
+      "en": "The address is"
+     }
+    },
+    {
+     "ja": "人が倒れています。",
+     "easy": "{人|ひと}が {倒|たお}れて います。",
+     "vi": "Có người bị ngã gục.",
+     "id": "Ada orang yang jatuh dan tergeletak.",
+     "ne": "एकजना मानिस ढलेर लडेका छन्।",
+     "en": "Someone has collapsed."
+    },
+    {
+     "ja": "呼んでも、答えません。",
+     "easy": "{呼|よ}んでも、{答|こた}えません。",
+     "vi": "Gọi mà người đó không trả lời.",
+     "id": "Dipanggil tetapi tidak menjawab.",
+     "ne": "बोलाउँदा पनि जवाफ दिनुहुन्न।",
+     "en": "They do not answer when I call them."
+    },
+    {
+     "ja": "血がたくさん出ています。",
+     "easy": "{血|ち}が たくさん {出|で}て います。",
+     "vi": "Đang chảy rất nhiều máu.",
+     "id": "Banyak darah yang keluar.",
+     "ne": "धेरै रगत बगिरहेको छ।",
+     "en": "There is a lot of bleeding.",
+     "say": {
+      "easy": "ちが たくさん でて います。"
+     }
+    },
+    {
+     "ja": "日本語がよくわかりません。通訳をお願いします。",
+     "easy": "{日本語|にほんご}が よく わかりません。{通訳|つうやく}を おねがいします。",
+     "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch.",
+     "id": "Saya kurang paham bahasa Jepang. Tolong sambungkan dengan penerjemah.",
+     "ne": "मलाई जापानी भाषा राम्रोसँग बुझिँदैन। कृपया दोभाषे जोडिदिनुहोस्।",
+     "en": "I do not understand Japanese well. Please connect me to an interpreter."
+    }
+   ]
   }
  ]
 }
