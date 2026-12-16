@@ -332,12 +332,12 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 <input type="file" id="galFile" accept="image/*" multiple hidden>
 <dialog class="dlg wide" id="pickDlg"><div class="gp"><div class="gsteps" id="gSteps"></div><p class="gq" id="gQ"></p><div class="gvw"><input id="gIn" autocomplete="off"><span id="gUnit"></span></div><p class="gh" id="pickMsg"></p>
 <div class="gb"><button type="button" class="gok" id="gOk">これでよい・次へ</button></div>
-<div class="gx"><button type="button" id="gAll">残りは入力画面で見る</button><button type="button" id="pickClose">やめる</button></div></div><div class="ph" id="phBox"><div id="phIn"><img id="pickImg" alt="領収書の写真" draggable="false"><div class="band" id="pickBand" hidden></div></div><div class="zcap">2本の指で広げる・動かす</div><div class="zb"><button type="button" id="zIn" aria-label="写真を大きく">＋</button><button type="button" id="zOut" aria-label="写真を小さく">－</button><button type="button" class="s" id="zFit">全体</button></div></div></dialog>
+<div class="gx"><button type="button" id="pickClose">質問をやめて、入力画面で入れる</button></div></div><div class="ph" id="phBox"><div id="phIn"><img id="pickImg" alt="領収書の写真" draggable="false"><div class="band" id="pickBand" hidden></div></div><div class="zcap">2本の指で広げる・動かす</div><div class="zb"><button type="button" id="zIn" aria-label="写真を大きく">＋</button><button type="button" id="zOut" aria-label="写真を小さく">－</button><button type="button" class="s" id="zFit">全体</button></div></div></dialog>
 <dialog class="dlg" id="ocrDlg"><p id="ocrMsg" style="margin:0">領収書を読み取っています</p><progress id="ocrProg" max="1"></progress><p class="note" style="margin:8px 0 0">読み取りは、この端末の中で行います。写真も金額も、外へは送りません。</p></dialog>
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.7.2（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.7.3（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -631,7 +631,7 @@ function openEnt(id,pre){
   $("entMore").open=!!e.flag;
   var rd=(!id&&pre&&pre._read)||{};var ms=(!id&&pre&&pre._photo&&pre._read&&pre._miss)?pre._miss:[],MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};entOcrParty=(!id&&pre&&pre._ocrParty)||"";
   Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.hidden=!entPhoto;b.classList.toggle("hot",ms.some(function(x){return MK[x]===b.getAttribute("data-pick")}))});
-  ["date","amount","party","desc"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.classList.toggle("miss",ms.some(function(x){return MK[x]===k}));el.oninput=function(){el.classList.remove("ocr");el.classList.remove("miss");warn()}});
+  ["date","amount","party","desc"].forEach(function(k){var el=f[k];delete el.dataset.u;el.classList.toggle("ocr",!!rd[k]);el.classList.toggle("miss",ms.some(function(x){return MK[x]===k}));el.oninput=function(){el.dataset.u="1";el.classList.remove("ocr");el.classList.remove("miss");warn()}});
   f.date.onchange=warn;
   function cchips(box,list,fmt,set){var el=$(box);el.hidden=!list.length;el.innerHTML=list.length?'<span class="note" style="align-self:center">読み取った候補：</span>'+list.map(function(v,i){return'<button type="button" data-i="'+i+'">'+esc(fmt(v))+'</button>'}).join(""):"";
     Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.onclick=function(){set(list[+b.getAttribute("data-i")]);Array.prototype.forEach.call(el.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)})}})}
@@ -875,6 +875,11 @@ function ocrMsg(t,p){$("ocrMsg").textContent=t;var g=$("ocrProg");if(p==null)g.r
 function loadScript(src,sri){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;if(sri){s.integrity=sri;s.crossOrigin="anonymous"}s.onload=ok;s.onerror=function(){ng(new Error("net"))};document.head.appendChild(s)})}
 var ocrP=null,ocrChain=Promise.resolve();
 function withOcr(fn){var p=ocrChain.then(function(){return getOcr().then(fn)});ocrChain=p.catch(function(){});return p}
+var pkW=null,pkP=null,pkChain=Promise.resolve();
+// 指で選んだ所を読む係は別にする（全体の読み取りの途中でも、待たずに読めるように）
+function getPick(){if(pkW)return Promise.resolve(pkW);if(pkP)return pkP;
+  return pkP=getOcr().then(function(){return Tesseract.createWorker("jpn",1,{workerPath:OCR.worker,corePath:OCR.core,langPath:OCR.lang})}).then(function(w){pkW=w;return w},function(){pkP=null;return getOcr()})}
+function withPick(fn){var p=pkChain.then(function(){return getPick().then(fn)});pkChain=p.catch(function(){});return p}
 function getOcr(){if(ocrWorker)return Promise.resolve(ocrWorker);if(ocrP)return ocrP;
   return ocrP=(window.Tesseract?Promise.resolve():loadScript(OCR.lib,OCR.sri)).then(function(){
     return Tesseract.createWorker("jpn",1,{workerPath:OCR.worker,corePath:OCR.core,langPath:OCR.lang,
@@ -894,27 +899,40 @@ function forKeep(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo
   return new Promise(function(ok){c.toBlob(function(b){ok(b)},"image/jpeg",0.75)})}
 // 撮った・選んだ写真は順番に並べ、裏で次々に読む（何枚か続けて入れる時に、待たずに次へ進めるように）
 var RQ=[],rqBusy=false;
-function ocrOne(file){var shot=null;
-  return loadImg(file).then(function(o){shot=o;return forKeep(o.im)}).then(function(blob){shot.blob=blob;URL.revokeObjectURL(shot.url);shot.url=URL.createObjectURL(blob);
-    return withOcr(function(w){return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}})})
-   .then(function(p){return{shot:shot,p:p}})}
-function readReceipt(file){var it={file:file};it.pr=new Promise(function(ok){it.ok=ok});RQ.push(it);pump();if(!$("entDlg").open&&!$("ocrDlg").open)showNext()}
+function shotOf(file){var shot=null;return loadImg(file).then(function(o){shot=o;return forKeep(o.im)}).then(function(blob){shot.blob=blob;URL.revokeObjectURL(shot.url);shot.url=URL.createObjectURL(blob);return shot})}
+function ocrOne(it){return it.shotP.then(function(shot){if(!shot)throw new Error("img");
+    return withOcr(function(w){return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}}).then(function(p){return{shot:shot,p:p}})})}
+// 写真が開けたら、読み取りを待たずに案内を出す（全体の読み取りは裏で続け、終わったら まだ空の欄だけを埋める）
+function readReceipt(file){var it={file:file};it.shotP=shotOf(file).then(function(s){it.shot=s;return s},function(){return null});it.pr=new Promise(function(ok){it.ok=ok});RQ.push(it);pump();if(!$("entDlg").open&&!$("ocrDlg").open)showNext()}
 function pump(){if(rqBusy)return;var it=RQ.filter(function(x){return!x.started})[0];if(!it)return;it.started=true;rqBusy=true;
-  ocrOne(it.file).then(function(res){it.res=res},function(){it.res={bad:true}}).then(function(){rqBusy=false;it.ok();pump()})}
+  ocrOne(it).then(function(res){it.res=res},function(){it.res={bad:true}}).then(function(){rqBusy=false;it.ok();pump()})}
 function showNext(){var it=RQ[0];if(!it)return;
-  if(!it.res){$("ocrDlg").showModal();ocrMsg(RQ.length>1?"領収書を読んでいます（あと "+RQ.length+" 枚）":"領収書を読んでいます",null)}
-  it.pr.then(function(){if(RQ[0]!==it)return;RQ.shift();if($("ocrDlg").open)$("ocrDlg").close();
-    if(it.res.bad){window.alert("写真を開けませんでした。別の写真で試してください。");showNext();return}
-    openFromRead(it.res.p,it.res.shot)})}
+  if(!it.shot&&!it.res){$("ocrDlg").showModal();ocrMsg("写真を開いています",null)}
+  it.shotP.then(function(shot){if(RQ[0]!==it)return;RQ.shift();if($("ocrDlg").open)$("ocrDlg").close();
+    if(!shot){window.alert("写真を開けませんでした。別の写真で試してください。");showNext();return}
+    if(it.res&&!it.res.bad){openFromRead(it.res.p,it.res.shot);return}
+    openFromRead({pending:true,miss:[]},shot);
+    it.pr.then(function(){if(it.res&&!it.res.bad&&entPhoto&&entPhoto.url===shot.url&&$("entDlg").open)applyRead(it.res.p)})})}
 $("entDlg").addEventListener("close",function(){if(RQ.length)setTimeout(showNext,60)});
 function openFromRead(p,shot){
     var party=p.party||"",acc=D.settings.rcptAcct&&acct(D.settings.rcptAcct)?D.settings.rcptAcct:(D.settings.accts[0]||{}).id;
     var kam=party?guess("out",party):"";
     var rest=RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。「入れる」を押すと、次の領収書が出ます。':'';
-    var note=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
+    var note=p.pending?'<b>写真の文字を読んでいます。</b>読み終わると、空いている欄に入ります。待たずに、写真の文字を押して入れることもできます。'+rest:p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
       :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
-    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)});
-    if(!p.fail)gStart(["amount","date","party","desc"])}
+    openEnt(null,{date:p.date||(p.pending?"":today()),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)});
+    if(!p.fail){gStart(["amount","date","party","desc"]);G.pending=!!p.pending;gShow()}}
+function applyRead(p){G.pending=false;var f=$("entForm"),party=p.party||"",vals={amount:p.amount,date:p.date,party:party,desc:p.desc},MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};
+  ["amount","date","party","desc"].forEach(function(k){var el=f[k];if(el.dataset.u)return;var v=vals[k];
+    if(p.fail||v==null||v===""){if(k==="date"&&!el.value)el.value=today();if(!p.fail)el.classList.add("miss");return}
+    el.value=v;el.classList.add("ocr");el.classList.toggle("miss",k==="amount"&&!p.amtSure||p.miss.some(function(x){return MK[x]===k}))});
+  if(!f.regNo.value&&p.regNo)f.regNo.value=p.regNo;if(!f.taxRate.value&&p.rate)f.taxRate.value=p.rate;
+  if(party&&!f.kamoku.value){var g=guess("out",party);if(g){f.kamoku.value=g;f.kamoku.dispatchEvent(new Event("change"))}}
+  if(!f.party.dataset.u)entOcrParty=p.ocrParty||"";
+  $("rcptNote").innerHTML=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>。写真を見ながら、手で入れてください。':'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。':'');
+  var tx=p.text||"";$("rcptText").hidden=!tx;$("rcptText").querySelector("pre").textContent=tx;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){var k=b.getAttribute("data-pick");b.classList.toggle("hot",f[k].classList.contains("miss"))});
+  if($("pickDlg").open&&!f[pickKey].dataset.u)gShow(undefined,!$("pickBand").hidden)}
 
 // ── 写真の、指で押した所だけを読む（金額は数字だけに絞る。速く、確かに）
 // 撮ったあと、金額→日付→相手先→内容の順に1つずつ聞く。合っていれば「次へ」、違えば写真のその文字を押す
@@ -925,10 +943,10 @@ function gVal(k){var v=$("entForm")[k].value;if(v===""||v==null)return"";if(k===
 function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var el=$("entForm")[k],miss=el.classList.contains("miss"),v=miss?"":gVal(k),gi=$("gIn");
   $("gSteps").innerHTML=G.keys.map(function(x,i){return'<span class="'+(i===G.i?"on":i<G.i?"done":"")+'">'+(i<G.i?"✓":"")+GN[x]+'</span>'}).join("");
   $("gQ").textContent=GQ[k];gi.type=k==="date"?"date":"text";gi.inputMode=k==="amount"?"numeric":"text";$("gUnit").textContent=k==="amount"?"円":"";
-  gi.value=k==="amount"?(el.value===""?"":yen(el.value)):el.value;gi.placeholder=k==="amount"?"0":k==="party"?"例：文具のまるや":k==="desc"?"例：文具":"";gi.classList.toggle("miss",miss||!el.value);
-  $("pickMsg").innerHTML=msg||((v?'違う時は、上の欄を直すか、':(k==="date"&&el.value?'<b>日付が読めませんでした</b>（いまは仮に今日）。':'<b>まだ読めていません。</b>'))+'写真の<b>'+GT[k]+'</b>を指で押してください。指でなぞって囲むと、囲んだ所だけを読みます。');
+  gi.value=k==="amount"?(el.value===""?"":yen(el.value)):el.value;gi.placeholder=k==="amount"?"0":k==="party"?"例：文具のまるや":k==="desc"?"例：文具":"";gi.classList.toggle("miss",!G.pending&&(miss||!el.value));gi.placeholder=G.pending&&!el.value?"読み取り中…":gi.placeholder;
+  $("pickMsg").innerHTML=msg||((v?'違う時は、上の欄を直すか、':(G.pending?'<b>読み取り中です。</b>待たずに、':k==="date"&&el.value?'<b>日付が読めませんでした</b>（いまは仮に今日）。':'<b>まだ読めていません。</b>'))+'写真の<b>'+GT[k]+'</b>を指で押してください。指でなぞって囲むと、囲んだ所だけを読みます。');
   var last=G.i>=G.keys.length-1;$("gOk").textContent=last?"これでよい・おわり":"これでよい・次へ";
-  $("gAll").hidden=last||G.keys.length===1;if(!keepBand)$("pickBand").hidden=true}
+  $("pickClose").textContent=G.keys.length===1?"入力画面に戻る":"質問をやめて、入力画面で入れる";if(!keepBand)$("pickBand").hidden=true}
 $("gIn").oninput=function(){var k=pickKey,el=$("entForm")[k],v=this.value;if(k==="amount"){v=normT(v).replace(/[^\d]/g,"");}
   el.value=v;el.classList.remove("ocr");el.classList.remove("miss");this.classList.toggle("miss",!v);if(el.oninput)el.oninput.call(el);
   if(k==="party"&&v&&!$("entForm").kamoku.value){var g=guess($("entForm").kind.value,v);if(g){$("entForm").kamoku.value=g;$("entForm").kamoku.dispatchEvent(new Event("change"))}}};
@@ -956,9 +974,9 @@ $("pickImg").onload=function(){if($("pickDlg").open)zFit()};
   bx.addEventListener("wheel",function(e){e.preventDefault();zBy(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
   function bandAt(ax,ay,bx2,by){var im=$("pickImg"),R=im.getBoundingClientRect(),b=$("pickBand");b.hidden=false;
     b.style.left=((Math.min(ax,bx2)-R.left)/R.width*100)+"%";b.style.width=(Math.abs(bx2-ax)/R.width*100)+"%";b.style.top=((Math.min(ay,by)-R.top)/R.height*100)+"%";b.style.height=(Math.abs(by-ay)/R.height*100)+"%"}})();
-function gStart(keys){if(!entPhoto)return;G={keys:keys,i:0};var im=$("pickImg");gShow();$("pickDlg").showModal();if(im.src!==entPhoto.url)im.src=entPhoto.url;else zFit();setTimeout(zFit,30)}
+function gStart(keys){if(!entPhoto)return;getPick().catch(function(){});G={keys:keys,i:0};var im=$("pickImg");gShow();$("pickDlg").showModal();$("gIn").blur();if(im.src!==entPhoto.url)im.src=entPhoto.url;else zFit();setTimeout(zFit,30)}
 function gNext(){if(G.i>=G.keys.length-1){$("pickDlg").close();return}G.i++;gShow()}
-$("gOk").onclick=gNext;$("gAll").onclick=function(){$("pickDlg").close()};
+$("gOk").onclick=gNext;
 Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.onclick=function(){gStart([b.getAttribute("data-pick")])}});
 $("pickClose").onclick=function(){$("pickDlg").close()};
 function cropGray(im,x,y,w,h,sc){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,x,y,w,h,0,0,c.width,c.height);
@@ -966,32 +984,35 @@ function cropGray(im,x,y,w,h,sc){var c=document.createElement("canvas");c.width=
   var r=Math.max(1,hi-lo);for(i=0;i<a.length;i+=4){v=Math.max(0,Math.min(255,(a[i]-lo)*255/r));a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
   var o=document.createElement("canvas");o.width=c.width+40;o.height=c.height+40;var og=o.getContext("2d");og.fillStyle="#fff";og.fillRect(0,0,o.width,o.height);og.drawImage(c,20,20);return o}
 // 行の中で、押した所を含む ひと固まり（大きな空きで区切る）だけを取る
-function segAt(line,tx){var ws=(line.words||[]).filter(function(x){return x.text.trim()});if(ws.length<2)return line.text;
-  var hh=Math.max(8,line.bbox.y1-line.bbox.y0),gs=[[ws[0]]];for(var i=1;i<ws.length;i++){if(ws[i].bbox.x0-ws[i-1].bbox.x1>hh*1.2)gs.push([]);gs[gs.length-1].push(ws[i])}
-  if(gs.length<2)return line.text;var bi=0,bd=1e9;gs.forEach(function(g,i){var a=g[0].bbox.x0,z=g[g.length-1].bbox.x1,d=tx<a?a-tx:tx>z?tx-z:0;if(d<bd){bd=d;bi=i}});
-  return gs[bi].map(function(x){return x.text}).join("")}
+function segAt(line,tx,full){var ws=(line.words||[]).filter(function(x){return x.text.trim()}),one=function(t,a,z){return full?{t:t,x0:a,x1:z}:t};if(ws.length<2)return one(line.text,line.bbox.x0,line.bbox.x1);
+  var hh=Math.max(8,line.bbox.y1-line.bbox.y0),gs=[[ws[0]]];for(var i=1;i<ws.length;i++){if(ws[i].bbox.x0-ws[i-1].bbox.x1>hh*0.8)gs.push([]);gs[gs.length-1].push(ws[i])}
+  var bi=0,bd=1e9;gs.forEach(function(g,i){var a=g[0].bbox.x0,z=g[g.length-1].bbox.x1,d=tx<a?a-tx:tx>z?tx-z:0;if(d<bd){bd=d;bi=i}});
+  if(bi<gs.length-1&&/^(但し?書?き?|ただし|品名|摘要|金額|合計|日付|名称)[:：、]?$/.test(gs[bi].map(function(x){return x.text}).join("").replace(/\s/g,"")))bi++;
+  var g=gs[bi];return one(g.map(function(x){return x.text}).join(""),g[0].bbox.x0,g[g.length-1].bbox.x1)}
 // 押した所（fx,fy）か、なぞって囲んだ枠（box）だけを読む
 function pickRead(fx,fy,box){var im=$("pickImg"),W=im.naturalWidth,H=im.naturalHeight;
   var bh=Math.max(40,Math.min(H*0.2,W*0.16)),wide=pickKey==="party"||pickKey==="desc",x0=wide?0:Math.max(0,fx-W*0.38),x1=wide?W:Math.min(W,fx+W*0.38),y0=Math.max(0,fy-bh/2),y1=Math.min(H,fy+bh/2);
   if(box){x0=box[0];y0=box[1];x1=box[2];y1=box[3]}
   var b=$("pickBand");b.hidden=false;b.style.left=(x0/W*100)+"%";b.style.width=((x1-x0)/W*100)+"%";b.style.top=(y0/H*100)+"%";b.style.height=((y1-y0)/H*100)+"%";
-  $("pickMsg").innerHTML="<b>読んでいます…</b>";var key=pickKey,sc=Math.min(3,Math.max(1,300/(y1-y0))),cv=cropGray(im,x0,y0,x1-x0,y1-y0,sc),ty=(fy-y0)*sc+20;
+  $("pickMsg").innerHTML="<b>読んでいます…</b>";var key=pickKey,sc=Math.min(3,Math.max(0.3,300/(y1-y0))),cv=cropGray(im,x0,y0,x1-x0,y1-y0,sc),ty=(fy-y0)*sc+20;
   var W2={amount:"0123456789,.¥\\円-",date:"0123456789年月日/.-"}[key]||"";
   // 1回目：押した所のまわりを読み、押した所にいちばん近い行を見つける。2回目：金額と日付は、その行だけを数字に絞って読み直す
   var tx=(fx-x0)*sc+20,th=Math.max(24,W*0.07),ty0=Math.max(0,fy-th/2),th1=Math.min(H,fy+th/2)-ty0,thins=box?[]:W2?[[0.12,0.22],[0.2,0.3],[0.38,0.38]].map(function(q){var a=Math.max(0,fx-W*q[0]),z=Math.min(W,fx+W*q[1]);return cropGray(im,a,ty0,z-a,th1,Math.min(4,Math.max(1,150/th)))}):[];
   function okv(t){var c=normT(t).replace(/\s+/g,"");if(key==="amount")return moneyIn(c).filter(function(n){return n<=2000000&&n>=10}).length>0;return!!(parseReceipt(t).date)}
-  withOcr(function(w){var reset=function(){return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"3"})};
+  withPick(function(w){var reset=function(){return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"3"})};
     // 0回目：金額と日付は、押した所の細い帯を、数字に絞って読む（大きな字に強い）
     // 幅を変えて3通り読み、数字のいちばん長く読めたものを使う
     function score(t){var c=normT(t).replace(/\s+/g,"");if(!okv(t))return-1;return key==="amount"?Math.max.apply(null,moneyIn(c).map(function(n){return String(n).length})):c.replace(/\D/g,"").length}
-    var first=thins.length?w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){var out=[];return thins.reduce(function(pr,cv0){return pr.then(function(){return w.recognize(cv0).then(function(r0){out.push(r0.data.text)})})},Promise.resolve()).then(function(){var bt=null,bs=-1;out.forEach(function(t){var sc0=score(t);if(sc0>bs){bs=sc0;bt=t}});return bs>0?bt:null})}):Promise.resolve(null);
+    var enough=key==="amount"?3:6,bt=null,bs=-1;
+    var first=thins.length?w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){return thins.reduce(function(pr,cv0){return pr.then(function(){if(bs>=enough)return;return w.recognize(cv0).then(function(r0){var sc0=score(r0.data.text);if(sc0>bs){bs=sc0;bt=r0.data.text}})})},Promise.resolve()).then(function(){return bs>0?bt:null})})
+      :Promise.resolve(null);
     if(box){var bw=box[2]-box[0],bh2=box[3]-box[1],one=bw/bh2>2.5,bc=cropGray(im,box[0],box[1],bw,bh2,Math.min(4,Math.max(1,(one?90:300)/bh2)));
       return w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:one?"7":"6"}).then(function(){return w.recognize(bc)}).then(function(r){return reset().then(function(){return W2?r.data.text:r.data.text.replace(/\n+/g," ")})})}
     return first.then(function(t0){if(t0!=null)return reset().then(function(){return t0});
     return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"6"}).then(function(){return w.recognize(cv,{},{text:true,blocks:true})}).then(function(r){var best=null,bd=1e9;
       (r.data.blocks||[]).forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(l){var cy=(l.bbox.y0+l.bbox.y1)/2,dd=Math.abs(cy-ty)-(ty>=l.bbox.y0&&ty<=l.bbox.y1?1000:0);if(l.text.trim()&&dd<bd){bd=dd;best=l}})})});
       if(!best)return reset().then(function(){return r.data.text});
-      if(!W2)return reset().then(function(){return segAt(best,tx)});
+      if(!W2){var sg=segAt(best,tx,true),bb=$("pickBand");bb.style.left=((x0+Math.max(0,sg.x0-20)/sc)/W*100)+"%";bb.style.width=(((sg.x1-sg.x0)/sc)/W*100)+"%";bb.style.top=((y0+Math.max(0,best.bbox.y0-20)/sc)/H*100)+"%";bb.style.height=(((best.bbox.y1-best.bbox.y0)/sc)/H*100)+"%";return reset().then(function(){return sg.t})}
       var bb=best.bbox,pad=Math.round((bb.y1-bb.y0)*0.25),lc=document.createElement("canvas");lc.width=bb.x1-bb.x0+40;lc.height=bb.y1-bb.y0+2*pad+20;var lg=lc.getContext("2d");lg.fillStyle="#fff";lg.fillRect(0,0,lc.width,lc.height);lg.drawImage(cv,bb.x0,Math.max(0,bb.y0-pad),bb.x1-bb.x0,bb.y1-bb.y0+2*pad,20,10,bb.x1-bb.x0,bb.y1-bb.y0+2*pad);
       return w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){return w.recognize(lc)}).then(function(r2){return reset().then(function(){return r2.data.text+"\n"+best.text})})})},function(x){reset();throw x})})
   .then(function(t){var f=$("entForm"),v=null,c=normT(t).replace(/\s+/g,"");
