@@ -241,7 +241,7 @@ h3.sub{margin:26px 0 8px;font-size:15px}
     <button type="button" data-act="soudan">新しい相談が届く</button>
     <button type="button" data-act="seikyu">請求書を出す</button>
     <button type="button" data-act="nyukin">入金を確かめる</button>
-    <button type="button" data-act="ryoshu">領収書を送る</button>
+    <button type="button" data-act="ryoshu">領収書を撮る</button>
     <button type="button" data-act="taikin">退勤の抜けを直す</button>
     <button type="button" data-act="saitaku">助成金の採択を入れる</button>
     <button type="button" class="reset" data-act="reset">はじめに戻す</button>
@@ -287,7 +287,7 @@ h3.sub{margin:26px 0 8px;font-size:15px}
 <form class="addt" id="p-add"><input type="text" name="t" placeholder="予定を足す" aria-label="予定の内容" maxlength="40" required><input type="date" name="d" aria-label="期日" required><button type="submit">足す</button></form></section>
 <section id="v-deals" hidden><h2 style="margin-top:0">案件</h2><p class="lead">相談から入金までを、1件1行で追います。相談フォームや、見積書・請求書の発行とつながります。</p><div class="tbl" id="t-deals"></div></section>
 <section id="v-books" hidden><h2 style="margin-top:0">帳簿（仕訳）</h2><p class="lead">領収書や入金の記録を、複式簿記の形で1行ずつ残します。どの科目に入れたか、その理由もメモに残ります。</p><div class="tbl" id="t-books"></div></section>
-<section id="v-receipts" hidden><h2 style="margin-top:0">領収書を送る <span class="opt">追加できるもの</span></h2><p class="lead">スマホで撮って送ると、写しが保存され、読み取って帳簿に入ります。読めないもの、私用と分けられないものは、記帳せずにお尋ねします。写しは記帳の控えです。紙の原本は、月ごとの封筒で保管します。</p><div id="q-rcp"></div><div class="tbl" id="t-rcp"></div><h3 class="sub">支払先と科目の対応表</h3><p class="lead">振り分けは、この表に従います。初めての支払先だけ、お尋ねします。</p><div class="tbl" id="t-map"></div></section>
+<section id="v-receipts" hidden><h2 style="margin-top:0">領収書を撮る <span class="opt">追加できるもの</span></h2><p class="lead">スマホの台帳で撮ると、台帳の中で読み取り、帳簿に入ります。読めないもの、私用と分けられないものは、記帳せずに、台帳がご本人に尋ねます。写しは、お客さまの保存先（お使いのクラウドのフォルダなど）に残り、てこは受け取りません。写しは記帳の控えです。紙の原本は、月ごとの封筒で保管します。</p><div id="q-rcp"></div><div class="tbl" id="t-rcp"></div><h3 class="sub">支払先と科目の対応表</h3><p class="lead">振り分けは、この表に従います。初めての支払先だけ、台帳がご本人に尋ねます。</p><div class="tbl" id="t-map"></div></section>
 <section id="v-people" hidden><h2 style="margin-top:0">出退勤の記録 <span class="opt">追加できるもの</span></h2><p class="lead">だれが、いつ働いたかを、1日1行で残します。月ごとの合計は、書き写さずに出ます。記録と集計までの道具で、給与の計算や社会保険の手続きは含みません。</p><h3 class="sub">6月の合計</h3><div class="tbl" id="t-psum"></div><h3 class="sub">日ごとの記録</h3><div class="tbl" id="t-people"></div></section>
 <section id="v-grants" hidden><h2 style="margin-top:0">助成金や寄付の管理 <span class="opt">追加できるもの</span></h2><p class="lead">小さな団体での例です。どの事業に、どこから、いくら入る見込みかを、1件1行で追います。採択の額を入れると、事業ごとの「目標までの不足」がその場で変わります。報告や入金の確認の期限は、「いま気にかけること」に出ます。申請の管理までの道具で、申請書づくりは含みません。</p>
 <div class="kpis" id="g-kpis"></div>
@@ -679,7 +679,7 @@ var ACTS={
   nyukin:function(){var d=deal("2027-003");d.status="入金済";d.paidDate=TODAY;d.paidAmount=120000;jr([TODAY,"入金","D協同組合","普通預金","売掛金",120000,"通帳の明細 6月"]);return "D協同組合からの入金を確かめました。案件は「入金済」に移り、未入金が12万円へり、口座の残高がふえました。"},
   taikin:function(){S.shifts.forEach(function(r){if(r.date==="2027-06-18"&&!r.out){r.out="17:30";r.memo="本人に確かめて、あとから記録"}});return "Jさんの6月18日の退勤を入れました。「いま気にかけること」が一つ減り、6月に働いた時間の合計が変わりました。"},
   saitaku:function(){S.grants.forEach(function(g){if(g.id==="g2"){g.result="採択";g.adopted=250000;g.due="2027-07-31";g.dueType="入金の確認";g.progress="採択の通知が届いた"}});return "L財団の助成に、採択の額を入れました。子ども食堂の資金が目標に届き、「目標までの不足」が25万円へりました。過ぎていた「結果の確認」は消え、次の期限は「入金の確認」になりました。"},
-  ryoshu:function(){jr([TODAY,"見本の印刷代","印刷の店","消耗品費","普通預金",6800,"20270620_印刷代_6800円.pdf","支払先と科目の対応表から"]);S.receipts.push({id:9,date:TODAY,shop:"印刷の店",amount:6800,acc:"消耗品費",status:"記帳済み"});return "領収書を1枚、スマホから送りました。対応表にある支払先なので、そのまま帳簿に1行入り、経費と内訳、口座の残高が変わりました。"}
+  ryoshu:function(){jr([TODAY,"見本の印刷代","印刷の店","消耗品費","普通預金",6800,"20270620_印刷代_6800円.pdf","支払先と科目の対応表から"]);S.receipts.push({id:9,date:TODAY,shop:"印刷の店",amount:6800,acc:"消耗品費",status:"記帳済み"});return "領収書を1枚、スマホの台帳で撮りました。対応表にある支払先なので、そのまま帳簿に1行入り、経費と内訳、口座の残高が変わりました。"}
 };
 var KEYS=["sales","exp","urikake","yokin","hours"];
 function mark(before,after){
