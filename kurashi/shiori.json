@@ -70,7 +70,7 @@
      "ne": "बीमा कार्ड देखाएमा, तपाईंले खर्चको ३० प्रतिशत मात्र तिर्नुपर्छ।",
      "en": "If you show your insurance card, you pay 30% of the cost.",
      "say": {
-      "easy": "保険証を みせると、はらう おかねは、かかった おかねの 3わり（30％）に なります。"
+      "easy": "保険証を みせると、はらう おかねは、かかった おかねの さんわり（さんじゅうパーセント）に なります。"
      }
     },
     {
@@ -284,7 +284,7 @@
      "ne": "आपतकालीन अवस्था हो, एम्बुलेन्स चाहियो।",
      "en": "This is an emergency. I need an ambulance.",
      "say": {
-      "easy": "きゅうきゅうです。"
+      "easy": "救急です。"
      }
     },
     {
@@ -301,7 +301,8 @@
       "id": "Alamatnya",
       "ne": "ठेगाना",
       "en": "The address is"
-     }
+     },
+     "sayLock": true
     },
     {
      "ja": "人が倒れています。",
@@ -309,7 +310,10 @@
      "vi": "Có người bị ngã gục.",
      "id": "Ada orang yang jatuh dan tergeletak.",
      "ne": "एकजना मानिस ढलेर लडेका छन्।",
-     "en": "Someone has collapsed."
+     "en": "Someone has collapsed.",
+     "say": {
+      "easy": "ひとが たおれて います。"
+     }
     },
     {
      "ja": "呼んでも、答えません。",
@@ -317,7 +321,10 @@
      "vi": "Gọi mà người đó không trả lời.",
      "id": "Dipanggil tetapi tidak menjawab.",
      "ne": "बोलाउँदा पनि जवाफ दिनुहुन्न।",
-     "en": "They do not answer when I call them."
+     "en": "They do not answer when I call them.",
+     "say": {
+      "easy": "よんでも、こたえません。"
+     }
     },
     {
      "ja": "血がたくさん出ています。",
@@ -336,7 +343,10 @@
      "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch.",
      "id": "Saya kurang paham bahasa Jepang. Tolong sambungkan dengan penerjemah.",
      "ne": "मलाई जापानी भाषा राम्रोसँग बुझिँदैन। कृपया दोभाषे जोडिदिनुहोस्।",
-     "en": "I do not understand Japanese well. Please connect me to an interpreter."
+     "en": "I do not understand Japanese well. Please connect me to an interpreter.",
+     "say": {
+      "easy": "日本語が よく わかりません。通訳を おねがいします。"
+     }
     }
    ]
   }

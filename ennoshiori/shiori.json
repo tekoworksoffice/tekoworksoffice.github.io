@@ -106,7 +106,7 @@
      "pt": "Quando a criança for faltar, avise a escola até as 8h30 da manhã.",
      "en": "If your child will be absent, please let us know by 8:30 in the morning.",
      "say": {
-      "easy": "やすむときは、あさ8じ30ぷんまでに、えんに しらせてください。"
+      "easy": "やすむときは、あさはちじさんじゅっぷんまでに、えんに しらせてください。"
      }
     },
     {
@@ -117,7 +117,7 @@
      "pt": "Se a criança estiver com febre de 37,5 graus ou mais, deixe-a em casa.",
      "en": "If your child has a fever of 37.5°C or higher, please keep them at home.",
      "say": {
-      "easy": "ねつが 37.5どか、それより たかいときは、えんを やすんでください。"
+      "easy": "ねつが さんじゅうななてんごどか、それより たかいときは、えんを やすんでください。"
      }
     },
     {
@@ -164,7 +164,7 @@
      "pt": "Em abril, entregamos o calendário de eventos do ano.",
      "en": "In April, we will give you the schedule of events for the year.",
      "say": {
-      "easy": "4がつに、1ねんの 行事（イベント）の 予定表を わたします。"
+      "easy": "しがつに、いちねんの 行事（イベント）の 予定表を わたします。"
      }
     },
     {
@@ -233,7 +233,7 @@
      "pt": "Vou me atrasar 30 minutos para buscar a criança.",
      "en": "I will be 30 minutes late for pick-up.",
      "say": {
-      "easy": "むかえの 時間が、30ぷん おそくなります。"
+      "easy": "むかえの 時間が、さんじゅっぷん おそくなります。"
      }
     },
     {
