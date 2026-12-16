@@ -54,6 +54,8 @@
 .t2-card .art{display:block;width:100%;height:auto;aspect-ratio:1100/880;background:var(--paper);border-radius:4px}
 .t2-card .pk{position:absolute;right:14px;margin-top:-29px;width:58px;height:58px;border-radius:50%;background:var(--ground);display:grid;place-items:center}
 .pict{width:36px;height:36px;display:block;color:var(--ink)}
+.t2-card .who{display:block;margin-top:18px;padding-right:70px;font-size:.8rem;font-weight:700;line-height:1.7;color:var(--brass-d,#8A6A30)}
+.t2-card .who+.q{margin-top:2px}
 .t2-card .q{display:block;margin-top:18px;padding-right:70px;font-size:.875rem;line-height:1.7;color:var(--soft)}
 .t2-card .w{display:block;margin-top:12px;font-family:var(--mincho);font-weight:700;font-size:1.9rem;line-height:1.3;letter-spacing:.06em}
 .t2-card .t{display:block;margin-top:6px;line-height:1.75}

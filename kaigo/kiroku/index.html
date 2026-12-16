@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="てこ">
 <meta property="og:title" content="記録の文例ボード（試作）｜てこ">
-<meta property="og:description" content="いつ、どこで、だれが、どうした、だれに伝えた。押して選ぶと、介護の記録の日本語の1文ができます。意味は母語で確かめられます。">
+<meta property="og:description" content="いつ、どこで、だれが、どうした、からだのどこに、何をした、だれに伝えた。押して組み合わせると、介護の記録の日本語の文ができます。事故報告の欄ごとにも並べられます。意味は母語で確かめられます。">
 <meta property="og:url" content="https://teko-works.jp/kaigo/kiroku/">
 <meta property="og:image" content="https://teko-works.jp/assets/og/sample.png?v=20261205r">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);line-height:1.8;line-break:strict;overflow-wrap:anywhere}
-button,select,input{font:inherit;color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .wrap{max-width:44rem;margin:0 auto;padding:0 20px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
@@ -37,44 +37,83 @@ details.about summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 details.about dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;line-height:1.8}
 details.about dt{color:var(--brass-d);font-weight:700;white-space:nowrap}
 details.about dd{margin:0}
-.bar{position:sticky;top:0;z-index:3;background:var(--ground);padding:10px 0;border-bottom:1px solid var(--line)}
-.langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar{position:sticky;top:0;z-index:3;background:var(--ground);padding:8px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px}
+.langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
 .langs::-webkit-scrollbar{display:none}
 .langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
 .langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 4px}
-.kinds button{min-height:56px;padding:6px 8px;border-radius:12px;border:1px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;line-height:1.35}
-.kinds button small{display:block;font-weight:400;font-size:.72rem;color:var(--soft)}
-.kinds button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.kinds button[aria-pressed="true"] small{color:#D9DED9}
-.step{padding:18px 0 6px;border-bottom:1px solid var(--line)}
+.t-furi{flex:none;white-space:nowrap;font-size:.85rem;color:var(--soft)}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}
+.group button{min-height:52px;padding:6px 8px;border-radius:12px;border:1px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;line-height:1.35}
+.group button small,.chip small{display:block;font-weight:400;font-size:.72rem;color:var(--soft)}
+.group button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.group button[aria-pressed="true"] small{color:#D9DED9}
+.step{padding:16px 0 4px;border-bottom:1px solid var(--line)}
 .step h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .step h2 .n{font-family:var(--mincho);color:var(--brass);font-size:1.4rem;line-height:1}
 .step h2 small{font-weight:400;color:var(--soft);font-size:.8rem}
+.step h2 .opt{font-size:.72rem;font-weight:400;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{min-height:48px;padding:6px 14px;border-radius:12px;border:1px solid #C9CEC9;background:var(--tint);cursor:pointer;text-align:left;line-height:1.5}
+.chip{min-height:46px;padding:6px 12px;border-radius:12px;border:1px solid #C9CEC9;background:var(--tint);cursor:pointer;text-align:left;line-height:1.5}
 .chip .m{display:block;font-size:.76rem;color:var(--soft)}
 .chip[aria-pressed="true"]{background:var(--now);border-color:var(--brass-d);box-shadow:inset 0 0 0 1px var(--brass-d)}
+.chip.sm{min-height:40px;padding:4px 10px;font-size:.92rem}
 rt{font-size:.55em;color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.row select,.row input{min-height:44px;padding:6px 10px;border:1px solid #C9CEC9;border-radius:8px;background:#fff;font-size:1rem}
+body.nofuri rt{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.row select,.row input{min-height:44px;padding:6px 8px;border:1px solid #C9CEC9;border-radius:8px;background:#fff;font-size:1rem}
 .row input[type=text]{width:9em}
-.row input[type=number]{width:5em}
+.row input[type=number]{width:5.2em}
+.row label{display:flex;align-items:center;gap:6px}
+textarea{width:100%;min-height:80px;padding:8px 10px;border:1px solid #C9CEC9;border-radius:8px;font-size:1rem;line-height:1.7}
 .hint{font-size:.8rem;color:var(--soft);margin:-4px 0 12px}
+.q{margin:0 0 6px;font-weight:700}.q small{display:block;font-weight:400;font-size:.8rem;color:var(--soft)}
 .warn{color:var(--warn);font-size:.86rem;margin:4px 0 12px;font-weight:700}
-.out{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:14px 0 16px;margin-top:20px;box-shadow:0 -6px 16px rgba(35,48,43,.06)}
-.chip,select,input,.kinds button{scroll-margin:110px 0 230px}
-.out .s{font-size:1.12rem;line-height:1.9;margin:0 0 4px;min-height:1.9em}
-.out .means{font-size:.8rem;color:var(--soft);margin:0 0 10px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts button{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+/* からだの図 */
+.body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.body figure{margin:0;text-align:center}
+.body figcaption{font-size:.8rem;color:var(--soft)}
+.body svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto;touch-action:manipulation}
+.body .p{fill:#F4F5F2;stroke:#23302B;stroke-width:2;cursor:pointer}
+.body .p:hover{fill:#EFE6D2}
+.body .p.on{fill:#E9D3A6;stroke:#8A6A30;stroke-width:3}
+.body .p:focus{outline:none;stroke:#A9823F;stroke-width:4}
+.body .lr{font-size:11px;fill:#66706B}
+.picked{margin:6px 0 12px;display:flex;flex-direction:column;gap:10px}
+.pk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.pk h3{font-size:.95rem;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk h3 button{border:0;background:none;color:var(--soft);font-size:.8rem;cursor:pointer;min-height:36px}
+.pk .chips{margin-bottom:0}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+details.more{margin:0 0 12px}
+details.more summary{cursor:pointer;font-size:.85rem;color:var(--soft);min-height:40px;display:flex;align-items:center}
+/* 下の欄 */
+.out{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:10px 0 12px;margin-top:20px;box-shadow:0 -6px 16px rgba(35,48,43,.06);z-index:2}
+.out .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.out .tog{border:0;background:none;font-weight:700;cursor:pointer;min-height:40px;padding:0;text-align:left;flex:1 1 auto;display:flex;align-items:center;gap:6px}
+.out .tog::after{content:"▲";font-size:.7rem;color:var(--soft)}
+.out.open .tog::after{content:"▼"}
+.mode{display:flex;gap:4px}
+.mode button{min-height:36px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--tint);font-size:.8rem;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.out .body-out{display:none;max-height:44vh;overflow:auto}
+.out.open .body-out{display:block}
+.out .s{font-size:1.05rem;line-height:1.9;margin:6px 0 4px;white-space:pre-wrap}
+.out .means{font-size:.8rem;color:var(--soft);margin:0 0 8px}
+.out .lack{color:var(--warn);font-size:.84rem;font-weight:700;margin:0 0 8px}
+.out .peek{font-size:.86rem;color:var(--soft);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out.open .peek{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts button{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
 .acts button.main{background:var(--ink);color:#fff}
 #said{font-size:.82rem;color:var(--brass-d);margin:6px 0 0;min-height:1.2em}
-@media (max-width:420px){.out{padding:10px 0 8px}.out .s{font-size:1rem;line-height:1.75}.out .means{margin-bottom:8px}.out .acts{flex-wrap:nowrap;gap:6px}.out .acts button{flex:1 1 auto;white-space:nowrap;padding:6px 8px;font-size:.82rem;min-height:42px}#said{margin-top:2px}}
+.chip,select,input,.group button{scroll-margin:80px 0 160px}
 .list{margin:24px 0 0}
 .list h2{font-size:1rem;margin:0 0 8px}
-.list ol{margin:0;padding-left:1.4em;line-height:1.9}
+.list ol{margin:0;padding-left:1.4em;line-height:1.9;white-space:pre-wrap}
 footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:32px}
+@media (max-width:420px){.out .acts{flex-wrap:nowrap}.out .acts button{flex:1 1 0;min-width:0;padding:6px 8px;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.out .head{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -84,149 +123,375 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.8;padding:24px 0 48px;bor
     <span class="tag">試作</span>
   </header>
   <h1 data-ui="title">記録の文例ボード</h1>
-  <p class="lead" data-ui="howto">上から順に押して選ぶと、記録の日本語の1文ができます。選んだことばの意味は、母語で確かめられます。</p>
+  <p class="lead" data-ui="howto">上から順に押して選ぶと、記録の日本語の文ができます。選んだことばの意味は、母語で確かめられます。</p>
   <details class="about">
     <summary>この試作は、何のため？</summary>
     <dl>
       <dt>目的</dt><dd>外国から来た職員が、介護の記録を、正しい日本語で、短く、もれなく書けるようにします。</dd>
-      <dt>良いところ</dt><dd>「いつ・どこで・だれが・どうした・どうなった・だれに伝えた」を順に選ぶので、書きもれがありません。翻訳アプリの日本語をそのまま書くと、事故の報告などが不正確になりやすいと言われます。ここでは、施設が決めた言い方だけで文ができます。「転んでいた（見ていない）」と「転んだ（見た）」のように、記録で大切な違いも選び分けます。</dd>
-      <dt>使い方</dt><dd>できた文をコピーして、施設の記録のソフトや紙に写します。AI は使っていません。入れた名前や内容は、この端末の中だけで使い、保存もしません。画面を閉じると消えます。</dd>
-      <dt>つくる時</dt><dd>場所、出来事、伝える相手、言い方は、その施設のものに入れ替えます。</dd>
+      <dt>良いところ</dt><dd>部品を組み合わせて文をつくります。からだのどこかは、人の形の図を押して選び、傷の種類はいくつでも選べます。「転んでいた（見ていない）」と「転んだ（見た）」、事実と判断（「見たところ、けがはありません」）のように、記録で大切な違いを選び分けます。転んだ時は、頭を打ったかを必ず聞きます。翻訳アプリの日本語をそのまま書くと、事故の報告などが不正確になりやすいと言われます。ここでは、施設が決めた言い方で文ができます。</dd>
+      <dt>使い方</dt><dd>できた文をコピーして、施設の記録のソフトや紙に写します。「事故報告の欄ごと」に切り替えると、国の事故報告の様式の欄（発生日時、場所、種別、状況、対応、報告）の順に並びます。言い方にないことは、自分で書けます。その文には【確認】の印が付くので、リーダーが確かめて直します。AI は使っていません。入れた名前や内容は、この端末の中だけで使い、保存もしません。画面を閉じると消えます。</dd>
+      <dt>つくる時</dt><dd>場所、出来事、からだの部位の呼び方、伝える相手、言い方は、その施設のものに入れ替えます。</dd>
     </dl>
   </details>
 </div>
 <div class="bar"><div class="wrap"><div class="langs" id="langs" role="group" aria-label="意味を見る言葉"></div></div></div>
 <main class="wrap">
-  <div class="kinds" id="kinds" role="group" aria-label="記録の種類"></div>
+  <div class="group" id="group" role="group" aria-label="記録の種類"></div>
   <div id="steps"></div>
-  <div class="out" aria-live="polite">
-    <p class="s" id="sent" lang="ja"></p>
-    <p class="means" id="means"></p>
-    <div class="acts"><button type="button" class="main" id="copy" data-ui="copy">文をコピー</button><button type="button" id="add" data-ui="add">一覧に足す</button><button type="button" id="clear" data-ui="clear">はじめから</button></div>
+  <div class="acts" style="margin:18px 0 0"><button type="button" id="clear" data-ui="clear">はじめから</button></div>
+  <div class="list" id="listwrap" hidden><h2 data-ui="today">今日書いた文</h2><ol id="list"></ol><p class="hint" data-ui="gone">画面を閉じると消えます。閉じる前に、写してください。</p><div class="acts"><button type="button" id="copyall" data-ui="copyall">一覧をまとめてコピー</button></div></div>
+</main>
+<div class="out" id="out" aria-live="polite">
+  <div class="wrap">
+    <div class="head"><button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="bodyout"><span data-ui="made">できた文</span></button>
+      <div class="mode" id="mode" role="group" aria-label="出す形"><button type="button" data-m="keika" aria-pressed="true">経過の記録</button><button type="button" data-m="jiko" aria-pressed="false">事故報告の欄ごと</button></div></div>
+    <p class="peek" id="peek" lang="ja"></p>
+    <div class="body-out" id="bodyout">
+      <p class="s" id="sent" lang="ja"></p>
+      <p class="lack" id="lack"></p>
+      <p class="means" id="means"></p>
+    </div>
+    <div class="acts"><button type="button" class="main" id="copy" data-ui="copy">文をコピー</button><button type="button" id="add" data-ui="add">一覧に足す</button></div>
     <p id="said" role="status"></p>
   </div>
-  <div class="list" id="listwrap" hidden><h2 data-ui="today">今日書いた文</h2><ol id="list"></ol><div class="acts"><button type="button" id="copyall" data-ui="copyall">一覧をまとめてコピー</button></div></div>
-</main>
+</div>
 <div class="wrap">
-  <footer>この試作の場所、出来事、伝える相手、言い方は、架空の施設の例です。記録の書き方の決まりは施設によって違うので、その施設の決まりでつくります。できた文が正しいかは、リーダーや施設が確かめてください。母語の意味は機械による翻訳をもとにしたもので、母語を話す人の確認はまだ受けていません。<a href="/kaigo/shokuba/">職場のしおり（介護）</a>の「記録の書き方」と組みで使う想定です。</footer>
+  <footer>この試作の場所、出来事、からだの部位、伝える相手、言い方は、架空の施設の例です。記録の書き方の決まりは施設によって違うので、その施設の決まりでつくります。できた文が正しいかは、リーダーや施設が確かめてください。けがの様子は、見て分かることを書くための言い方です。診断ではありません。事故報告の欄の並びは、厚生労働省「介護保険施設等における事故の報告様式」（令和6年11月）に合わせました。母語の意味は機械による翻訳をもとにしたもので、母語を話す人の確認はまだ受けていません。<a href="/kaigo/shokuba/">職場のしおり（介護）</a>の「記録の書き方」と組みで使う想定です。</footer>
 </div>
 <script>
 (function(){
-  const $=id=>document.getElementById(id);
-  const LANGS={easy:['やさしい日本語','ja'],id:['Bahasa Indonesia','id'],my:['မြန်မာ','my'],vi:['Tiếng Việt','vi']};
-  const UI={
-    kinds:{jiko:['いつもと違うこと',{easy:'いつもと ちがう こと',id:'Kejadian tidak biasa',my:'ပုံမှန်မဟုတ်သည့်အရာ',vi:'Việc bất thường'}],nichi:['毎日のこと',{easy:'まいにちの こと',id:'Catatan harian',my:'နေ့စဉ်မှတ်တမ်း',vi:'Ghi chép hằng ngày'}],yakin:['夜の見回り',{easy:'よるの みまわり',id:'Patroli malam',my:'ညလှည့်ကြည့်ခြင်း',vi:'Đi tuần đêm'}]},
-    steps:{itsu:['いつ',{easy:'いつ',id:'Kapan',my:'ဘယ်အချိန်',vi:'Khi nào'}],doko:['どこで',{easy:'どこで',id:'Di mana',my:'ဘယ်နေရာ',vi:'Ở đâu'}],dare:['だれが',{easy:'だれが',id:'Siapa',my:'ဘယ်သူ',vi:'Ai'}],nani:['どうした',{easy:'どうした',id:'Apa yang terjadi',my:'ဘာဖြစ်ခဲ့',vi:'Chuyện gì xảy ra'}],ato:['どうなった・何をした',{easy:'どうなった・なにを した',id:'Bagaimana hasilnya, apa yang dilakukan',my:'ဘာဖြစ်သွား၊ ဘာလုပ်ခဲ့',vi:'Kết quả, đã làm gì'}],tell:['だれに伝えた',{easy:'だれに つたえた',id:'Dilaporkan kepada siapa',my:'ဘယ်သူ့ကို ပြောခဲ့',vi:'Đã báo cho ai'}]},
-    dareHint:{easy:'{名前|なまえ}は この {端末|たんまつ}の {中|なか}だけで {使|つか}い、{保存|ほぞん}しません。',id:'Nama hanya dipakai di perangkat ini dan tidak disimpan.',my:'အမည်ကို ဤစက်ထဲတွင်သာ သုံးပြီး မသိမ်းဆည်းပါ။',vi:'Tên chỉ dùng trên máy này và không được lưu.'},
-    warnTell:{easy:'いつもと ちがう ことは、すぐ リーダーに {伝|つた}えて ください。',id:'Laporkan kejadian tidak biasa segera kepada ketua tim.',my:'ပုံမှန်မဟုတ်သည့်အရာကို ခေါင်းဆောင်ထံ ချက်ချင်း ပြောပါ။',vi:'Hãy báo ngay cho trưởng nhóm khi có điều bất thường.'}
-  };
-  const PLACE=[['居室','{居室|きょしつ}',{id:'kamar',my:'အခန်း',vi:'phòng riêng'}],['食堂','{食堂|しょくどう}',{id:'ruang makan',my:'ထမင်းစားခန်း',vi:'phòng ăn'}],['トイレ','トイレ',{id:'toilet',my:'အိမ်သာ',vi:'nhà vệ sinh'}],['浴室','{浴室|よくしつ}',{id:'kamar mandi',my:'ရေချိုးခန်း',vi:'phòng tắm'}],['廊下','{廊下|ろうか}',{id:'lorong',my:'စင်္ကြံ',vi:'hành lang'}],['ホール','ホール',{id:'aula',my:'ခန်းမ',vi:'sảnh'}]];
-  // 出来事。t：文（{n} は数）、obs：記録で大切な違いの注
-  const EV={
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var LANGS={easy:['やさしい日本語','ja'],id:['Bahasa Indonesia','id'],my:['မြန်မာ','my'],vi:['Tiếng Việt','vi']};
+  /* 文字列は {漢字|よみ} でふりがなを持つ。記録に出す文は、ふりがなを外した形。m は母語の意味 */
+  var GROUP={jiko:['いつもと {違|ちが}う こと',{id:'Kejadian tidak biasa',my:'ပုံမှန်မဟုတ်သည့်အရာ',vi:'Việc bất thường'}],nichi:['{毎日|まいにち}の こと',{id:'Catatan harian',my:'နေ့စဉ်မှတ်တမ်း',vi:'Ghi chép hằng ngày'}]};
+  var KIND={
     jiko:[
-      {ja:'転んでいました',r:'ころんで いました',m:{id:'ditemukan sudah terjatuh (tidak melihat saat jatuh)',my:'လဲကျနေတာ တွေ့ခဲ့ (လဲတာ မမြင်ခဲ့)',vi:'thấy đã bị ngã (không nhìn thấy lúc ngã)'},obs:'転ぶところは見ていない'},
-      {ja:'転びました',r:'ころびました',m:{id:'jatuh (melihat saat jatuh)',my:'လဲကျခဲ့ (လဲတာ မြင်ခဲ့)',vi:'bị ngã (đã nhìn thấy lúc ngã)'},obs:'転ぶところを見た'},
-      {ja:'ベッドの横に座っていました',r:'ベッドの よこに すわって いました',m:{id:'duduk di samping tempat tidur',my:'ကုတင်ဘေးတွင် ထိုင်နေခဲ့',vi:'ngồi cạnh giường'}},
-      {ja:'むせました',r:'むせました',m:{id:'tersedak',my:'သီးခဲ့',vi:'bị sặc'}},
-      {ja:'熱がありました（{n}度）',r:'ねつが ありました',m:{id:'demam ({n} derajat)',my:'အဖျားရှိခဲ့ ({n} ဒီဂရီ)',vi:'bị sốt ({n} độ)'},num:[37.5,36,41,0.1]},
-      {ja:'いつもより元気がありませんでした',r:'いつもより げんきが ありませんでした',m:{id:'kurang bersemangat dibanding biasanya',my:'ပုံမှန်ထက် အားမရှိခဲ့',vi:'kém khỏe hơn mọi khi'}}],
+      {k:'tento',e:'{転倒|てんとう}・{転落|てんらく}',sy:'転倒',m:{id:'Jatuh',my:'လဲကျခြင်း',vi:'Té ngã'},head:1,body:1},
+      {k:'muse',e:'むせ・{誤嚥|ごえん}',sy:'誤嚥・窒息',m:{id:'Tersedak',my:'သီးခြင်း',vi:'Sặc, hít sặc'}},
+      {k:'taicho',e:'{体|からだ}の {調子|ちょうし}',sy:'その他',m:{id:'Kondisi badan',my:'ကျန်းမာရေးအခြေအနေ',vi:'Tình trạng sức khỏe'},body:1},
+      {k:'hifu',e:'{傷|きず}・あざ・{赤|あか}み',sy:'その他',m:{id:'Luka, memar, kemerahan',my:'ဒဏ်ရာ၊ အညိုအမည်း၊ နီရဲခြင်း',vi:'Vết thương, bầm, đỏ da'},body:1},
+      {k:'kusuri',e:'{薬|くすり}',sy:'誤薬・与薬もれ等',m:{id:'Obat',my:'ဆေး',vi:'Thuốc'}},
+      {k:'kodo',e:'{様子|ようす}・{行動|こうどう}',sy:'その他',m:{id:'Sikap, perilaku',my:'အမူအရာ',vi:'Biểu hiện, hành vi'}}],
     nichi:[
-      {ja:'昼食を{n}割食べました',r:'ちゅうしょくを わり たべました',m:{id:'makan siang habis {n}0%',my:'နေ့လယ်စာ {n}0% စားခဲ့',vi:'ăn trưa được {n}0%'},num:[8,0,10,1]},
-      {ja:'お茶を{n}ml飲みました',r:'おちゃを ミリリットル のみました',m:{id:'minum teh {n} ml',my:'လက်ဖက်ရည် {n} ml သောက်ခဲ့',vi:'uống {n} ml trà'},num:[150,0,500,50]},
-      {ja:'トイレで排尿がありました',r:'トイレで はいにょうが ありました',m:{id:'buang air kecil di toilet',my:'အိမ်သာတွင် ဆီးသွားခဲ့',vi:'đi tiểu ở nhà vệ sinh'}},
-      {ja:'トイレで排便がありました',r:'トイレで はいべんが ありました',m:{id:'buang air besar di toilet',my:'အိမ်သာတွင် ဝမ်းသွားခဲ့',vi:'đi đại tiện ở nhà vệ sinh'}},
-      {ja:'笑顔で話していました',r:'えがおで はなして いました',m:{id:'berbicara sambil tersenyum',my:'ပြုံးပြီး စကားပြောနေခဲ့',vi:'vui vẻ trò chuyện'}},
-      {ja:'うとうとしていました（傾眠）',r:'うとうと して いました',m:{id:'mengantuk, setengah tidur',my:'မှိန်းနေခဲ့',vi:'ngủ gà ngủ gật'}},
-      {ja:'落ち着かない様子でした（不穏）',r:'おちつかない ようすでした',m:{id:'terlihat gelisah',my:'စိတ်မငြိမ်သည့်ပုံ ရှိခဲ့',vi:'trông bồn chồn'}}],
-    yakin:[
-      {ja:'よく眠っていました',r:'よく ねむって いました',m:{id:'tidur nyenyak',my:'ကောင်းကောင်း အိပ်ပျော်နေခဲ့',vi:'đang ngủ ngon'}},
-      {ja:'目を覚ましていました',r:'めを さまして いました',m:{id:'sudah bangun',my:'နိုးနေခဲ့',vi:'đang thức'}},
-      {ja:'トイレに行きたいと言いました',r:'トイレに いきたいと いいました',m:{id:'berkata ingin ke toilet',my:'အိမ်သာ သွားချင်တယ်လို့ ပြောခဲ့',vi:'nói muốn đi vệ sinh'}},
-      {ja:'おむつを交換しました',r:'おむつを こうかん しました',m:{id:'popok diganti',my:'ခါးတောင်းကို လဲပေးခဲ့',vi:'đã thay tã'}},
-      {ja:'体の向きを変えました（体位変換）',r:'からだの むきを かえました',m:{id:'posisi tubuh diubah',my:'ခန္ဓာကိုယ် အနေအထား ပြောင်းပေးခဲ့',vi:'đã đổi tư thế'}}]
+      {k:'shokuji',e:'{食事|しょくじ}・{水分|すいぶん}',m:{id:'Makan, minum',my:'အစားအသောက်',vi:'Ăn uống'}},
+      {k:'haisetsu',e:'{排|はい}せつ',m:{id:'Buang air',my:'ကျင်ကြီးကျင်ငယ်',vi:'Bài tiết'}},
+      {k:'nyuyoku',e:'{入浴|にゅうよく}',m:{id:'Mandi',my:'ရေချိုးခြင်း',vi:'Tắm'}},
+      {k:'yakan',e:'{夜|よる}の {見回|みまわ}り',m:{id:'Patroli malam',my:'ညလှည့်ကြည့်ခြင်း',vi:'Đi tuần đêm'}},
+      {k:'katsudo',e:'{活動|かつどう}・{会話|かいわ}',m:{id:'Kegiatan, percakapan',my:'လှုပ်ရှားမှု၊ စကားပြော',vi:'Hoạt động, trò chuyện'}}]
   };
-  const ATO=[
-    {ja:'けがはありません',k:['jiko'],m:{id:'tidak ada luka',my:'ဒဏ်ရာ မရှိ',vi:'không bị thương'}},
-    {ja:'右ひざにすり傷がありました',k:['jiko'],m:{id:'ada luka lecet di lutut kanan',my:'ညာဘက်ဒူးတွင် ပွန်းပဲ့ဒဏ်ရာ ရှိခဲ့',vi:'có vết trầy ở đầu gối phải'}},
-    {ja:'痛いと言っていました',k:['jiko','nichi','yakin'],m:{id:'berkata sakit',my:'နာတယ်လို့ ပြောခဲ့',vi:'nói bị đau'}},
-    {ja:'お茶を飲んで、落ち着きました',k:['jiko'],m:{id:'setelah minum teh, menjadi tenang',my:'လက်ဖက်ရည်သောက်ပြီး ငြိမ်သွားခဲ့',vi:'uống trà xong thì đã ổn'}},
-    {ja:'2人で介助して、ベッドに戻りました',k:['jiko','yakin'],m:{id:'dibantu 2 orang kembali ke tempat tidur',my:'၂ ယောက်ဖြင့် ကူညီပြီး ကုတင်ပေါ် ပြန်တင်ခဲ့',vi:'2 người hỗ trợ đưa về giường'}},
-    {ja:'トイレに誘導しました',k:['yakin','nichi'],m:{id:'diantar ke toilet',my:'အိမ်သာသို့ လိုက်ပို့ခဲ့',vi:'đã dẫn đi vệ sinh'}},
-    {ja:'様子を見ています',k:['jiko','nichi','yakin'],m:{id:'sedang dipantau',my:'အခြေအနေကို စောင့်ကြည့်နေ',vi:'đang theo dõi'}}];
-  const TELL=[
-    {ja:'リーダーに伝えました',m:{id:'sudah melapor ke ketua tim',my:'ခေါင်းဆောင်ကို ပြောပြီး',vi:'đã báo cho trưởng nhóm'}},
-    {ja:'看護師に伝えました',m:{id:'sudah melapor ke perawat',my:'သူနာပြုကို ပြောပြီး',vi:'đã báo cho y tá'}},
-    {ja:'夜勤リーダーに伝えました',m:{id:'sudah melapor ke ketua shift malam',my:'ညဆိုင်းခေါင်းဆောင်ကို ပြောပြီး',vi:'đã báo cho trưởng ca đêm'}},
-    {ja:'',none:1,label:'まだ伝えていない',m:{id:'belum melapor',my:'မပြောရသေး',vi:'chưa báo'}}];
-  let lang='easy',kind='jiko',st={};
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ruby=s=>esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
-  const tr=o=>lang==='easy'?'':(o[lang]||'');
-  const lbl=a=>a[0]+(lang==='easy'?'':'　<small lang="'+LANGS[lang][1]+'">'+esc(a[1][lang])+'</small>');
-  function reset(){const d=new Date();st={h:d.getHours(),mi:Math.floor(d.getMinutes()/15)*15,place:null,who:'',ev:null,n:null,ato:[],tell:null};}
-  function langs(){$('langs').innerHTML=Object.entries(LANGS).map(([k,v])=>'<button type="button" data-l="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+v[1]+'">'+v[0]+'</button>').join('');}
-  function kinds(){$('kinds').innerHTML=Object.entries(UI.kinds).map(([k,v])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===kind)+'">'+v[0]+(lang==='easy'?'':'<small lang="'+LANGS[lang][1]+'">'+esc(v[1][lang])+'</small>')+'</button>').join('');}
-  function chip(group,i,ja,m,on,extra){return '<button type="button" class="chip" data-g="'+group+'" data-i="'+i+'" aria-pressed="'+on+'"><span lang="ja">'+ja+'</span>'+(extra||'')+(tr(m)?'<span class="m" lang="'+LANGS[lang][1]+'">'+esc(tr(m))+'</span>':'')+'</button>';}
-  function step(n,key,body){return '<section class="step"><h2><span class="n">'+n+'</span>'+lbl(UI.steps[key])+'</h2>'+body+'</section>';}
+  /* 出来事。s：見た時の文、f：見ていない（見つけた）時の文。n：数を入れる（[初め,最小,最大,きざみ,単位]） */
+  var EV={
+    tento:[
+      {s:'{転|ころ}びました',f:'{床|ゆか}に {倒|たお}れているのを {見|み}つけました',m:{id:'jatuh',my:'လဲကျ',vi:'bị ngã'},mf:{id:'ditemukan tergeletak di lantai',my:'ကြမ်းပြင်ပေါ် လဲနေတာ တွေ့',vi:'phát hiện nằm trên sàn'}},
+      {s:'ベッドから {落|お}ちました',f:'ベッドの {横|よこ}の {床|ゆか}に いるのを {見|み}つけました',sy:'転落',m:{id:'jatuh dari tempat tidur',my:'ကုတင်ပေါ်မှ ပြုတ်ကျ',vi:'ngã từ giường'},mf:{id:'ditemukan di lantai samping tempat tidur',my:'ကုတင်ဘေး ကြမ်းပြင်ပေါ်တွင် တွေ့',vi:'phát hiện ở sàn cạnh giường'}},
+      {s:'{車|くるま}いすから ずり{落|お}ちました',f:'{車|くるま}いすの {前|まえ}の {床|ゆか}に {座|すわ}っているのを {見|み}つけました',sy:'転落',m:{id:'merosot dari kursi roda',my:'ဘီးတပ်ကုလားထိုင်မှ လျှောကျ',vi:'tuột khỏi xe lăn'},mf:{id:'ditemukan duduk di lantai depan kursi roda',my:'ဘီးတပ်ကုလားထိုင်ရှေ့ ကြမ်းပြင်ပေါ် ထိုင်နေတာ တွေ့',vi:'phát hiện ngồi trên sàn trước xe lăn'}},
+      {s:'ふらつきましたが、{転|ころ}んでいません',f:'ふらついて いました',m:{id:'terhuyung tetapi tidak jatuh',my:'ယိုင်သွားသော်လည်း မလဲ',vi:'loạng choạng nhưng không ngã'}}],
+    muse:[
+      {s:'{食事|しょくじ}の {時|とき}に むせました',f:'むせて いました',m:{id:'tersedak saat makan',my:'စားနေစဉ် သီး',vi:'bị sặc khi ăn'}},
+      {s:'{飲|の}み{物|もの}で むせました',f:'むせて いました',m:{id:'tersedak minuman',my:'သောက်စရာဖြင့် သီး',vi:'bị sặc khi uống'}},
+      {s:'{食|た}べ{物|もの}が のどに つまりました',f:'{苦|くる}しそうに していました',sy:'誤嚥・窒息',m:{id:'makanan tersangkut di tenggorokan',my:'အစာ လည်ချောင်းတွင် တစ်',vi:'thức ăn bị mắc ở cổ họng'}},
+      {s:'{食|た}べ{物|もの}で ない ものを {口|くち}に {入|い}れました',f:'{食|た}べ{物|もの}で ない ものを {口|くち}に {入|い}れていました',sy:'異食',m:{id:'memasukkan benda bukan makanan ke mulut',my:'အစားအစာမဟုတ်သည့်အရာကို ပါးစပ်ထဲ ထည့်',vi:'cho vật không phải thức ăn vào miệng'}}],
+    taicho:[
+      {s:'{熱|ねつ}が ありました',m:{id:'demam',my:'အဖျားရှိ',vi:'bị sốt'},vit:'t'},
+      {s:'{吐|は}きました',f:'{吐|は}いた {跡|あと}が ありました',m:{id:'muntah',my:'အန်',vi:'nôn'}},
+      {s:'{息|いき}が {苦|くる}しそうでした',m:{id:'tampak sesak napas',my:'အသက်ရှူ ကျပ်ပုံရ',vi:'trông khó thở'},vit:'o'},
+      {s:'{呼|よ}んでも {答|こた}えませんでした',m:{id:'tidak menjawab saat dipanggil',my:'ခေါ်သော်လည်း မထူး',vi:'gọi không trả lời'}},
+      {s:'{痛|いた}いと {言|い}いました',m:{id:'berkata sakit',my:'နာတယ်လို့ ပြော',vi:'nói bị đau'}},
+      {s:'いつもより {元気|げんき}が ありませんでした',m:{id:'kurang bersemangat dibanding biasanya',my:'ပုံမှန်ထက် အားမရှိ',vi:'kém khỏe hơn mọi khi'}}],
+    hifu:[
+      {s:'{入浴|にゅうよく}の {時|とき}に {見|み}つけました',m:{id:'ditemukan saat mandi',my:'ရေချိုးစဉ် တွေ့',vi:'phát hiện khi tắm'}},
+      {s:'{着|き}がえの {時|とき}に {見|み}つけました',m:{id:'ditemukan saat ganti baju',my:'အဝတ်လဲစဉ် တွေ့',vi:'phát hiện khi thay đồ'}},
+      {s:'おむつ{交換|こうかん}の {時|とき}に {見|み}つけました',m:{id:'ditemukan saat ganti popok',my:'ခါးတောင်းလဲစဉ် တွေ့',vi:'phát hiện khi thay tã'}}],
+    kusuri:[
+      {s:'{薬|くすり}を {飲|の}み{忘|わす}れて いました',m:{id:'lupa minum obat',my:'ဆေးသောက်ဖို့ မေ့',vi:'quên uống thuốc'}},
+      {s:'{薬|くすり}が {床|ゆか}に {落|お}ちて いました',m:{id:'obat jatuh di lantai',my:'ဆေး ကြမ်းပြင်ပေါ် ကျနေ',vi:'thuốc rơi trên sàn'}},
+      {s:'{薬|くすり}を {口|くち}から {出|だ}しました',m:{id:'mengeluarkan obat dari mulut',my:'ဆေးကို ပါးစပ်မှ ထွေး',vi:'nhả thuốc ra'}},
+      {s:'ちがう {人|ひと}の {薬|くすり}を {渡|わた}しそうに なりました',m:{id:'hampir memberikan obat orang lain',my:'အခြားသူ၏ဆေးကို ပေးမိလုနီး',vi:'suýt đưa nhầm thuốc của người khác'}}],
+    kodo:[
+      {s:'{落|お}ち{着|つ}かない {様子|ようす}でした（{不穏|ふおん}）',m:{id:'terlihat gelisah',my:'စိတ်မငြိမ်ပုံ',vi:'trông bồn chồn'}},
+      {s:'{外|そと}へ {出|で}ようと していました',m:{id:'mencoba keluar',my:'အပြင်ထွက်ဖို့ ကြိုးစား',vi:'định đi ra ngoài'}},
+      {s:'{大|おお}きな {声|こえ}を {出|だ}して いました',m:{id:'berteriak',my:'အသံကျယ်ကျယ် ထွက်',vi:'la to'}},
+      {s:'{夜|よる}、{眠|ねむ}れずに {起|お}きて いました',m:{id:'terjaga tidak bisa tidur di malam hari',my:'ညတွင် အိပ်မပျော်ဘဲ နိုးနေ',vi:'thức, không ngủ được vào ban đêm'}}],
+    shokuji:[
+      {s:'{朝食|ちょうしょく}を {n}{割|わり} {食|た}べました',n:[8,0,10,1,'割'],m:{id:'makan pagi {n}0%',my:'မနက်စာ {n}0% စား',vi:'ăn sáng {n}0%'}},
+      {s:'{昼食|ちゅうしょく}を {n}{割|わり} {食|た}べました',n:[8,0,10,1,'割'],m:{id:'makan siang {n}0%',my:'နေ့လယ်စာ {n}0% စား',vi:'ăn trưa {n}0%'}},
+      {s:'{夕食|ゆうしょく}を {n}{割|わり} {食|た}べました',n:[8,0,10,1,'割'],m:{id:'makan malam {n}0%',my:'ညစာ {n}0% စား',vi:'ăn tối {n}0%'}},
+      {s:'{水分|すいぶん}を {n}ml {飲|の}みました',n:[150,0,1000,50,'ml'],m:{id:'minum {n} ml',my:'ရေ {n} ml သောက်',vi:'uống {n} ml'}},
+      {s:'{食|た}べたくないと {言|い}いました',m:{id:'berkata tidak ingin makan',my:'မစားချင်ဘူးလို့ ပြော',vi:'nói không muốn ăn'}}],
+    haisetsu:[
+      {s:'トイレで {排尿|はいにょう}が ありました',m:{id:'buang air kecil di toilet',my:'အိမ်သာတွင် ဆီးသွား',vi:'đi tiểu ở nhà vệ sinh'}},
+      {s:'トイレで {排便|はいべん}が ありました',m:{id:'buang air besar di toilet',my:'အိမ်သာတွင် ဝမ်းသွား',vi:'đi đại tiện ở nhà vệ sinh'}},
+      {s:'おむつに {排尿|はいにょう}が ありました',m:{id:'buang air kecil di popok',my:'ခါးတောင်းထဲ ဆီးသွား',vi:'đi tiểu trong tã'}},
+      {s:'おむつに {排便|はいべん}が ありました',m:{id:'buang air besar di popok',my:'ခါးတောင်းထဲ ဝမ်းသွား',vi:'đi đại tiện trong tã'}},
+      {s:'{便|べん}が やわらかかったです',m:{id:'tinja lembek',my:'ဝမ်း ပျော့',vi:'phân lỏng'}}],
+    nyuyoku:[
+      {s:'{入浴|にゅうよく}しました',m:{id:'mandi berendam',my:'ရေချိုး',vi:'đã tắm'}},
+      {s:'シャワーを {浴|あ}びました',m:{id:'mandi pancuran',my:'ရေပန်းဖြင့် ရေချိုး',vi:'đã tắm vòi sen'}},
+      {s:'{体|からだ}を ふきました（{清拭|せいしき}）',m:{id:'badan diseka',my:'ကိုယ်ကို သုတ်ပေး',vi:'đã lau người'}},
+      {s:'{入浴|にゅうよく}を ことわりました',m:{id:'menolak mandi',my:'ရေချိုးရန် ငြင်း',vi:'từ chối tắm'}}],
+    yakan:[
+      {s:'よく {眠|ねむ}って いました',m:{id:'tidur nyenyak',my:'ကောင်းကောင်း အိပ်ပျော်နေ',vi:'đang ngủ ngon'}},
+      {s:'{目|め}を {覚|さ}まして いました',m:{id:'sudah bangun',my:'နိုးနေ',vi:'đang thức'}},
+      {s:'トイレに {行|い}きたいと {言|い}いました',m:{id:'berkata ingin ke toilet',my:'အိမ်သာ သွားချင်တယ်လို့ ပြော',vi:'nói muốn đi vệ sinh'}},
+      {s:'おむつを {交換|こうかん}しました',m:{id:'popok diganti',my:'ခါးတောင်း လဲပေး',vi:'đã thay tã'}},
+      {s:'{体|からだ}の {向|む}きを {変|か}えました（{体位変換|たいいへんかん}）',m:{id:'posisi tubuh diubah',my:'ကိုယ်အနေအထား ပြောင်းပေး',vi:'đã đổi tư thế'}}],
+    katsudo:[
+      {s:'{笑顔|えがお}で {話|はな}して いました',m:{id:'berbicara sambil tersenyum',my:'ပြုံးပြီး စကားပြော',vi:'vui vẻ trò chuyện'}},
+      {s:'レクリエーションに {参加|さんか}しました',m:{id:'ikut rekreasi',my:'အပန်းဖြေလှုပ်ရှားမှုတွင် ပါဝင်',vi:'tham gia sinh hoạt giải trí'}},
+      {s:'{家族|かぞく}が {面会|めんかい}に {来|き}ました',m:{id:'keluarga datang menjenguk',my:'မိသားစု လာတွေ့',vi:'gia đình đến thăm'}},
+      {s:'うとうと して いました（{傾眠|けいみん}）',m:{id:'mengantuk, setengah tidur',my:'မှိန်းနေ',vi:'ngủ gà ngủ gật'}}]
+  };
+  var PLACE=[['{居室|きょしつ}',{id:'kamar',my:'အခန်း',vi:'phòng riêng'}],['トイレ',{id:'toilet',my:'အိမ်သာ',vi:'nhà vệ sinh'}],['{廊下|ろうか}',{id:'lorong',my:'စင်္ကြံ',vi:'hành lang'}],['{食堂|しょくどう}',{id:'ruang makan',my:'ထမင်းစားခန်း',vi:'phòng ăn'}],['{浴室|よくしつ}',{id:'kamar mandi',my:'ရေချိုးခန်း',vi:'phòng tắm'}],['{脱衣室|だついしつ}',{id:'ruang ganti',my:'အဝတ်လဲခန်း',vi:'phòng thay đồ'}],['{機能訓練室|きのうくんれんしつ}',{id:'ruang latihan',my:'လေ့ကျင့်ခန်း',vi:'phòng tập phục hồi'}],['ホール',{id:'aula',my:'ခန်းမ',vi:'sảnh'}],['{玄関|げんかん}',{id:'pintu masuk',my:'ဝင်ပေါက်',vi:'lối vào'}],['{建物|たてもの}の {外|そと}',{id:'luar gedung',my:'အဆောက်အအုံပြင်',vi:'bên ngoài tòa nhà'}]];
+  /* からだの部位。side：左右がある */
+  var PART={
+    atama:['{頭|あたま}',{id:'kepala',my:'ခေါင်း',vi:'đầu'}],kao:['{顔|かお}',{id:'wajah',my:'မျက်နှာ',vi:'mặt'}],kubi:['{首|くび}',{id:'leher',my:'လည်ပင်း',vi:'cổ'}],
+    kata:['{肩|かた}',{id:'bahu',my:'ပခုံး',vi:'vai'},1],ude:['{腕|うで}',{id:'lengan',my:'လက်မောင်း',vi:'cánh tay'},1],hiji:['ひじ',{id:'siku',my:'တံတောင်ဆစ်',vi:'khuỷu tay'},1],te:['{手|て}',{id:'tangan',my:'လက်',vi:'bàn tay'},1],
+    mune:['{胸|むね}',{id:'dada',my:'ရင်ဘတ်',vi:'ngực'}],hara:['おなか',{id:'perut',my:'ဗိုက်',vi:'bụng'}],
+    momo:['{太|ふと}もも',{id:'paha',my:'ပေါင်',vi:'đùi'},1],hiza:['ひざ',{id:'lutut',my:'ဒူး',vi:'đầu gối'},1],sune:['すね',{id:'tulang kering',my:'ခြေသလုံးရှေ့',vi:'cẳng chân'},1],ashi:['{足|あし}',{id:'kaki',my:'ခြေထောက်',vi:'bàn chân'},1],
+    koutoubu:['{後頭部|こうとうぶ}',{id:'kepala belakang',my:'နောက်စေ့',vi:'sau đầu'}],senaka:['{背中|せなか}',{id:'punggung',my:'ကျော',vi:'lưng'}],koshi:['{腰|こし}',{id:'pinggang',my:'ခါး',vi:'thắt lưng'}],
+    shiri:['おしり',{id:'bokong',my:'တင်ပါး',vi:'mông'},1],kakato:['かかと',{id:'tumit',my:'ဖနောင့်',vi:'gót chân'},1]};
+  var SIDE={R:['{右|みぎ}',{id:'kanan',my:'ညာ',vi:'phải'}],L:['{左|ひだり}',{id:'kiri',my:'ဘယ်',vi:'trái'}]};
+  /* 様子。w：文の形（a＝「に◯がありました」、i＝「を痛がっていました」、n＝「見たところ変わりない」） */
+  var LOOK=[['すり{傷|きず}','a',{id:'lecet',my:'ပွန်းပဲ့ဒဏ်ရာ',vi:'trầy xước'}],['{切|き}り{傷|きず}','a',{id:'luka sayat',my:'ရှနာ',vi:'vết cắt'}],['あざ','a',{id:'memar',my:'အညိုအမည်း',vi:'vết bầm'}],['{腫|は}れ','a',{id:'bengkak',my:'ရောင်ခြင်း',vi:'sưng'}],['{赤|あか}み','a',{id:'kemerahan',my:'နီရဲခြင်း',vi:'đỏ'}],['{出血|しゅっけつ}','a',{id:'perdarahan',my:'သွေးထွက်ခြင်း',vi:'chảy máu'}],['{痛|いた}がる','i',{id:'kesakitan',my:'နာကျင်',vi:'kêu đau'}],['{見|み}たところ {変|か}わりなし','n',{id:'tampak tidak ada perubahan',my:'ကြည့်ရသလောက် ပြောင်းလဲမှုမရှိ',vi:'nhìn qua không có gì khác'}]];
+  var HEAD=[['{頭|あたま}を {打|う}ちました',{id:'kepala terbentur',my:'ခေါင်း ထိခိုက်',vi:'bị đập đầu'}],['{頭|あたま}は {打|う}って いません',{id:'kepala tidak terbentur',my:'ခေါင်း မထိခိုက်',vi:'không bị đập đầu'}],['{頭|あたま}を {打|う}ったかは、{見|み}ていないので {分|わ}かりません',{id:'tidak tahu apakah kepala terbentur (tidak melihat)',my:'ခေါင်း ထိခိုက်မထိခိုက် မမြင်လို့ မသိ',vi:'không biết có đập đầu không (không nhìn thấy)'}]];
+  var VIT={t:['{体温|たいおん}',{id:'suhu tubuh',my:'ကိုယ်အပူချိန်',vi:'nhiệt độ'}],b:['{血圧|けつあつ}',{id:'tekanan darah',my:'သွေးပေါင်',vi:'huyết áp'}],p:['{脈|みゃく}',{id:'nadi',my:'သွေးခုန်နှုန်း',vi:'mạch'}],o:['SpO2（{酸素|さんそ}）',{id:'SpO2 (oksigen)',my:'SpO2 (အောက်ဆီဂျင်)',vi:'SpO2 (oxy)'}]};
+  var ACT=[
+    {e:'{2人|ふたり}で {介助|かいじょ}して、ベッドに {戻|もど}しました',g:['tento'],m:{id:'dibantu 2 orang kembali ke tempat tidur',my:'၂ ယောက်ဖြင့် ကူပြီး ကုတင်ပေါ် ပြန်တင်',vi:'2 người hỗ trợ đưa về giường'}},
+    {e:'{2人|ふたり}で {介助|かいじょ}して、{車|くるま}いすに {戻|もど}しました',g:['tento'],m:{id:'dibantu 2 orang kembali ke kursi roda',my:'၂ ယောက်ဖြင့် ကူပြီး ဘီးတပ်ကုလားထိုင်ပေါ် ပြန်တင်',vi:'2 người hỗ trợ đưa về xe lăn'}},
+    {e:'{動|うご}かさずに、{看護師|かんごし}を {待|ま}ちました',g:['tento'],m:{id:'tidak dipindahkan, menunggu perawat',my:'မရွှေ့ဘဲ သူနာပြုကို စောင့်',vi:'không di chuyển, chờ y tá'}},
+    {e:'{背中|せなか}を たたいて、{出|だ}しました',g:['muse'],m:{id:'punggung ditepuk hingga keluar',my:'ကျောကို ပုတ်ပြီး ထွက်စေ',vi:'vỗ lưng cho ra'}},
+    {e:'{食事|しょくじ}を {止|と}めました',g:['muse','shokuji'],m:{id:'makan dihentikan',my:'အစားကို ရပ်',vi:'đã dừng ăn'}},
+    {e:'お{茶|ちゃ}を {飲|の}んで、{落|お}ち{着|つ}きました',g:['muse','kodo'],m:{id:'setelah minum teh menjadi tenang',my:'လက်ဖက်ရည်သောက်ပြီး ငြိမ်သွား',vi:'uống trà xong thì ổn'}},
+    {e:'{冷|ひ}やしました',g:['tento','hifu','taicho'],m:{id:'dikompres dingin',my:'အအေးကပ်ပေး',vi:'đã chườm lạnh'}},
+    {e:'{看護師|かんごし}が {見|み}て、{手当|てあ}てを しました',g:['tento','hifu','taicho','muse','kusuri'],m:{id:'perawat memeriksa dan merawat',my:'သူနာပြု ကြည့်ပြီး ကုသ',vi:'y tá đã xem và xử lý'}},
+    {e:'{救急車|きゅうきゅうしゃ}を {呼|よ}びました',g:['tento','muse','taicho'],m:{id:'memanggil ambulans',my:'လူနာတင်ကား ခေါ်',vi:'đã gọi xe cấp cứu'}},
+    {e:'{薬|くすり}を {拾|ひろ}って、{看護師|かんごし}に {渡|わた}しました',g:['kusuri'],m:{id:'obat dipungut dan diserahkan ke perawat',my:'ဆေးကို ကောက်ပြီး သူနာပြုကို ပေး',vi:'nhặt thuốc và đưa cho y tá'}},
+    {e:'{薬|くすり}を {渡|わた}す {前|まえ}に {気|き}づき、{渡|わた}していません',g:['kusuri'],m:{id:'disadari sebelum diberikan, tidak diberikan',my:'မပေးခင် သတိထားမိ၍ မပေးခဲ့',vi:'phát hiện trước khi đưa, chưa đưa'}},
+    {e:'そばで {話|はなし}を {聞|き}きました',g:['kodo','taicho'],m:{id:'mendengarkan di dekatnya',my:'အနားမှာ စကားနားထောင်',vi:'ngồi bên cạnh lắng nghe'}},
+    {e:'トイレに {誘導|ゆうどう}しました',g:['yakan','haisetsu','kodo'],m:{id:'diantar ke toilet',my:'အိမ်သာသို့ လိုက်ပို့',vi:'đã dẫn đi vệ sinh'}},
+    {e:'{着|き}がえを しました',g:['tento','haisetsu','yakan','muse'],m:{id:'ganti baju',my:'အဝတ်လဲပေး',vi:'đã thay đồ'}}];
+  var TELL=[['リーダー',{id:'ketua tim',my:'ခေါင်းဆောင်',vi:'trưởng nhóm'}],['{夜勤|やきん}リーダー',{id:'ketua shift malam',my:'ညဆိုင်းခေါင်းဆောင်',vi:'trưởng ca đêm'}],['{看護師|かんごし}',{id:'perawat',my:'သူနာပြု',vi:'y tá'}],['{生活相談員|せいかつそうだんいん}',{id:'konselor',my:'လူမှုရေးဝန်ထမ်း',vi:'nhân viên tư vấn'}]];
+  var NEXT=[['{n}{分後|ふんご}に、もう {一度|いちど} {見|み}ます',{id:'akan dicek lagi {n} menit kemudian',my:'{n} မိနစ်အကြာ ထပ်ကြည့်မည်',vi:'sẽ xem lại sau {n} phút'},1],['{看護師|かんごし}の {判断|はんだん}を {待|ま}って います',{id:'menunggu keputusan perawat',my:'သူနာပြု၏ ဆုံးဖြတ်ချက်ကို စောင့်နေ',vi:'đang chờ y tá quyết định'}],['{申|もう}し{送|おく}りで {伝|つた}えます',{id:'akan disampaikan saat serah terima',my:'လွှဲပြောင်းချိန်တွင် ပြောမည်',vi:'sẽ báo lại khi bàn giao'}]];
+  var UI={
+    steps:{itsu:['いつ',{id:'Kapan',my:'ဘယ်အချိန်',vi:'Khi nào'}],doko:['どこで',{id:'Di mana',my:'ဘယ်နေရာ',vi:'Ở đâu'}],dare:['だれが',{id:'Siapa',my:'ဘယ်သူ',vi:'Ai'}],nani:['どうした',{id:'Apa yang terjadi',my:'ဘာဖြစ်ခဲ့',vi:'Chuyện gì xảy ra'}],karada:['からだ',{id:'Tubuh',my:'ခန္ဓာကိုယ်',vi:'Cơ thể'}],kazu:['{数|かず}',{id:'Angka',my:'ကိန်းဂဏန်း',vi:'Chỉ số'}],shita:['{何|なに}を した',{id:'Apa yang dilakukan',my:'ဘာလုပ်ခဲ့',vi:'Đã làm gì'}],tell:['だれに {伝|つた}えた',{id:'Dilaporkan kepada siapa',my:'ဘယ်သူ့ကို ပြောခဲ့',vi:'Đã báo cho ai'}],next:['{次|つぎ}に すること',{id:'Langkah berikutnya',my:'နောက်တစ်ဆင့်',vi:'Việc tiếp theo'}],hoka:['ほかに {書|か}くこと',{id:'Catatan lain',my:'အခြားရေးလိုသည်',vi:'Ghi thêm'}]},
+    kind:['{種類|しゅるい}',{id:'Jenis',my:'အမျိုးအစား',vi:'Loại'}],
+    seen:[['{見|み}た（{起|お}きた {時刻|じこく}）',{id:'melihat (waktu kejadian)',my:'မြင်ခဲ့ (ဖြစ်ချိန်)',vi:'có nhìn thấy (giờ xảy ra)'}],['{見|み}ていない（{見|み}つけた {時刻|じこく}）',{id:'tidak melihat (waktu ditemukan)',my:'မမြင်ခဲ့ (တွေ့ချိန်)',vi:'không nhìn thấy (giờ phát hiện)'}]],
+    head:['{頭|あたま}を {打|う}ちましたか',{id:'Apakah kepalanya terbentur?',my:'ခေါင်း ထိခိုက်ခဲ့သလား',vi:'Có bị đập đầu không?'}],
+    bodyHint:'{図|ず}の {部位|ぶい}を {押|お}します。{左右|さゆう}は、{本人|ほんにん}から {見|み}た {向|む}きです。いくつでも {選|えら}べます。',
+    bodyMore:'{図|ず}で {押|お}しにくい {時|とき}は、ここから {選|えら}ぶ',
+    dareHint:'{名前|なまえ}は この {端末|たんまつ}の {中|なか}だけで {使|つか}い、{保存|ほぞん}しません。',
+    hokaHint:'{言|い}い{方|かた}に ない ことを {書|か}きます。{母語|ぼご}で {書|か}いても かまいません。【{確認|かくにん}】の {印|しるし}が {付|つ}くので、リーダーが {確|たし}かめて {直|なお}します。',
+    opt:'なくても よい',
+    warnHead:'{頭|あたま}を {打|う}ったかを {選|えら}んで ください。',
+    warnTell:'いつもと {違|ちが}う ことは、すぐ リーダーに {伝|つた}えて ください。',
+    tellAt:'{伝|つた}えた {時刻|じこく}',
+    front:'{前|まえ}',back:'{後|うし}ろ'
+  };
+  var lang='easy',group='jiko',mode='keika',st;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ruby(s){return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}
+  function ja(s){return String(s).replace(/\{([^|}]+)\|[^}]+\}/g,'$1').replace(/ /g,'')}
+  function lc(){return LANGS[lang][1]}
+  function tr(m){return lang==='easy'||!m?'':(m[lang]||'')}
+  function lbl(a){return ruby(a[0])+(lang==='easy'?'':'<small lang="'+lc()+'">'+esc(a[1][lang])+'</small>')}
+  function pad(n){return String(n).padStart(2,'0')}
+  function reset(keep){var d=new Date();var k=keep||{};st={kind:null,h:d.getHours(),mi:d.getMinutes(),seen:0,place:null,who:k.who||'',ev:null,n:null,head:null,parts:[],vit:{},act:[],tell:null,th:d.getHours(),tm:d.getMinutes(),next:null,nmin:30,hoka:''};}
+  function kinds(){return KIND[group]}
+  function kindObj(){return kinds().find(function(x){return x.k===st.kind})||null}
+  function chip(g,i,html,m,on,cls){return '<button type="button" class="chip'+(cls?' '+cls:'')+'" data-g="'+g+'" data-i="'+i+'" aria-pressed="'+on+'"><span lang="ja">'+html+'</span>'+(tr(m)?'<span class="m" lang="'+lc()+'">'+esc(tr(m))+'</span>':'')+'</button>';}
+  var no=0;function step(key,body,opt){no++;return '<section class="step"><h2><span class="n">'+no+'</span>'+lbl(UI.steps[key])+(opt?'<span class="opt" lang="ja">'+ruby(UI.opt)+'</span>':'')+'</h2>'+body+'</section>';}
+  function hint(s){return '<p class="hint" lang="ja">'+ruby(s)+'</p>';}
+  function sel(id,max,v,step){var o='';for(var i=0;i<max;i+=step)o+='<option value="'+i+'"'+(i===v?' selected':'')+'>'+pad(i)+'</option>';return '<select id="'+id+'">'+o+'</select>';}
+  function partKey(p){return p.k+(p.s||'')}
+  function partName(p,which){var P=PART[p.k];if(which){var sd=p.s?SIDE[p.s][1][which]:'';return which==='my'?(sd?sd+' ':'')+P[1][which]:P[1][which]+(sd?' '+sd:'');}return (p.s?ja(SIDE[p.s][0]):'')+ja(P[0]);}
+  function partRuby(p){var P=PART[p.k];return (p.s?ruby(SIDE[p.s][0]):'')+ruby(P[0]);}
+  /* 人の形の図。前は本人の右が見る人の左、後ろは本人の右が見る人の右 */
+  function figure(back){
+    var R=back?'R':'L',L=back?'L':'R'; /* 見る人の左側に来る本人の側 */
+    var vl=back?'L':'R',vr=back?'R':'L';
+    function sh(k,s,el){var on=st.parts.some(function(p){return p.k===k&&(p.s||'')===(s||'')});var nm=(s?ja(SIDE[s][0]):'')+ja(PART[k][0]);return el.replace('/>',' class="p'+(on?' on':'')+'" data-part="'+k+'" data-side="'+(s||'')+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+nm+'"><title>'+nm+'</title></'+el.match(/^<(\w+)/)[1]+'>');}
+    var g='';
+    if(!back){
+      g+=sh('atama','','<ellipse cx="100" cy="22" rx="17" ry="14"/>');
+      g+=sh('kao','','<ellipse cx="100" cy="46" rx="15" ry="12"/>');
+      g+=sh('kubi','','<rect x="92" y="58" width="16" height="10"/>');
+      g+=sh('mune','','<rect x="74" y="70" width="52" height="38" rx="8"/>');
+      g+=sh('hara','','<rect x="76" y="110" width="48" height="32" rx="8"/>');
+    }else{
+      g+=sh('koutoubu','','<ellipse cx="100" cy="30" rx="17" ry="22"/>');
+      g+=sh('kubi','','<rect x="92" y="58" width="16" height="10"/>');
+      g+=sh('senaka','','<rect x="74" y="70" width="52" height="40" rx="8"/>');
+      g+=sh('koshi','','<rect x="76" y="112" width="48" height="22" rx="6"/>');
+      g+=sh('shiri',vl,'<rect x="76" y="136" width="23" height="20" rx="6"/>');
+      g+=sh('shiri',vr,'<rect x="101" y="136" width="23" height="20" rx="6"/>');
+    }
+    /* 左右の手足：見る人の左（vl）と右（vr） */
+    [[vl,0],[vr,1]].forEach(function(a){var s=a[0],x=a[1];
+      function X(v,w){return x?200-v-w:v}
+      g+=sh('kata',s,'<rect x="'+X(54,18)+'" y="70" width="18" height="16" rx="7"/>');
+      g+=sh('ude',s,'<rect x="'+X(50,16)+'" y="88" width="16" height="26" rx="6"/>');
+      g+=sh('hiji',s,'<rect x="'+X(46,16)+'" y="116" width="16" height="14" rx="6"/>');
+      g+=sh('te',s,'<rect x="'+X(40,18)+'" y="152" width="18" height="18" rx="7"/>');
+      g+='<rect x="'+X(44,16)+'" y="132" width="16" height="18" rx="6" fill="#fff" stroke="#C9CEC9" stroke-width="1.5"/>';
+      if(!back){
+        g+=sh('momo',s,'<rect x="'+X(76,22)+'" y="146" width="22" height="40" rx="8"/>');
+        g+=sh('hiza',s,'<rect x="'+X(77,20)+'" y="188" width="20" height="18" rx="7"/>');
+        g+=sh('sune',s,'<rect x="'+X(78,18)+'" y="208" width="18" height="38" rx="7"/>');
+        g+=sh('ashi',s,'<rect x="'+X(74,24)+'" y="248" width="24" height="14" rx="6"/>');
+      }else{
+        g+='<rect x="'+X(76,22)+'" y="158" width="22" height="88" rx="8" fill="#fff" stroke="#C9CEC9" stroke-width="1.5"/>';
+        g+=sh('kakato',s,'<rect x="'+X(76,22)+'" y="248" width="22" height="14" rx="6"/>');
+      }
+    });
+    var lt=(back?ja(SIDE.L[0]):ja(SIDE.R[0])),rt=(back?ja(SIDE.R[0]):ja(SIDE.L[0]));
+    g+='<text class="lr" x="18" y="14">'+esc(lt)+'</text><text class="lr" x="172" y="14">'+esc(rt)+'</text>';
+    return '<figure><svg viewBox="0 0 200 270" aria-label="'+(back?'後ろ':'前')+'">'+g+'</svg><figcaption lang="ja">'+ruby(back?UI.back:UI.front)+'</figcaption></figure>';
+  }
   function render(){
-    const evs=EV[kind];let h='';
-    let hs='';for(let i=0;i<24;i++)hs+='<option value="'+i+'"'+(i===st.h?' selected':'')+'>'+i+'</option>';
-    h+=step(1,'itsu','<div class="row"><select id="hh" aria-label="時">'+hs+'</select>時<select id="mm" aria-label="分">'+[0,15,30,45].map(x=>'<option value="'+x+'"'+(x===st.mi?' selected':'')+'>'+String(x).padStart(2,'0')+'</option>').join('')+'</select>分</div>');
-    h+=step(2,'doko','<div class="chips">'+PLACE.map((p,i)=>chip('place',i,ruby(p[1]),p[2],st.place===i)).join('')+'</div>');
-    h+=step(3,'dare','<div class="row"><input type="text" id="who" value="'+esc(st.who)+'" placeholder="山本" autocomplete="off" aria-label="ご利用者の名前"><span lang="ja">さん</span></div><p class="hint">'+(lang==='easy'?ruby(UI.dareHint.easy):esc(UI.dareHint[lang]))+'</p>');
-    h+=step(4,'nani','<div class="chips">'+evs.map((e,i)=>chip('ev',i,esc(e.ja.replace('{n}','□')),{id:(e.m.id||'').replace('{n}','□'),my:(e.m.my||'').replace('{n}','□'),vi:(e.m.vi||'').replace('{n}','□')},st.ev===i,e.obs?'<span class="m" lang="ja">（'+esc(e.obs)+'）</span>':'')).join('')+'</div>'+
-      (st.ev!==null&&evs[st.ev].num?'<div class="row"><label>数 <input type="number" id="num" inputmode="decimal" min="'+evs[st.ev].num[1]+'" max="'+evs[st.ev].num[2]+'" step="'+evs[st.ev].num[3]+'" value="'+(st.n!==null?st.n:evs[st.ev].num[0])+'"></label></div>':''));
-    h+=step(5,'ato','<div class="chips">'+ATO.map((a,i)=>a.k.includes(kind)?chip('ato',i,esc(a.ja),a.m,st.ato.includes(i)):'').join('')+'</div><p class="hint">いくつ選んでも、選ばなくても構いません。</p>');
-    h+=step(6,'tell','<div class="chips">'+TELL.map((t,i)=>chip('tell',i,esc(t.ja||t.label),t.m,st.tell===i)).join('')+'</div>'+(st.tell===3&&kind==='jiko'?'<p class="warn">'+(lang==='easy'?ruby(UI.warnTell.easy):esc(UI.warnTell[lang]))+'</p>':''));
+    no=0;var h='';var K=kindObj();
+    h+=step('nani','<div class="chips">'+kinds().map(function(k,i){return chip('kind',i,ruby(k.e),k.m,st.kind===k.k)}).join('')+'</div>'+
+      (K?'<div class="chips">'+EV[K.k].map(function(e,i){var t=(st.seen===1&&e.f)?e.f:e.s;var mm=(st.seen===1&&e.mf)?e.mf:e.m;return chip('ev',i,ruby(t.replace('{n}','□')),{id:(mm.id||'').replace('{n}','□'),my:(mm.my||'').replace('{n}','□'),vi:(mm.vi||'').replace('{n}','□')},st.ev===i)}).join('')+'</div>'+
+        (st.ev!==null&&EV[K.k][st.ev].n?'<div class="row"><label><input type="number" id="num" inputmode="decimal" min="'+EV[K.k][st.ev].n[1]+'" max="'+EV[K.k][st.ev].n[2]+'" step="'+EV[K.k][st.ev].n[3]+'" value="'+(st.n!==null?st.n:EV[K.k][st.ev].n[0])+'"> '+esc(EV[K.k][st.ev].n[4])+'</label></div>':''):''));
+    h+=step('itsu','<div class="row">'+sel('hh',24,st.h,1)+'<span lang="ja">時</span>'+sel('mm',60,st.mi,1)+'<span lang="ja">分</span></div>'+
+      (group==='jiko'?'<div class="chips">'+UI.seen.map(function(s,i){return chip('seen',i,ruby(s[0]),s[1],st.seen===i,'sm')}).join('')+'</div>':''));
+    h+=step('doko','<div class="chips">'+PLACE.map(function(p,i){return chip('place',i,ruby(p[0]),p[1],st.place===i,'sm')}).join('')+'</div>');
+    h+=step('dare','<div class="row"><input type="text" id="who" value="'+esc(st.who)+'" placeholder="山本" autocomplete="off" aria-label="ご利用者の名前"><span lang="ja">さん</span></div>'+hint(UI.dareHint));
+    var bodyOn=group==='jiko'&&K&&K.body;
+    var bodyHtml='';
+    if(K&&K.head){bodyHtml+='<p class="q" lang="ja">'+lbl(UI.head)+'</p><div class="chips">'+HEAD.map(function(x,i){return chip('head',i,ruby(x[0]),x[1],st.head===i,'sm')}).join('')+'</div>';}
+    bodyHtml+=hint(UI.bodyHint)+'<div class="body">'+figure(false)+figure(true)+'</div>';
+    bodyHtml+='<details class="more"><summary lang="ja">'+ruby(UI.bodyMore)+'</summary><div class="parts">'+Object.keys(PART).map(function(k){var P=PART[k];return P[2]?['R','L'].map(function(s){return '<button type="button" class="chip sm" data-g="part" data-k="'+k+'" data-s="'+s+'" lang="ja">'+ruby(SIDE[s][0])+ruby(P[0])+'</button>'}).join(''):'<button type="button" class="chip sm" data-g="part" data-k="'+k+'" data-s="" lang="ja">'+ruby(P[0])+'</button>'}).join('')+'</div></details>';
+    bodyHtml+='<div class="picked">'+st.parts.map(function(p,i){return '<div class="pk"><h3><span lang="ja">'+partRuby(p)+(tr(PART[p.k][1])?' <small lang="'+lc()+'">'+esc(partName(p,lang))+'</small>':'')+'</span><button type="button" data-g="unpart" data-i="'+i+'" lang="ja">はずす</button></h3><div class="chips">'+LOOK.map(function(l,j){return chip('look',i+':'+j,ruby(l[0]),l[2],p.look.indexOf(j)>=0,'sm')}).join('')+'</div></div>'}).join('')+'</div>';
+    if(bodyOn||(K&&K.head)) h+=step('karada',bodyHtml);
+    else h+='<section class="step"><details'+(st.parts.length?' open':'')+'><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700" lang="ja">'+ruby(UI.steps.karada[0])+'<span class="opt" lang="ja" style="margin-left:8px;font-size:.72rem;font-weight:400;color:#66706B;border:1px solid #E4E7E3;border-radius:999px;padding:0 8px">'+ruby(UI.opt)+'</span></summary>'+bodyHtml+'</details></section>';
+    h+=step('kazu','<div class="chips">'+Object.keys(VIT).map(function(k){return chip('vit',k,ruby(VIT[k][0]),VIT[k][1],st.vit[k]!=null,'sm')}).join('')+'</div>'+
+      '<div class="row">'+Object.keys(st.vit).map(function(k){
+        if(k==='t')return '<label><span lang="ja">体温</span><input type="number" data-v="t" step="0.1" min="34" max="42" inputmode="decimal" value="'+esc(st.vit.t)+'">℃</label>';
+        if(k==='b')return '<label><span lang="ja">血圧</span><input type="number" data-v="b1" min="50" max="250" inputmode="numeric" value="'+esc(st.vit.b[0])+'">/<input type="number" data-v="b2" min="30" max="150" inputmode="numeric" value="'+esc(st.vit.b[1])+'"></label>';
+        if(k==='p')return '<label><span lang="ja">脈</span><input type="number" data-v="p" min="30" max="200" inputmode="numeric" value="'+esc(st.vit.p)+'"><span lang="ja">回</span></label>';
+        if(k==='o')return '<label>SpO2<input type="number" data-v="o" min="70" max="100" inputmode="numeric" value="'+esc(st.vit.o)+'">%</label>';
+      }).join('')+'</div>',1);
+    h+=step('shita','<div class="chips">'+ACT.map(function(a,i){return (!st.kind||a.g.indexOf(st.kind)>=0)?chip('act',i,ruby(a.e),a.m,st.act.indexOf(i)>=0,'sm'):''}).join('')+'</div>',1);
+    h+=step('tell','<div class="chips">'+TELL.map(function(t,i){return chip('tell',i,ruby(t[0]),t[1],st.tell===i,'sm')}).join('')+'</div>'+
+      (st.tell!==null?'<div class="row"><span lang="ja">'+ruby(UI.tellAt)+'</span>'+sel('th',24,st.th,1)+'<span lang="ja">時</span>'+sel('tm',60,st.tm,1)+'<span lang="ja">分</span></div>':'')+
+      (st.tell===null&&group==='jiko'&&st.ev!==null?'<p class="warn" lang="ja">'+ruby(UI.warnTell)+'</p>':''),group!=='jiko');
+    h+=step('next','<div class="chips">'+NEXT.map(function(x,i){return chip('next',i,ruby(x[0].replace('{n}','□')),{id:x[1].id.replace('{n}','□'),my:x[1].my.replace('{n}','□'),vi:x[1].vi.replace('{n}','□')},st.next===i,'sm')}).join('')+'</div>'+
+      (st.next===0?'<div class="row"><select id="nmin">'+[15,30,60,120].map(function(v){return '<option value="'+v+'"'+(v===st.nmin?' selected':'')+'>'+v+'</option>'}).join('')+'</select><span lang="ja">分後</span></div>':''),1);
+    h+=step('hoka','<textarea id="hoka" aria-label="ほかに書くこと">'+esc(st.hoka)+'</textarea>'+hint(UI.hokaHint),1);
     $('steps').innerHTML=h;out();
   }
-  function evText(e,n,which){return (which?e.m[which]:e.ja).replace('{n}',n);}
+  function evText(){var K=kindObj();if(!K||st.ev===null)return null;var e=EV[K.k][st.ev];var t=(st.seen===1&&e.f)?e.f:e.s;var n=e.n?(st.n!==null?st.n:e.n[0]):'';return {ja:ja(t).replace('{n}',n),m:(st.seen===1&&e.mf)?e.mf:e.m,n:n,sy:e.sy||K.sy};}
+  function bodyText(){
+    return st.parts.filter(function(p){return p.look.length}).map(function(p){
+      var nm=partName(p),a=[],s='';
+      p.look.slice().sort().forEach(function(j){if(LOOK[j][1]==='a')a.push(ja(LOOK[j][0]))});
+      if(a.length)s+=nm+'に'+a.join('と')+'がありました。';
+      if(p.look.some(function(j){return LOOK[j][1]==='i'}))s+=nm+'を痛がっていました。';
+      if(p.look.some(function(j){return LOOK[j][1]==='n'}))s+=nm+'は、見たところ変わりはありません。';
+      return s;}).join('');
+  }
+  function vitText(){var v=st.vit,a=[];
+    if(v.t!=null&&v.t!=='')a.push('体温'+v.t+'度');if(v.b&&(v.b[0]||v.b[1]))a.push('血圧'+(v.b[0]||'□')+'/'+(v.b[1]||'□'));if(v.p!=null&&v.p!=='')a.push('脈'+v.p+'回');if(v.o!=null&&v.o!=='')a.push('SpO2 '+v.o+'%');
+    return a.length?a.join('、')+'でした。':'';}
+  function parts(){
+    var E=evText();if(!E)return null;
+    var t=st.h+':'+pad(st.mi);
+    var place=st.place!==null?ja(PLACE[st.place][0]):'';
+    var who=(st.who||'□□')+'さん';
+    var K=kindObj();
+    var r={time:t,place:place,who:who,
+      jokyo:(place?place+'で、':'')+who+'が'+E.ja+'。'+(K&&K.head&&st.head!==null?ja(HEAD[st.head][0])+'。':'')+bodyText()+vitText(),
+      taio:st.act.slice().sort(function(a,b){return a-b}).map(function(i){return ja(ACT[i].e)+'。'}).join(''),
+      hokoku:st.tell!==null?st.th+':'+pad(st.tm)+'、'+ja(TELL[st.tell][0])+'に伝えました。':'',
+      next:st.next!==null?ja(NEXT[st.next][0]).replace('{n}',st.nmin)+'。':'',
+      hoka:st.hoka.trim()?'【確認】'+st.hoka.trim():'',
+      sy:E.sy};
+    return r;
+  }
   function sentence(){
-    const evs=EV[kind];if(st.ev===null)return '';
-    const e=evs[st.ev];const n=e.num?(st.n!==null?st.n:e.num[0]):'';
-    const t=st.h+':'+String(st.mi).padStart(2,'0');
-    const place=st.place!==null?PLACE[st.place][0]+'で、':'';
-    const who=(st.who||'□□')+'さんが';
-    let s=t+'　'+place+who+evText(e,n)+'。';
-    st.ato.slice().sort((a,b)=>a-b).forEach(i=>{s+=ATO[i].ja+'。'});
-    if(st.tell!==null&&!TELL[st.tell].none)s+=TELL[st.tell].ja+'。';
-    return s;
+    var r=parts();if(!r)return '';
+    if(mode==='jiko'&&group==='jiko'){
+      var d=new Date();
+      return ['発生日時：'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+r.time+'（'+(st.seen===1?'見つけた時刻':'起きた時刻')+'）','発生場所：'+(r.place||'□□'),'事故の種別：'+(r.sy||'その他'),'対象者：'+r.who,'発生時の状況：'+r.jokyo,'対応：'+(r.taio||'□□'),'報告：'+(r.hokoku||'□□'),r.next?'このあと：'+r.next:'',r.hoka].filter(Boolean).join('\n');
+    }
+    return r.time+'　'+r.jokyo+r.taio+r.hokoku+r.next+(r.hoka?'\n'+r.hoka:'');
   }
+  function lacks(){var K=kindObj(),a=[];if(!K||st.ev===null)return a;
+    if(K.head&&st.head===null)a.push(ja(UI.warnHead));
+    if(group==='jiko'&&st.tell===null)a.push(ja(UI.warnTell));
+    if(st.parts.some(function(p){return !p.look.length}))a.push('選んだ部位の様子を選んでください。');
+    return a;}
   function out(){
-    const s=sentence();$('sent').textContent=s||'「どうした」を選ぶと、ここに文ができます。';
-    if(lang!=='easy'&&st.ev!==null){const e=EV[kind][st.ev],n=e.num?(st.n!==null?st.n:e.num[0]):'';
-      const parts=[st.place!==null?PLACE[st.place][2][lang]:'',evText(e,n,lang)].concat(st.ato.map(i=>ATO[i].m[lang])).concat(st.tell!==null?[TELL[st.tell].m[lang]]:[]).filter(Boolean);
-      $('means').lang=LANGS[lang][1];$('means').textContent=parts.join(' / ');}
-    else $('means').textContent='';
+    var s=sentence();
+    $('sent').textContent=s||'「どうした」を選ぶと、ここに文ができます。';
+    $('peek').textContent=s?s.replace(/\n/g,' '):'「どうした」を選ぶと、ここに文ができます。';
+    var l=lacks();$('lack').textContent=l.join(' ');
+    var E=evText();
+    if(lang!=='easy'&&E){
+      var m=[st.place!==null?PLACE[st.place][1][lang]:'',(E.m[lang]||'').replace('{n}',E.n)];
+      var K=kindObj();if(K&&K.head&&st.head!==null)m.push(HEAD[st.head][1][lang]);
+      st.parts.forEach(function(p){if(p.look.length)m.push(partName(p,lang)+': '+p.look.map(function(j){return LOOK[j][2][lang]}).join(', '))});
+      st.act.forEach(function(i){m.push(ACT[i].m[lang])});
+      if(st.tell!==null)m.push(TELL[st.tell][1][lang]);
+      if(st.next!==null)m.push(NEXT[st.next][1][lang].replace('{n}',st.nmin));
+      $('means').lang=lc();$('means').textContent=m.filter(Boolean).join(' / ');
+    }else $('means').textContent='';
+    $('mode').style.display=group==='jiko'?'':'none';
   }
-  document.addEventListener('click',e=>{
-    const L=e.target.closest('#langs button');if(L){lang=L.dataset.l;langs();kinds();render();return;}
-    const K=e.target.closest('#kinds button');if(K){kind=K.dataset.k;const keep={h:st.h,mi:st.mi,who:st.who,place:st.place};reset();Object.assign(st,keep);if(kind==='yakin'&&st.place===null)st.place=0;kinds();render();return;}
-    const c=e.target.closest('.chip');if(!c)return;const g=c.dataset.g,i=+c.dataset.i;
-    if(g==='place')st.place=st.place===i?null:i;
-    if(g==='ev'){st.ev=st.ev===i?null:i;st.n=null;}
-    if(g==='ato'){st.ato=st.ato.includes(i)?st.ato.filter(x=>x!==i):st.ato.concat(i);}
-    if(g==='tell')st.tell=st.tell===i?null:i;
-    const y=window.scrollY;render();window.scrollTo(0,y);
+  function langs(){$('langs').innerHTML=Object.keys(LANGS).map(function(k){return '<button type="button" data-l="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+LANGS[k][1]+'">'+LANGS[k][0]+'</button>'}).join('');}
+  function groups(){$('group').innerHTML=Object.keys(GROUP).map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===group)+'"><span lang="ja">'+ruby(GROUP[k][0])+'</span>'+(lang==='easy'?'':'<small lang="'+lc()+'">'+esc(GROUP[k][1][lang])+'</small>')+'</button>'}).join('');}
+  function keepY(f){var y=window.scrollY;f();window.scrollTo(0,y);}
+  function togglePart(k,s){var i=st.parts.findIndex(function(p){return p.k===k&&(p.s||'')===(s||'')});if(i>=0)st.parts.splice(i,1);else st.parts.push({k:k,s:s||'',look:[]});}
+  document.addEventListener('click',function(e){
+    var L=e.target.closest('#langs button');if(L){lang=L.dataset.l;langs();groups();keepY(render);return;}
+    var G=e.target.closest('#group button');if(G){group=G.dataset.k;var w=st.who;reset({who:w});if(group!=='jiko')mode='keika';syncMode();groups();render();return;}
+    var M=e.target.closest('#mode button');if(M){mode=M.dataset.m;syncMode();out();return;}
+    if(e.target.closest('#tog')){var o=$('out');o.classList.toggle('open');$('tog').setAttribute('aria-expanded',o.classList.contains('open'));return;}
+    var P=e.target.closest('.p');if(P){togglePart(P.dataset.part,P.dataset.side);keepY(render);return;}
+    var c=e.target.closest('[data-g]');if(!c)return;var g=c.dataset.g,i=c.dataset.i;
+    if(g==='kind'){var k=kinds()[+i].k;st.kind=st.kind===k?null:k;st.ev=null;st.n=null;st.head=null;st.act=[];}
+    if(g==='ev'){st.ev=st.ev===+i?null:+i;st.n=null;}
+    if(g==='seen')st.seen=+i;
+    if(g==='place')st.place=st.place===+i?null:+i;
+    if(g==='head')st.head=st.head===+i?null:+i;
+    if(g==='part')togglePart(c.dataset.k,c.dataset.s);
+    if(g==='unpart')st.parts.splice(+i,1);
+    if(g==='look'){var a=i.split(':'),p=st.parts[+a[0]],j=+a[1];
+      if(LOOK[j][1]==='n')p.look=p.look.indexOf(j)>=0?[]:[j];
+      else{p.look=p.look.filter(function(x){return LOOK[x][1]!=='n'});p.look=p.look.indexOf(j)>=0?p.look.filter(function(x){return x!==j}):p.look.concat(j);}}
+    if(g==='vit'){if(st.vit[i]!=null)delete st.vit[i];else st.vit[i]=i==='b'?['','']:'';}
+    if(g==='act')st.act=st.act.indexOf(+i)>=0?st.act.filter(function(x){return x!==+i}):st.act.concat(+i);
+    if(g==='tell'){st.tell=st.tell===+i?null:+i;var d=new Date();st.th=d.getHours();st.tm=d.getMinutes();}
+    if(g==='next')st.next=st.next===+i?null:+i;
+    keepY(render);
   });
-  document.addEventListener('input',e=>{
-    if(e.target.id==='who'){st.who=e.target.value.trim();out();}
-    if(e.target.id==='num'){st.n=e.target.value;out();}
+  document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('p')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+  document.addEventListener('input',function(e){var t=e.target;
+    if(t.id==='who'){st.who=t.value.trim();out();}
+    if(t.id==='num'){st.n=t.value;out();}
+    if(t.id==='hoka'){st.hoka=t.value;out();}
+    if(t.dataset&&t.dataset.v){var v=t.dataset.v;if(v==='b1')st.vit.b[0]=t.value;else if(v==='b2')st.vit.b[1]=t.value;else st.vit[v]=t.value;out();}
   });
-  document.addEventListener('change',e=>{if(e.target.id==='hh'){st.h=+e.target.value;out();}if(e.target.id==='mm'){st.mi=+e.target.value;out();}});
-  const list=[];
+  document.addEventListener('change',function(e){var id=e.target.id;
+    if(id==='hh')st.h=+e.target.value;if(id==='mm')st.mi=+e.target.value;if(id==='th')st.th=+e.target.value;if(id==='tm')st.tm=+e.target.value;if(id==='nmin')st.nmin=+e.target.value;out();});
+  function syncMode(){[].forEach.call($('mode').children,function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});}
+  var list=[];
   function say(t){$('said').textContent=t;}
-  async function copy(t){try{await navigator.clipboard.writeText(t);say('コピーしました。記録のソフトや紙に写してください。');}catch(x){say('コピーできませんでした。文を長押しして選んでください。');}}
-  $('copy').addEventListener('click',()=>{const s=sentence();if(!s){say('「どうした」を選んでください。');return;}copy(s);});
-  $('add').addEventListener('click',()=>{const s=sentence();if(!s){say('「どうした」を選んでください。');return;}list.push(s);$('list').innerHTML=list.map(x=>'<li lang="ja">'+esc(x)+'</li>').join('');$('listwrap').hidden=false;say('一覧に足しました。');});
-  $('copyall').addEventListener('click',()=>copy(list.join('\n')));
-  $('clear').addEventListener('click',()=>{const w=st.who;reset();st.who=w;render();say('');window.scrollTo(0,0);});
-  reset();langs();kinds();render();
+  function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('コピーしました。記録のソフトや紙に写してください。')},function(){say('コピーできませんでした。文を長押しして選んでください。')});}
+  function need(){var s=sentence();if(!s){say('「どうした」を選んでください。');return null;}var l=lacks();if(l.length){$('out').classList.add('open');$('tog').setAttribute('aria-expanded','true');}return s;}
+  $('copy').addEventListener('click',function(){var s=need();if(s)copy(s);});
+  $('add').addEventListener('click',function(){var s=need();if(!s)return;list.push(s);$('list').innerHTML=list.map(function(x){return '<li lang="ja">'+esc(x)+'</li>'}).join('');$('listwrap').hidden=false;say('一覧に足しました。');});
+  $('copyall').addEventListener('click',function(){copy(list.join('\n\n'));});
+  $('clear').addEventListener('click',function(){var w=st.who;reset({who:w});render();say('');window.scrollTo(0,0);});
+  window.addEventListener('beforeunload',function(e){if(list.length){e.preventDefault();e.returnValue='';}});
+  reset();langs();groups();render();
 })();
 </script>
 
-<script>window.TEKO_APP={ui:{"title": {"easy": "{記録|きろく}の {文例|ぶんれい}ボード", "id": "Papan contoh kalimat catatan", "my": "မှတ်တမ်း စာကြောင်းနမူနာ ဘုတ်", "vi": "Bảng mẫu câu ghi chép"}, "howto": {"easy": "{上|うえ}から じゅんに {押|お}して えらぶと、{記録|きろく}の {日本語|にほんご}の 1{文|ぶん}が できます。えらんだ ことばの {意味|いみ}は、{母語|ぼご}で たしかめられます。", "id": "Tekan dan pilih dari atas secara berurutan, maka jadilah satu kalimat catatan dalam bahasa Jepang. Arti kata yang dipilih bisa dicek dalam bahasa ibu.", "my": "အပေါ်မှ အစဉ်လိုက် နှိပ်ရွေးပါက ဂျပန်ဘာသာ မှတ်တမ်းစာကြောင်း တစ်ကြောင်း ရပါမည်။ ရွေးထားသော စကားလုံး၏ အဓိပ္ပာယ်ကို မိခင်ဘာသာဖြင့် စစ်ဆေးနိုင်သည်။", "vi": "Nhấn chọn lần lượt từ trên xuống, bạn sẽ có một câu ghi chép bằng tiếng Nhật. Có thể xem nghĩa của từ đã chọn bằng tiếng mẹ đẻ."}, "copy": {"easy": "{文|ぶん}を コピー", "id": "Salin kalimat", "my": "စာကြောင်း ကူးယူ", "vi": "Sao chép câu"}, "add": {"easy": "いちらんに たす", "id": "Tambah ke daftar", "my": "စာရင်းထဲ ထည့်", "vi": "Thêm vào danh sách"}, "clear": {"easy": "はじめから", "id": "Mulai dari awal", "my": "အစမှ", "vi": "Làm lại từ đầu"}, "today": {"easy": "きょう {書|か}いた {文|ぶん}", "id": "Kalimat yang ditulis hari ini", "my": "ယနေ့ ရေးခဲ့သော စာကြောင်းများ", "vi": "Các câu đã viết hôm nay"}, "copyall": {"easy": "いちらんを まとめて コピー", "id": "Salin semua daftar", "my": "စာရင်းအားလုံး ကူးယူ", "vi": "Sao chép cả danh sách"}}};</script>
-<script src="/assets/teko-app.js?v=20261216" defer></script>
+<script>window.TEKO_APP={ui:{"title": {"easy": "{記録|きろく}の {文例|ぶんれい}ボード", "id": "Papan contoh kalimat catatan", "my": "မှတ်တမ်း စာကြောင်းနမူနာ ဘုတ်", "vi": "Bảng mẫu câu ghi chép"}, "howto": {"easy": "{上|うえ}から じゅんに {押|お}して えらぶと、{記録|きろく}の {日本語|にほんご}の {文|ぶん}が できます。えらんだ ことばの {意味|いみ}は、{母語|ぼご}で たしかめられます。", "id": "Tekan dan pilih dari atas secara berurutan, maka jadilah kalimat catatan dalam bahasa Jepang. Arti kata yang dipilih bisa dicek dalam bahasa ibu.", "my": "အပေါ်မှ အစဉ်လိုက် နှိပ်ရွေးပါက ဂျပန်ဘာသာ မှတ်တမ်းစာကြောင်း ရပါမည်။ ရွေးထားသော စကားလုံး၏ အဓိပ္ပာယ်ကို မိခင်ဘာသာဖြင့် စစ်ဆေးနိုင်သည်။", "vi": "Nhấn chọn lần lượt từ trên xuống, bạn sẽ có câu ghi chép bằng tiếng Nhật. Có thể xem nghĩa của từ đã chọn bằng tiếng mẹ đẻ."}, "copy": {"easy": "{文|ぶん}を コピー", "id": "Salin kalimat", "my": "စာကြောင်း ကူးယူ", "vi": "Sao chép câu"}, "add": {"easy": "いちらんに たす", "id": "Tambah ke daftar", "my": "စာရင်းထဲ ထည့်", "vi": "Thêm vào danh sách"}, "clear": {"easy": "はじめから", "id": "Mulai dari awal", "my": "အစမှ", "vi": "Làm lại từ đầu"}, "today": {"easy": "きょう {書|か}いた {文|ぶん}", "id": "Kalimat yang ditulis hari ini", "my": "ယနေ့ ရေးခဲ့သော စာကြောင်းများ", "vi": "Các câu đã viết hôm nay"}, "copyall": {"easy": "いちらんを まとめて コピー", "id": "Salin semua daftar", "my": "စာရင်းအားလုံး ကူးယူ", "vi": "Sao chép cả danh sách"}, "made": {"easy": "できた {文|ぶん}", "id": "Kalimat yang jadi", "my": "ရလာသော စာကြောင်း", "vi": "Câu đã tạo"}, "gone": {"easy": "{画面|がめん}を {閉|と}じると {消|き}えます。{閉|と}じる {前|まえ}に、{写|うつ}して ください。", "id": "Akan hilang jika layar ditutup. Salin sebelum menutup.", "my": "မျက်နှာပြင် ပိတ်လျှင် ပျောက်မည်။ မပိတ်မီ ကူးယူပါ။", "vi": "Sẽ mất khi đóng màn hình. Hãy chép lại trước khi đóng."}}};</script>
+<script src="/assets/teko-app.js?v=20261216b" defer></script>
+
 <!--teko-tail--><div class="teko-tail" style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">記録の言い方を、その施設の決まりでつくります。150,000円から（「多言語のしおり」と一緒なら100,000円）。</p><p style="margin:0"><a href="/kaigo/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">介護・福祉の現場で</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>
