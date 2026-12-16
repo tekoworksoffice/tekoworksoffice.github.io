@@ -237,9 +237,9 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
     <label class="full">相手先<input name="party" list="partyList" autocomplete="off" placeholder="例：文具のまるや"></label>
     <div class="full kchips" id="ptyChips" hidden></div>
     <div class="full" id="lblKamoku"><label>科目<select name="kamoku"></select></label><div class="kchips" id="kChips"></div></div>
-    <details class="full more" id="entMore"><summary>内容・メモ・印（なくても入れられます）</summary><div class="grid">
-    <label class="full">内容<input name="desc" autocomplete="off"></label>
-    <label class="full">メモ<textarea name="memo"></textarea></label>
+    <label class="full">内容（但し書き・品名など）<input name="desc" autocomplete="off" placeholder="例：ホームページ制作費、文具"></label>
+    <label class="full">メモ（自由に。だれと・何のため など）<textarea name="memo" rows="2" placeholder="例：A社との打ち合わせ。3人分"></textarea></label>
+    <details class="full more" id="entMore"><summary>印を付ける・よく使う記録にする</summary><div class="grid">
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="flag" style="width:auto;margin:0">税理士や税務署に確かめたい（印を付けて、一覧に出します）</label>
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="tpl" style="width:auto;margin:0">よく使う記録として残す（次から、ボタン1つで同じ内容が入ります）</label>
     </div></details>
@@ -309,7 +309,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.6.2（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.6.3（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -598,8 +598,8 @@ function openEnt(id,pre){
   sync(e.kamoku);f.kind.onchange=function(){sync(f.kamoku.value)};
   Array.prototype.forEach.call($("kindSeg").children,function(b){b.onclick=function(){f.kind.value=b.getAttribute("data-k");sync(f.kamoku.value)}});
   f.kamoku.onchange=chips;
-  $("entMore").open=!!(e.desc||e.memo||e.flag);
-  var rd=(!id&&pre&&pre._read)||{};["date","amount","party"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.oninput=function(){el.classList.remove("ocr");warn()}});
+  $("entMore").open=!!e.flag;
+  var rd=(!id&&pre&&pre._read)||{};["date","amount","party","desc"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.oninput=function(){el.classList.remove("ocr");warn()}});
   f.date.onchange=warn;
   function cchips(box,list,fmt,set){var el=$(box);el.hidden=!list.length;el.innerHTML=list.length?'<span class="note" style="align-self:center">読み取った候補：</span>'+list.map(function(v,i){return'<button type="button" data-i="'+i+'">'+esc(fmt(v))+'</button>'}).join(""):"";
     Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.onclick=function(){set(list[+b.getAttribute("data-i")]);Array.prototype.forEach.call(el.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)})}})}
@@ -609,6 +609,7 @@ function openEnt(id,pre){
   var tx=(!id&&pre&&pre._text)||"";$("rcptText").hidden=!tx;$("rcptText").open=false;$("rcptText").querySelector("pre").textContent=tx;
   function warn(){var w=[],a=Math.round(+f.amount.value)||0;
     if(entPhoto&&a>=50000)w.push("領収書としては大きな額です。写真の合計と、けたが合っているか見てください。");
+    if(f.date.value&&f.date.value>today())w.push("今日より先の日付です。読み取りの誤り（0 と 9 など）がないか見てください。");
     if(D.settings.start&&f.date.value&&f.date.value<D.settings.start)w.push("台帳を使い始める日（"+md(D.settings.start)+"）より前の日付です。");
     $("entWarn").innerHTML=(a?'<p class="note" style="margin:0">'+yen(a)+'円</p>':'')+w.map(function(x){return'<p class="warnline">'+esc(x)+'</p>'}).join("")}
   warn();
@@ -863,7 +864,7 @@ function readReceipt(file){
     var kam=party?guess("out",party):"";
     var note=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
       :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が、読み取って入れた所です。':'');
-    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||""})})
+    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||""})})
   .catch(function(){$("ocrDlg").close();window.alert("写真を開けませんでした。別の写真で試してください。")})}
 // 読み取った文字から、日付・相手先・金額・登録番号・税率を拾う（拾えない所は空けて、本人が入れる）
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
@@ -875,7 +876,7 @@ function moneyIn(line){var c=line.replace(/\s+/g,""),m,out=[],re=/(?:[¥\\YVvWwy
 function parseReceipt(text){
   var L=normT(text).split(/\n/).map(function(l){return l.trim()}).filter(Boolean),C=L.map(function(l){return l.replace(/\s+/g,"")}),all=C.join("\n"),r={miss:[]},m;
   // 日付
-  var ds=[];var re1=/(20\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((m=re1.exec(all)))ds.push([+m[1],+m[2],+m[3]]);
+  var ds=[];var re1=/(2[09]\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((m=re1.exec(all)))ds.push([+("20"+m[1].slice(2)),+m[2],+m[3]]);
   var re2=/[令念全信]和?(\d{1,2}|元)年(\d{1,2})月(\d{1,2})日/g;while((m=re2.exec(all)))ds.push([2018+(m[1]==="元"?1:+m[1]),+m[2],+m[3]]);
   var re3=/(?:^|[^\d])(\d{2})[\/.](\d{1,2})[\/.](\d{1,2})(?:[^\d]|$)/g;while((m=re3.exec(all)))ds.push([2000+(+m[1]),+m[2],+m[3]]);
   ds=ds.filter(function(d){return d[1]>=1&&d[1]<=12&&d[2]>=1&&d[2]<=31&&d[0]>=2019&&d[0]<=new Date().getFullYear()+1});
@@ -885,7 +886,7 @@ function parseReceipt(text){
   if(m){var rn=m[1].replace(/S/g,"5").replace(/[Oo]/g,"0").replace(/[Iil]/g,"1");if(/^\d{13}$/.test(rn))r.regNo="T"+rn}
   // 金額：合計の行を先に。小計・対象・税・預り・釣りの行は使わない。読み取りが崩れた時のために候補も集める
   C=C.map(function(c){return c.replace(/(\d)[。・'`’](?=\d{3}(\D|$))/g,"$1,")});
-  var KEY=[/領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計/,/合計|合言十|合.計|^計[¥\\Y円\d]/,/クレジット|電子マネー|お支払|支払金額|ご利用額/],NG=/小計|対象|消費|内税|税等|預|釣|ポイント|割引|値引|点数|個数|TEL|電話|登録/,amt=null,KR=/^.*?(領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計|合計|合言十|合.計|^計|クレジット|電子マネー|お支払|支払金額|ご利用額)/;
+  var KEY=[/領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計|^金額|^金[¥\\Y\d]|円也/,/合計|合言十|合.計|^計[¥\\Y円\d]|金額/,/クレジット|電子マネー|お支払|支払金額|ご利用額/],NG=/小計|対象|消費|内税|税等|預|釣|ポイント|割引|値引|点数|個数|TEL|電話|登録/,amt=null,KR=/^.*?(領収金額|お買上げ?金?額|お買い?上げ?計|ご請求額|総額|税込合計|^金額|^金|合計|合言十|合.計|^計|金額|クレジット|電子マネー|お支払|支払金額|ご利用額)/;
   var cand=[];function add(n){if(n&&n>0&&n<=2000000&&cand.indexOf(n)<0)cand.push(n)}
   KEY.some(function(k){for(var i=0;i<C.length;i++){if(!k.test(C[i])||NG.test(C[i].replace(k,"")))continue;
     var v=moneyIn(C[i].replace(KR,""));if(!v.length&&C[i+1]&&/^[¥\\YVvWwy]*[0-9oOilI|sS.,]+円?-?$/.test(C[i+1]))v=moneyIn(C[i+1]);
@@ -894,16 +895,24 @@ function parseReceipt(text){
   function lineAmt(re){for(var i=0;i<C.length;i++)if(re.test(C[i])){var v=moneyIn(C[i].replace(/^.*?(預り?|お預|現金|釣り?銭?|お釣)/,""));if(v.length)return v[v.length-1]}return null}
   var dep=lineAmt(/預|^現金/),chg=lineAmt(/釣/);if(dep&&chg!=null&&dep>chg){add(dep-chg);if(amt==null)amt=dep-chg}
   // ¥ や 円 の付いた額（明細の行も含む）。合計が読めない時は、いちばん大きい額を案に
-  var marked=[];C.forEach(function(c){if(/預|釣|TEL|電話|登録|〒|年.*月/.test(c))return;if(/[¥\\]|円/.test(c))moneyIn(c.replace(/^.*?(?=[¥\\]|\d+円)/,"")).forEach(function(n){if(n<=2000000)marked.push(n)})});
+  var marked=[];C.forEach(function(c){if(/預|釣|TEL|電話|登録|〒|年.*月/.test(c))return;if(/[¥\\]|円/.test(c))moneyIn(c.replace(/^.*?(?=[¥\\]|[\d,.]+円)/,"")).forEach(function(n){if(n<=2000000)marked.push(n)})});
   marked.sort(function(a,b){return b-a}).forEach(add);if(amt==null&&marked.length)amt=marked[0];
   r.cands=cand.slice(0,6);
   if(amt!=null)r.amount=amt;else r.miss.push("金額");
   // 税率
   var has10=/10[%X]|10%/.test(all),has8=/(^|[^0-9])8[%X]|軽減/.test(all);r.rate=has10&&has8?"10%と8%":has8?"8%":has10?"10%":"";
   // 相手先：上のほうの、店の名前らしい行
-  var SKIP=/領収|レシート|^様|様$|TEL|電話|〒|[都道府県].*[市区町村郡]|\d{2,}[-‐]\d|^\d|登録|No\.|レジ|年.*月|\/\d/;
-  r.parties=[];for(var i=0;i<Math.min(8,C.length);i++){var s=C[i];var jp=(s.match(/[\u3041-\u30fa\u4e00-\u9fff]/g)||[]).length;if(jp>=2&&!SKIP.test(s)&&!/[¥\\]|円|\d{3,}|合計|税|対象|小計/.test(s)){s=s.replace(/^[^\u3040-\u30fa\u30fc\u4e00-\u9fffA-Za-z0-9]+/,"").replace(/^ー+/,"").replace(/[ー\-—‐~.。・、_|:;'"’`]+$/,"").replace(/(ー{2,}|の)$/,"").slice(0,40);if(s.length>=2&&r.parties.indexOf(s)<0)r.parties.push(s);if(r.parties.length>=3)break}}
+  // 相手先：宛名（〇〇様・御中）と、この台帳の名前は除く。会社・お店らしい行を先に、なければ上のほうの名前らしい行
+  var me=vkey(D&&D.settings?D.settings.name:"");
+  var SKIP=/領収|収書|収証|レシート|様|御中|殿|TEL|電話|〒|[都道府県].*[市区町村郡]|\d{2,}[-‐]\d|^\d|登録|No\.|レジ|年.*月|\/\d|但|として|上記|内訳|[¥\\]|円|\d{3,}|合計|税|対象|小計/;
+  var CO=/株式会社|有限会社|合同会社|一般社団|社団法人|財団法人|NPO|㈱|㈲|商店|事務所|企画|店$|店[^舗員]|堂|屋$|カフェ|喫茶|食堂|薬局|書店|ストア|マート/;
+  function clean(x){return x.replace(/^[^぀-ヺー一-鿿A-Za-z0-9㈱㈲]+/,"").replace(/^ー+/,"").replace(/[ー\-—‐~.。・、_|:;'"’`]+$/,"").replace(/(ー{2,}|の)$/,"").slice(0,40)}
+  var ok=C.map(function(x,i){var jp=(x.match(/[ぁ-ヺ一-鿿]/g)||[]).length;return{i:i,s:clean(x),ok:jp>=2&&!SKIP.test(x)&&!(me&&me.length>=2&&vkey(x).indexOf(me)>=0)}}).filter(function(o){return o.ok&&o.s.length>=2});
+  var co=ok.filter(function(o){return CO.test(o.s)}),top=ok.filter(function(o){return o.i<8&&!CO.test(o.s)});
+  r.parties=[];co.concat(top).forEach(function(o){if(r.parties.length<3&&r.parties.indexOf(o.s)<0)r.parties.push(o.s)});
   r.party=r.parties[0]||"";
+  // 摘要：但し書き（「但し〇〇代として」）から
+  for(var q=0;q<C.length;q++){var mm=C[q].match(/(?:但し?|ただし)[、,:：]?(.+)/);if(mm){var dsc=mm[1].replace(/(上記|として).*$/,"").replace(/[、。.\s]+$/,"");if(dsc.length>=2){r.desc=dsc.slice(0,40);break}}}
   if(!r.party)r.miss.push("相手先");
   r.text=L.join("\n");return r}
 function savePhoto(blob,name){
