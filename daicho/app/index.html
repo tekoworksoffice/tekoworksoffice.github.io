@@ -120,6 +120,14 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 .seg button:first-child{border-left:0}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .dlg .ocr{background:#fbf5e3!important;border-color:#d9b75a!important}
+.dlg .lrow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:12px;color:var(--ink2);min-height:22px}
+.dlg .lrow .pick{font-size:12px;min-height:30px!important;padding:3px 10px!important;border-radius:999px;border-color:var(--brass);color:var(--ink);background:var(--brass-soft)}
+.dlg .lrow .pick::before{content:"☝ "}
+.dlg .lrow .pick.hot{background:var(--red);border-color:var(--red);color:#fff}
+#pickDlg{padding:0;background:#111}#pickDlg .ph{position:relative}#pickDlg img{display:block;width:100%;height:auto;touch-action:manipulation}
+#pickDlg .pbar{width:100%;box-sizing:border-box;position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+#pickDlg .pbar span{flex:1}#pickDlg .pbar button{flex:none;background:#fff;color:var(--ink);min-height:40px}
+#pickDlg .band{position:absolute;border:3px solid var(--brass2);background:rgba(201,169,97,.18);pointer-events:none}
 .dlg .miss{background:#fdf1ee!important;border-color:var(--red)!important}
 .dlg .warnline{color:#8a6414;font-size:13px;margin:4px 0 0}
 .dlg input.big{font-size:26px!important;font-family:var(--mincho);font-weight:700;padding:8px 12px;font-variant-numeric:tabular-nums}
@@ -170,7 +178,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   .acts{grid-template-columns:1fr 1fr}
   .act.main{grid-column:1/-1}
   .card{padding:16px 14px;border-radius:10px}
-  .wide{display:none}
+  .wide:not(dialog){display:none}
   .narrow{display:block}
   .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
   .filters select{flex:none;max-width:70vw}
@@ -229,16 +237,16 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
     <div class="full"><div class="seg" id="kindSeg"><button type="button" data-k="out">支払い</button><button type="button" data-k="in">入金</button><button type="button" data-k="move">移す</button><button type="button" data-k="ref">数えない</button></div>
       <p class="note" id="kindHint" style="margin:4px 0 0"></p>
       <select name="kind" hidden><option value="out">支払い（経費）</option><option value="in">入金（収入）</option><option value="move">移す（口座からカードの引き落とし など）</option><option value="ref">数えない（請求の入金など、ほかで記録したもの）</option></select></div>
-    <label class="full">金額（円）<input type="number" name="amount" class="big" min="0" step="1" inputmode="numeric" required placeholder="0"></label>
+    <div class="full"><div class="lrow"><span>金額（円）</span><button type="button" class="pick" data-pick="amount" hidden>写真で指す</button></div><input type="number" name="amount" class="big" min="0" step="1" inputmode="numeric" required placeholder="0"></div>
     <div class="full" id="entWarn" style="margin-top:-6px"></div>
     <div class="full kchips" id="amtChips" hidden></div>
-    <label>日付<input type="date" name="date" required></label>
+    <div><div class="lrow"><span>日付</span><button type="button" class="pick" data-pick="date" hidden>写真で指す</button></div><input type="date" name="date" required></div>
     <label id="lblAcct">払った所<select name="acct"></select></label>
     <label id="lblAcct2" hidden>移した先<select name="acct2"></select></label>
-    <label class="full">相手先<input name="party" list="partyList" autocomplete="off" placeholder="例：文具のまるや"></label>
+    <div class="full"><div class="lrow"><span>相手先</span><button type="button" class="pick" data-pick="party" hidden>写真で指す</button></div><input name="party" list="partyList" autocomplete="off" placeholder="例：文具のまるや"></div>
     <div class="full kchips" id="ptyChips" hidden></div>
     <div class="full" id="lblKamoku"><label>科目<select name="kamoku"></select></label><div class="kchips" id="kChips"></div></div>
-    <label class="full">内容（但し書き・品名など）<input name="desc" autocomplete="off" placeholder="例：ホームページ制作費、文具"></label>
+    <div class="full"><div class="lrow"><span>内容（但し書き・品名など）</span><button type="button" class="pick" data-pick="desc" hidden>写真で指す</button></div><input name="desc" autocomplete="off" placeholder="例：ホームページ制作費、文具"></div>
     <label class="full">メモ（自由に。だれと・何のため など）<textarea name="memo" rows="2" placeholder="例：A社との打ち合わせ。3人分"></textarea></label>
     <details class="full more" id="entMore"><summary>印を付ける・よく使う記録にする</summary><div class="grid">
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="flag" style="width:auto;margin:0">税理士や税務署に確かめたい（印を付けて、一覧に出します）</label>
@@ -306,11 +314,12 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 <input type="file" id="openFile" accept=".json,application/json" hidden>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
 <input type="file" id="galFile" accept="image/*" multiple hidden>
+<dialog class="dlg wide" id="pickDlg"><div class="pbar"><span id="pickMsg">読みたい所を押してください</span><button type="button" id="pickClose">やめる</button></div><div class="ph"><img id="pickImg" alt="領収書の写真"><div class="band" id="pickBand" hidden></div></div></dialog>
 <dialog class="dlg" id="ocrDlg"><p id="ocrMsg" style="margin:0">領収書を読み取っています</p><progress id="ocrProg" max="1"></progress><p class="note" style="margin:8px 0 0">読み取りは、この端末の中で行います。写真も金額も、外へは送りません。</p></dialog>
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.6.4（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.7（2026-12）", FORMAT="teko-daicho", DATA_VER=1, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -603,6 +612,7 @@ function openEnt(id,pre){
   f.kamoku.onchange=chips;
   $("entMore").open=!!e.flag;
   var rd=(!id&&pre&&pre._read)||{};var ms=(!id&&pre&&pre._photo&&pre._read&&pre._miss)?pre._miss:[],MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};entOcrParty=(!id&&pre&&pre._ocrParty)||"";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.hidden=!entPhoto;b.classList.toggle("hot",ms.some(function(x){return MK[x]===b.getAttribute("data-pick")}))});
   ["date","amount","party","desc"].forEach(function(k){var el=f[k];el.classList.toggle("ocr",!!rd[k]);el.classList.toggle("miss",ms.some(function(x){return MK[x]===k}));el.oninput=function(){el.classList.remove("ocr");el.classList.remove("miss");warn()}});
   f.date.onchange=warn;
   function cchips(box,list,fmt,set){var el=$(box);el.hidden=!list.length;el.innerHTML=list.length?'<span class="note" style="align-self:center">読み取った候補：</span>'+list.map(function(v,i){return'<button type="button" data-i="'+i+'">'+esc(fmt(v))+'</button>'}).join(""):"";
@@ -845,7 +855,8 @@ function startGal(){if(!D.settings.accts.length){window.alert("先に、設定�
 $("camFile").onchange=$("galFile").onchange=function(){var fs=Array.prototype.slice.call(this.files);this.value="";fs.forEach(readReceipt)};
 function ocrMsg(t,p){$("ocrMsg").textContent=t;var g=$("ocrProg");if(p==null)g.removeAttribute("value");else g.value=p}
 function loadScript(src,sri){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;if(sri){s.integrity=sri;s.crossOrigin="anonymous"}s.onload=ok;s.onerror=function(){ng(new Error("net"))};document.head.appendChild(s)})}
-var ocrP=null;
+var ocrP=null,ocrChain=Promise.resolve();
+function withOcr(fn){var p=ocrChain.then(function(){return getOcr().then(fn)});ocrChain=p.catch(function(){});return p}
 function getOcr(){if(ocrWorker)return Promise.resolve(ocrWorker);if(ocrP)return ocrP;
   return ocrP=(window.Tesseract?Promise.resolve():loadScript(OCR.lib,OCR.sri)).then(function(){
     return Tesseract.createWorker("jpn",1,{workerPath:OCR.worker,corePath:OCR.core,langPath:OCR.lang,
@@ -867,7 +878,7 @@ function forKeep(im){var big=Math.max(im.naturalWidth,im.naturalHeight),c=drawTo
 var RQ=[],rqBusy=false;
 function ocrOne(file){var shot=null;
   return loadImg(file).then(function(o){shot=o;return forKeep(o.im)}).then(function(blob){shot.blob=blob;URL.revokeObjectURL(shot.url);shot.url=URL.createObjectURL(blob);
-    return getOcr().then(function(w){return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}})})
+    return withOcr(function(w){return w.recognize(forOcr(shot.im))}).then(function(r){return parseReceipt(r.data.text)},function(){return{fail:true,miss:[]}})})
    .then(function(p){return{shot:shot,p:p}})}
 function readReceipt(file){var it={file:file};it.pr=new Promise(function(ok){it.ok=ok});RQ.push(it);pump();if(!$("entDlg").open&&!$("ocrDlg").open)showNext()}
 function pump(){if(rqBusy)return;var it=RQ.filter(function(x){return!x.started})[0];if(!it)return;it.started=true;rqBusy=true;
@@ -884,8 +895,45 @@ function openFromRead(p,shot){
     var rest=RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。「入れる」を押すと、次の領収書が出ます。':'';
     var note=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
       :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
-    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:p.miss})}
+    openEnt(null,{date:p.date||today(),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)})}
 
+// ── 写真の、指で押した所だけを読む（金額は数字だけに絞る。速く、確かに）
+var pickKey=null,PM={amount:"合計の金額の数字を押してください",date:"日付を押してください",party:"お店・会社の名前を押してください",desc:"但し書き・品名を押してください"};
+Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.onclick=function(){if(!entPhoto)return;pickKey=b.getAttribute("data-pick");$("pickMsg").textContent=PM[pickKey];$("pickBand").hidden=true;$("pickImg").src=entPhoto.url;$("pickDlg").showModal()}});
+$("pickClose").onclick=function(){$("pickDlg").close()};
+function cropGray(im,x,y,w,h,sc){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,x,y,w,h,0,0,c.width,c.height);
+  var d=g.getImageData(0,0,c.width,c.height),a=d.data,lo=255,hi=0,i,v;for(i=0;i<a.length;i+=4){v=(a[i]*299+a[i+1]*587+a[i+2]*114)/1000|0;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  var r=Math.max(1,hi-lo);for(i=0;i<a.length;i+=4){v=Math.max(0,Math.min(255,(a[i]-lo)*255/r));a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
+  var o=document.createElement("canvas");o.width=c.width+40;o.height=c.height+40;var og=o.getContext("2d");og.fillStyle="#fff";og.fillRect(0,0,o.width,o.height);og.drawImage(c,20,20);return o}
+$("pickImg").onclick=function(ev){var im=this,R=im.getBoundingClientRect(),W=im.naturalWidth,H=im.naturalHeight,fx=(ev.clientX-R.left)/R.width*W,fy=(ev.clientY-R.top)/R.height*H;
+  var bh=Math.max(40,Math.min(H*0.2,W*0.16)),wide=pickKey==="party"||pickKey==="desc",x0=wide?0:Math.max(0,fx-W*0.38),x1=wide?W:Math.min(W,fx+W*0.38),y0=Math.max(0,fy-bh/2),y1=Math.min(H,fy+bh/2);
+  var b=$("pickBand");b.hidden=false;b.style.left=(x0/W*100)+"%";b.style.width=((x1-x0)/W*100)+"%";b.style.top=(y0/H*100)+"%";b.style.height=((y1-y0)/H*100)+"%";
+  $("pickMsg").textContent="読んでいます…";var key=pickKey,sc=Math.min(3,Math.max(1,300/(y1-y0))),cv=cropGray(im,x0,y0,x1-x0,y1-y0,sc),ty=(fy-y0)*sc+20;
+  var W2={amount:"0123456789,.¥\\円-",date:"0123456789年月日/.-"}[key]||"";
+  // 1回目：押した所のまわりを読み、押した所にいちばん近い行を見つける。2回目：金額と日付は、その行だけを数字に絞って読み直す
+  var th=Math.max(24,W*0.07),ty0=Math.max(0,fy-th/2),th1=Math.min(H,fy+th/2)-ty0,thins=W2?[[0.12,0.22],[0.2,0.3],[0.38,0.38]].map(function(q){var a=Math.max(0,fx-W*q[0]),z=Math.min(W,fx+W*q[1]);return cropGray(im,a,ty0,z-a,th1,Math.min(4,Math.max(1,150/th)))}):[];
+  function okv(t){var c=normT(t).replace(/\s+/g,"");if(key==="amount")return moneyIn(c).filter(function(n){return n<=2000000&&n>=10}).length>0;return!!(parseReceipt(t).date)}
+  withOcr(function(w){var reset=function(){return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"3"})};
+    // 0回目：金額と日付は、押した所の細い帯を、数字に絞って読む（大きな字に強い）
+    // 幅を変えて3通り読み、数字のいちばん長く読めたものを使う
+    function score(t){var c=normT(t).replace(/\s+/g,"");if(!okv(t))return-1;return key==="amount"?Math.max.apply(null,moneyIn(c).map(function(n){return String(n).length})):c.replace(/\D/g,"").length}
+    var first=thins.length?w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){var out=[];return thins.reduce(function(pr,cv0){return pr.then(function(){return w.recognize(cv0).then(function(r0){out.push(r0.data.text)})})},Promise.resolve()).then(function(){var bt=null,bs=-1;out.forEach(function(t){var sc0=score(t);if(sc0>bs){bs=sc0;bt=t}});return bs>0?bt:null})}):Promise.resolve(null);
+    return first.then(function(t0){if(t0!=null)return reset().then(function(){return t0});
+    return w.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"6"}).then(function(){return w.recognize(cv,{},{text:true,blocks:true})}).then(function(r){var best=null,bd=1e9;
+      (r.data.blocks||[]).forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(l){var cy=(l.bbox.y0+l.bbox.y1)/2,dd=Math.abs(cy-ty)-(ty>=l.bbox.y0&&ty<=l.bbox.y1?1000:0);if(l.text.trim()&&dd<bd){bd=dd;best=l}})})});
+      if(!best)return reset().then(function(){return r.data.text});
+      if(!W2)return reset().then(function(){return best.text});
+      var bb=best.bbox,pad=Math.round((bb.y1-bb.y0)*0.25),lc=document.createElement("canvas");lc.width=bb.x1-bb.x0+40;lc.height=bb.y1-bb.y0+2*pad+20;var lg=lc.getContext("2d");lg.fillStyle="#fff";lg.fillRect(0,0,lc.width,lc.height);lg.drawImage(cv,bb.x0,Math.max(0,bb.y0-pad),bb.x1-bb.x0,bb.y1-bb.y0+2*pad,20,10,bb.x1-bb.x0,bb.y1-bb.y0+2*pad);
+      return w.setParameters({tessedit_char_whitelist:W2,tessedit_pageseg_mode:"7"}).then(function(){return w.recognize(lc)}).then(function(r2){return reset().then(function(){return r2.data.text+"\n"+best.text})})})},function(x){reset();throw x})})
+  .then(function(t){var f=$("entForm"),v=null,c=normT(t).replace(/\s+/g,"");
+    if(key==="amount"){var ns=moneyIn(normT(t.split("\n")[0]).replace(/\s+/g,"")).filter(function(n){return n<=2000000&&n>=10});if(!ns.length)ns=moneyIn(c).filter(function(n){return n<=2000000});if(ns.length)v=Math.max.apply(null,ns)}
+    else if(key==="date"){v=parseReceipt(t).date||null;if(!v){var dm=c.replace(/[oO]/g,"0").match(/(2[089]\d{2})\D{0,2}(\d{1,2})\D{0,2}(\d{1,2})/);if(dm&&+dm[2]>=1&&+dm[2]<=12&&+dm[3]>=1&&+dm[3]<=31)v="20"+dm[1].slice(2)+"-"+p2(+dm[2])+"-"+p2(+dm[3])}}
+    else{c=c.replace(/^(但し?書?き?|ただし)[、,:：.]?/,"").replace(/(上記|として).*$/,"").replace(/[ー\-—‐~.。・、_|:;'"’`印]+$/,"").replace(/^[^\u3040-\u30fa\u30fc\u4e00-\u9fffA-Za-z0-9㈱㈲(]+/,"").replace(/^ー+/,"");if(c.length>=2)v=c.slice(0,40)}
+    if(v==null||v===""){$("pickMsg").textContent="読めませんでした。文字の真ん中を、もう一度押してください";return}
+    f[key].value=v;f[key].classList.remove("miss");f[key].classList.add("ocr");var pb=document.querySelector('[data-pick="'+key+'"]');if(pb)pb.classList.remove("hot");
+    if(key==="party"&&!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;f.kamoku.dispatchEvent(new Event("change"))}}
+    if(f[key].oninput)f[key].oninput.call(f[key]);f[key].classList.add("ocr");$("pickDlg").close()})
+  .catch(function(){$("pickMsg").textContent="読み取りの部品が使えません。手で入れてください"})};
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 function normT(t){return String(t||"").replace(/[０-９Ａ-Ｚａ-ｚ％￥，．／：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[①-⑳]/g,function(c){return String(CIRC.indexOf(c)+1)})}
 function toNum(tok){tok=tok.replace(/[oO]/g,"0").replace(/[ilI|]/g,"1").replace(/[sS]/g,"5").replace(/-+$/,"");
@@ -926,7 +974,7 @@ function parseReceipt(text){
   var all=C.join("\n");
   // 日付：西暦・和暦・2けたの年・月日だけ。見出しのある行を先に。年の 0 が 9 に読まれる（2926）のも直す
   function dates(s){var ds=[],x;
-    var re1=/(2[09]\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((x=re1.exec(s)))ds.push([+("20"+x[1].slice(2)),+x[2],+x[3]]);
+    var re1=/(2[089]\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((x=re1.exec(s)))ds.push([+("20"+x[1].slice(2)),+x[2],+x[3]]);
     var re2=/(?:令和|令|R|r)(\d{1,2}|元)[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/g;while((x=re2.exec(s)))ds.push([2018+(x[1]==="元"?1:+x[1]),+x[2],+x[3]]);
     var re3=/(?:^|[^\d])(\d{2})[\/.](\d{1,2})[\/.](\d{1,2})(?:[^\d]|$)/g;while((x=re3.exec(s)))ds.push([2000+(+x[1]),+x[2],+x[3]]);
     var re4=/(?:^|[^\d年])(\d{1,2})月(\d{1,2})日/g;while((x=re4.exec(s)))ds.push([new Date().getFullYear(),+x[1],+x[2]]);
@@ -941,7 +989,7 @@ function parseReceipt(text){
   function after(c,re){var x=c.match(re);return x?c.slice(x.index+x[0].length):c}
   function fromLine(i,re){var v=moneyIn(after(C[i],re));if(!v.length&&C[i+1]&&/^[¥\\YVvWwy]*[0-9oOilI|sS.,]+円?[-※*]?$/.test(C[i+1]))v=moneyIn(C[i+1]);return v.length?v[v.length-1]:null}
   [RX.total1,RX.total2,RX.pay].some(function(re){for(var i=0;i<C.length;i++){if(!re.test(C[i]))continue;var km=C[i].match(re),pre=C[i].slice(0,km.index+km[0].length);if(RX.notTotal.test(pre)&&!RX.total1.test(pre))continue;
-    var v=fromLine(i,re);if(v!=null){amt=v;add(v);var cm=String(v).match(/^(\d{1,3})0(\d{3})$/);if(cm)add(+(cm[1]+cm[2]));return true}}return false});
+    var v=fromLine(i,re);if(v!=null){amt=v;r.amtSure=true;add(v);var cm=String(v).match(/^(\d{1,3})0(\d{3})$/);if(cm)add(+(cm[1]+cm[2]));return true}}return false});
   // 「金 12,345 円」「¥12,345-」の形（領収書）
   for(i=0;i<C.length;i++){var g=C[i].match(/^(?:金|¥|\\)[¥\\]?([0-9oOilI|sS,.]+)(?:円|-|※|\*|$)/);if(g){var gn=toNum(g[1]);if(gn){add(gn);if(amt==null)amt=gn}}}
   // 預り − 釣り
