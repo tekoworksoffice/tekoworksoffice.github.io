@@ -149,6 +149,19 @@
      "say": {
       "easy": "自分だけで きめないで、いわれた とおりに します。おわったら、あった ことを 記録に かきます。"
      }
+    },
+    {
+     "ja": "事業所の電話：00-0000-0000（見本のため、本当の番号ではありません）",
+     "easy": "{事業所|じぎょうしょ}の {電話|でんわ}：00-0000-0000（{見本|みほん}なので、{本当|ほんとう}の {番号|ばんごう}では ありません）",
+     "id": "Telepon kantor: 00-0000-0000 (ini contoh, bukan nomor asli)",
+     "my": "ရုံးဖုန်း: 00-0000-0000 (နမူနာဖြစ်၍ နံပါတ်အစစ် မဟုတ်ပါ)",
+     "vi": "Điện thoại văn phòng: 00-0000-0000 (đây là mẫu, không phải số thật)",
+     "say": {
+      "easy": "じぎょうしょの でんわ。ぜろ ぜろ、ぜろ ぜろ ぜろ ぜろ、ぜろ ぜろ ぜろ ぜろ。みほんなので、ほんとうの ばんごうでは ありません。",
+      "id": "Telepon kantor: nol nol, nol nol nol nol, nol nol nol nol. Ini contoh, bukan nomor asli.",
+      "my": "ရုံးဖုန်း။ သုည သုည၊ သုည သုည သုည သုည၊ သုည သုည သုည သုည။ နမူနာဖြစ်၍ နံပါတ်အစစ် မဟုတ်ပါ။",
+      "vi": "Điện thoại văn phòng: không không, không không không không, không không không không. Đây là mẫu, không phải số thật."
+     }
     }
    ]
   },
@@ -295,6 +308,74 @@
      "say": {
       "easy": "きょうは これで おわります。また 来週 きます。"
      }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": {
+    "ja": "119番に電話したときに、言うことば",
+    "easy": "119{番|ばん}に {電話|でんわ}した ときに、{言|い}う ことば",
+    "id": "Kalimat saat menelepon 119",
+    "my": "၁၁၉ ကို ဖုန်းဆက်သည့်အခါ ပြောရမည့်စကား",
+    "vi": "Những câu nói khi gọi 119"
+   },
+   "speak": true,
+   "items": [
+    {
+     "ja": "救急です。",
+     "easy": "{救急|きゅうきゅう}です。",
+     "id": "Ini darurat, saya butuh ambulans.",
+     "my": "အရေးပေါ်ပါ။ လူနာတင်ကား လိုပါသည်။",
+     "vi": "Tôi cần cấp cứu (xe cứu thương).",
+     "say": {
+      "easy": "きゅうきゅうです。"
+     }
+    },
+    {
+     "ja": "住所は、＿＿＿です。",
+     "easy": "{住所|じゅうしょ}は、＿＿＿です。",
+     "id": "Alamatnya ＿＿＿.",
+     "my": "လိပ်စာက ＿＿＿ ဖြစ်ပါသည်။",
+     "vi": "Địa chỉ là ＿＿＿.",
+     "fill": "addr",
+     "say": {
+      "easy": "じゅうしょは、",
+      "vi": "Địa chỉ là",
+      "id": "Alamatnya",
+      "my": "လိပ်စာက"
+     }
+    },
+    {
+     "ja": "人が倒れています。",
+     "easy": "{人|ひと}が {倒|たお}れて います。",
+     "id": "Ada orang yang jatuh dan tergeletak.",
+     "my": "လူတစ်ယောက် လဲကျနေပါသည်။",
+     "vi": "Có người bị ngã gục."
+    },
+    {
+     "ja": "呼んでも、答えません。",
+     "easy": "{呼|よ}んでも、{答|こた}えません。",
+     "id": "Dipanggil tetapi tidak menjawab.",
+     "my": "ခေါ်သော်လည်း မထူးပါ။",
+     "vi": "Gọi mà người đó không trả lời."
+    },
+    {
+     "ja": "血がたくさん出ています。",
+     "easy": "{血|ち}が たくさん {出|で}て います。",
+     "id": "Banyak darah yang keluar.",
+     "my": "သွေး အများကြီး ထွက်နေပါသည်။",
+     "vi": "Đang chảy rất nhiều máu.",
+     "say": {
+      "easy": "ちが たくさん でて います。"
+     }
+    },
+    {
+     "ja": "日本語がよくわかりません。通訳をお願いします。",
+     "easy": "{日本語|にほんご}が よく わかりません。{通訳|つうやく}を おねがいします。",
+     "id": "Saya kurang paham bahasa Jepang. Tolong sambungkan dengan penerjemah.",
+     "my": "ဂျပန်စကား သိပ်နားမလည်ပါ။ စကားပြန်နှင့် ဆက်ပေးပါ။",
+     "vi": "Tôi không hiểu rõ tiếng Nhật. Xin hãy giúp tôi có phiên dịch."
     }
    ]
   }

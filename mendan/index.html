@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tag{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--soft)}
 h1{font-size:1.9rem;line-height:1.5;margin-top:8px}
 .lead{color:var(--soft);margin-top:8px}
-.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:12px 0;margin-top:24px;z-index:2}
+.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 0;margin-top:16px;z-index:2}
 .langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .langs::-webkit-scrollbar{display:none}
 .langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
@@ -79,8 +79,10 @@ textarea{min-height:6em;resize:vertical}
 .acts button:hover{background:var(--ink);color:#fff}
 #said{font-size:.85rem;color:var(--soft);align-self:center}
 footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
-@media print{.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
+@media print{.play,.free,.t-how,.top,.bar,.qs,.lead,h1,main>h2,.staff>.wrap>*:not(#out),.acts,footer{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
 .t-how{margin:10px 0 0;line-height:1.9}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.bar .langs{flex:1 1 0;min-width:0}.t-furi{flex:none;white-space:nowrap;font-size:.85rem;color:var(--soft)}.bar .count{flex-basis:100%;margin-top:2px}.q .play{float:right;margin:0 0 6px 10px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid #AEB5B0;background:#fff;cursor:pointer;font-size:.85rem}.free{margin:20px 0 0}.free label{display:block;font-weight:700;line-height:1.9}.free textarea{width:100%;min-height:96px;margin-top:8px;padding:10px;border:1px solid #AEB5B0;border-radius:8px;font:inherit;line-height:1.8}.rule{font-size:.85rem;line-height:1.9;color:var(--soft);margin:0 0 12px}.yes{font-weight:700}#say{font-size:.82rem;color:var(--warn);min-height:1.2em;margin:4px 0 0}
+
 </style>
 </head>
 <body>
@@ -93,10 +95,10 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
   <p class="lead">定期の面談で使う見本です。質問を本人の言葉で見せ、答えを選んでもらうと、日本語の記録にまとまります。</p>
 </div>
 
+<div class="wrap"><p class="t-how" data-ui="howto"></p><p class="t-how yes" data-ui="yes"></p></div>
 <div class="bar"><div class="wrap">
   <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
-  <p class="t-how" data-ui="howto"></p>
-  <p class="count" id="count" role="status"></p>
+  <p class="count" id="count" role="status"></p><p id="say" role="status"></p>
 </div></div>
 
 <main class="wrap">
@@ -104,13 +106,14 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
   <ol class="qs" id="q-work"></ol>
   <h2 id="h-life"></h2>
   <ol class="qs" id="q-life"></ol>
+  <div class="free"><label for="f-free" data-ui="free" id="l-free"></label><textarea id="f-free"></textarea></div>
 </main>
 
 
 <section class="staff" aria-label="面談する人が使うところ">
   <div class="wrap">
     <h2>記録をまとめる</h2>
-    <p class="who">ここから下は、面談をする人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p>
+    <p class="who">ここから下は、面談をする人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p><p class="rule">どの問いも、「はい」が困っていることを表します（本人が「はい」と答えがちなため、向きをそろえました）。<br>本人の上司の前では、言いにくいことがあります。だれが面談するかは、事業所で決めてください。<br>1号特定技能の定期面談は、3か月に1回以上、本人と、監督する立場の人（上司など）とに、別々に行います（<a href="https://www.moj.go.jp/isa/content/001436662.pdf" rel="noopener">出入国在留管理庁の運用要領、令和7年4月改正</a>）。制度は改正が続くので、最新の運用要領で確かめてください。</p><p class="rule" id="online" hidden>オンラインで行う時は、本人の同意が要ります。録画を保存し、地方出入国在留管理局から求められたら見せられるようにします。初回、面談する人が替わった時、問題が疑われる時は、対面が望ましいとされています。</p>
     <div class="fields">
       <label>面談の日<input type="date" id="f-date"></label>
       <label>本人の名前<input type="text" id="f-name" autocomplete="off"></label>
@@ -136,15 +139,15 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
             life:{ja:'くらしのこと',easy:'くらしのこと',vi:'Về cuộc sống',id:'Tentang kehidupan',ne:'जीवनको बारेमा',en:'About your daily life'}};
   /* bad: 確認が必要になる答え（0=はい, 1=いいえ）。kind: 確認の種類 */
   var Q=[
-   {g:'work',bad:1,kind:'work',short:'契約どおりの仕事をしている',ja:'契約で決めたとおりの仕事をしていますか。',easy:'{契約|けいやく}で {決|き}めた {仕事|しごと}を していますか。',vi:'Bạn có đang làm đúng công việc đã ghi trong hợp đồng không?',id:'Apakah Anda mengerjakan pekerjaan sesuai dengan kontrak?',ne:'के तपाईं सम्झौतामा तोकिएको काम नै गरिरहनुभएको छ?',en:'Are you doing the work that was agreed in your contract?'},
-   {g:'work',bad:1,kind:'labor',short:'給料を決められた日に全額受け取っている',ja:'給料は、決められた日に、全額を受け取っていますか。',easy:'{給料|きゅうりょう}は、{決|き}まった {日|ひ}に、{全部|ぜんぶ} もらっていますか。',vi:'Bạn có nhận đủ lương vào đúng ngày quy định không?',id:'Apakah Anda menerima gaji secara penuh pada tanggal yang ditentukan?',ne:'के तपाईंले तोकिएको दिनमा पूरा तलब पाउनुभएको छ?',en:'Do you receive your full pay on the set day?'},
+   {g:'work',bad:0,kind:'work',short:'契約で決めた仕事と違う仕事をしている',ja:'契約で決めた仕事と、ちがう仕事をしていますか。',easy:'{契約|けいやく}で {決|き}めた {仕事|しごと}と、ちがう {仕事|しごと}を していますか。',vi:'Bạn có đang làm công việc khác với công việc đã ghi trong hợp đồng không?',id:'Apakah Anda mengerjakan pekerjaan yang berbeda dari yang tertulis di kontrak?',ne:'के तपाईं सम्झौतामा तोकिएको भन्दा फरक काम गरिरहनुभएको छ?',en:'Are you doing work that is different from what was agreed in your contract?'},
+   {g:'work',bad:0,kind:'labor',short:'給料が決められた日に出ない、または少ないことがある',ja:'給料が、決められた日に出ない、または決めた額より少ないことがありますか。',easy:'{給料|きゅうりょう}が、{決|き}まった {日|ひ}に {出|で}ない、または {少|すく}ない ことが ありますか。',vi:'Có khi nào lương không được trả đúng ngày, hoặc ít hơn số tiền đã thỏa thuận không?',id:'Apakah pernah gaji tidak dibayar pada tanggal yang ditentukan, atau kurang dari jumlah yang disepakati?',ne:'के कहिल्यै तलब तोकिएको दिनमा नआएको, वा तोकिएको भन्दा कम आएको छ?',en:'Has your pay ever been late, or less than the agreed amount?'},
    {g:'work',bad:0,kind:'labor',short:'働く時間が長すぎてつらい',ja:'働く時間が長すぎて、つらいと感じることがありますか。',easy:'はたらく {時間|じかん}が {長|なが}すぎて、つらいことが ありますか。',vi:'Bạn có thấy mệt mỏi vì thời gian làm việc quá dài không?',id:'Apakah Anda merasa berat karena jam kerja terlalu panjang?',ne:'के काम गर्ने समय धेरै लामो भएर गाह्रो महसुस हुन्छ?',en:'Do you ever find your working hours too long to cope with?'},
-   {g:'work',bad:1,kind:'labor',short:'休みや有給休暇がとれている',ja:'休みの日や有給休暇は、とれていますか。',easy:'{休|やす}みの {日|ひ}や {有給休暇|ゆうきゅうきゅうか}は、とれていますか。',vi:'Bạn có được nghỉ vào ngày nghỉ và nghỉ phép có lương không?',id:'Apakah Anda bisa mengambil hari libur dan cuti berbayar?',ne:'के तपाईंले बिदाको दिन र तलबी बिदा लिन पाउनुभएको छ?',en:'Are you able to take your days off and paid leave?'},
+   {g:'work',bad:0,kind:'labor',short:'休みや有給休暇がとれないことがある',ja:'休みの日や有給休暇を、とれないことがありますか。',easy:'{休|やす}みの {日|ひ}や {有給休暇|ゆうきゅうきゅうか}を、とれない ことが ありますか。',vi:'Có khi nào bạn không được nghỉ vào ngày nghỉ, hoặc không được nghỉ phép có lương không?',id:'Apakah pernah Anda tidak bisa mengambil hari libur atau cuti berbayar?',ne:'के कहिल्यै बिदाको दिन वा तलबी बिदा लिन नपाएको छ?',en:'Are there times when you cannot take your days off or paid leave?'},
    {g:'work',bad:0,kind:'safe',short:'仕事中にけがをした、または危ないと感じた',ja:'仕事中に、けがをしたり、危ないと感じたりしたことがありますか。',easy:'{仕事|しごと}の とき、けがを したり、あぶないと {思|おも}ったり しましたか。',vi:'Trong khi làm việc, bạn có bị thương hoặc cảm thấy nguy hiểm không?',id:'Saat bekerja, apakah Anda pernah terluka atau merasa dalam bahaya?',ne:'काम गर्दा चोट लागेको वा खतरा महसुस भएको छ?',en:'Have you been injured or felt unsafe while working?'},
    {g:'work',bad:0,kind:'talk',short:'職場でいやなことを言われる、またはされる',ja:'職場で、いやなことを言われたり、されたりしていますか。',easy:'{職場|しょくば}で、いやなことを {言|い}われたり、されたり していますか。',vi:'Ở nơi làm việc, bạn có bị nói hoặc bị đối xử theo cách khiến bạn khó chịu không?',id:'Di tempat kerja, apakah ada yang berkata atau berbuat hal yang tidak menyenangkan kepada Anda?',ne:'कार्यस्थलमा तपाईंलाई नराम्रो कुरा भनिएको वा नराम्रो व्यवहार गरिएको छ?',en:'Is anyone at work saying or doing things that upset you?'},
-   {g:'life',bad:1,kind:'talk',short:'体と心の調子がよい',ja:'体と心の調子は、よいですか。',easy:'{体|からだ}と {心|こころ}の {調子|ちょうし}は、いいですか。',vi:'Sức khỏe thể chất và tinh thần của bạn có tốt không?',id:'Apakah kondisi badan dan perasaan Anda baik?',ne:'के तपाईंको शारीरिक र मानसिक अवस्था ठीक छ?',en:'Are you feeling well, in body and mind?'},
+   {g:'life',bad:0,kind:'talk',short:'体や心の調子がよくないことがある',ja:'体や心の調子が、よくないことがありますか。',easy:'{体|からだ}や {心|こころ}の {調子|ちょうし}が、よくない ことが ありますか。',vi:'Có khi nào bạn thấy không khỏe về thể chất hoặc tinh thần không?',id:'Apakah ada saat kondisi badan atau perasaan Anda tidak baik?',ne:'के कहिल्यै तपाईंको शारीरिक वा मानसिक अवस्था ठीक नभएको छ?',en:'Are there times when you do not feel well, in body or mind?'},
    {g:'life',bad:0,kind:'talk',short:'住まいやふだんの生活で困っている',ja:'住んでいるところや、ふだんの生活で、困っていることがありますか。',easy:'{住|す}んでいる ところや、{毎日|まいにち}の {生活|せいかつ}で、{困|こま}っていることが ありますか。',vi:'Bạn có gặp khó khăn gì về chỗ ở hoặc trong sinh hoạt hằng ngày không?',id:'Apakah Anda mengalami kesulitan dengan tempat tinggal atau kehidupan sehari-hari?',ne:'बसोबास वा दैनिक जीवनमा कुनै समस्या छ?',en:'Are you having any trouble with your housing or daily life?'},
-   {g:'life',bad:1,kind:'card',short:'パスポートと在留カードを自分で持っている',ja:'パスポートと在留カードは、自分で持っていますか。',easy:'パスポートと {在留|ざいりゅう}カードは、{自分|じぶん}で {持|も}っていますか。',vi:'Bạn có tự giữ hộ chiếu và thẻ cư trú của mình không?',id:'Apakah paspor dan kartu izin tinggal Anda pegang sendiri?',ne:'के तपाईंको राहदानी र रेसिडेन्स कार्ड तपाईं आफैंसँग छ?',en:'Do you keep your own passport and residence card?'},
+   {g:'life',bad:0,kind:'card',short:'パスポートや在留カードを、ほかの人が持っている',ja:'パスポートや在留カードを、自分ではなく、ほかの人が持っていますか。',easy:'パスポートや {在留|ざいりゅう}カードを、{自分|じぶん}ではなく、ほかの {人|ひと}が {持|も}っていますか。',vi:'Hộ chiếu hoặc thẻ cư trú của bạn có đang do người khác giữ, không phải bạn không?',id:'Apakah paspor atau kartu izin tinggal Anda dipegang oleh orang lain, bukan Anda sendiri?',ne:'के तपाईंको राहदानी वा रेसिडेन्स कार्ड तपाईंसँग नभई अरू कसैसँग छ?',en:'Is your passport or residence card kept by someone else, not by you?'},
    {g:'life',bad:0,kind:'talk',short:'ほかに相談したいことがある',ja:'ほかに、相談したいことがありますか。',easy:'ほかに、{相談|そうだん}したいことが ありますか。',vi:'Bạn còn điều gì khác muốn trao đổi không?',id:'Apakah ada hal lain yang ingin Anda bicarakan?',ne:'अरू कुनै सल्लाह गर्न चाहनुभएको कुरा छ?',en:'Is there anything else you would like to talk about?'}
   ];
   var NOTE={
@@ -162,7 +165,7 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
     ['work','life'].forEach(function(g){
       var h=$('h-'+g); h.lang=code; h.innerHTML=show(HEAD[g]);
       $('q-'+g).innerHTML=Q.map(function(q,i){ if(q.g!==g) return '';
-        return '<li class="q"><div class="main" lang="'+code+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>')+
+        return '<li class="q"><button type="button" class="play" data-play="'+i+'" lang="'+code+'">▶ '+esc((window.TEKO_T&&TEKO_T('listen'))||'聴く')+'</button><div class="main" lang="'+code+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>')+
           '<div class="ans" role="group" aria-label="答え">'+OPT[lang].map(function(o,k){
             return '<button type="button" data-q="'+i+'" data-a="'+k+'" aria-pressed="'+(ans[i]===k)+'" lang="'+code+'">'+esc(o)+(lang==='easy'?'':'<small lang="ja">'+OPTJA[k]+'</small>')+'</button>';}).join('')+'</div></li>';
       }).join('');
@@ -188,21 +191,29 @@ footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
     else if(!blank.length) html+='<p class="ok">確認が必要な答えは、ありませんでした。</p>';
     if(blank.length) html+='<p class="ok">答えていない質問が '+blank.length+' 件あります。</p>';
     if(memo) html+='<p class="memo-out"><b>聞き取ったこと</b>\n'+esc(memo)+'</p>';
+    var free=$('f-free').value.trim();if(free) html+='<p class="memo-out"><b>本人が書いたこと（書いたままの言葉。訳は面談する人が確かめる）</b>\n'+esc(free)+'</p>';
     html+='<div class="acts"><button type="button" id="print">印刷する</button><button type="button" id="copy">文としてコピーする</button><span id="said" role="status"></span></div>';
     var text='面談のきろく\n'+meta.map(function(m){return m[0]+'：'+m[1]}).join('\n')+'\n\n'+rows.map(function(r,i){return (i+1)+'. '+r.q.ja+' → '+r.text+(r.flag?'（要確認）':'')}).join('\n')+
-      (flags.length?'\n\n確認が必要な項目\n'+flags.map(function(r){return '・'+r.q.short+'：'+r.text}).join('\n'):'')+(memo?'\n\n聞き取ったこと\n'+memo:'');
+      (flags.length?'\n\n確認が必要な項目\n'+flags.map(function(r){return '・'+r.q.short+'：'+r.text}).join('\n'):'')+(memo?'\n\n聞き取ったこと\n'+memo:'')+($('f-free').value.trim()?'\n\n本人が書いたこと（書いたままの言葉。訳は面談する人が確かめる）\n'+$('f-free').value.trim():'');
     return {html:html,text:text};
   }
   $('make').addEventListener('click',function(){var o=build(),out=$('out');out.innerHTML=o.html;out.style.display='block';out.focus();out.scrollIntoView({behavior:'smooth',block:'start'});
     $('print').onclick=function(){window.print()};
     $('copy').onclick=function(){var s=$('said');(navigator.clipboard?navigator.clipboard.writeText(o.text):Promise.reject()).then(function(){s.textContent='コピーしました'},function(){s.textContent='コピーできませんでした。印刷をお使いください'})};});
+  var BCP={easy:'ja-JP',vi:'vi-VN',id:'id-ID',ne:'ne-NP',en:'en-US',my:'my-MM'};
+  document.querySelector('main').addEventListener('click',function(e){var b=e.target.closest('.play');if(!b)return;var q=Q[+b.dataset.play];var say=$('say');say.textContent='';
+    if(!('speechSynthesis' in window)){say.textContent='この端末では、声を出せません。';return;}
+    speechSynthesis.cancel();var t=lang==='easy'?q.ja:q[lang];var u=new SpeechSynthesisUtterance(t);u.lang=BCP[lang];u.rate=.9;
+    var vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(function(v){return v.lang&&v.lang.slice(0,2)===BCP[lang].slice(0,2)})){say.textContent='この端末には、この言葉の声が入っていないようです。';return;}
+    u.onerror=function(){say.textContent='この端末には、この言葉の声が入っていないようです。'};speechSynthesis.speak(u);});
+  $('f-how').addEventListener('change',function(){$('online').hidden=this.value!=='オンライン';});
   render();
 })();
 </script>
 
 
-<script>window.TEKO_APP={ui:{"title": {"easy": "{面談|めんだん}の きろく", "vi": "Ghi chép buổi trao đổi", "id": "Catatan wawancara", "ne": "अन्तर्वार्ताको अभिलेख", "en": "Interview record"}, "howto": {"easy": "しつもんを {読|よ}んで、こたえを えらんで ください。わからない ときは、「わからない」を えらんで ください。こたえは、{面談|めんだん}を する {人|ひと}と いっしょに {見|み}ます。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Hãy đọc câu hỏi và chọn câu trả lời. Nếu không rõ, hãy chọn \"Không rõ\". Bạn sẽ xem câu trả lời cùng với người phỏng vấn. Màn hình này không gửi đi đâu cả.", "id": "Bacalah pertanyaan dan pilih jawaban. Jika tidak tahu, pilih \"Tidak tahu\". Jawaban dilihat bersama orang yang mewawancarai Anda. Layar ini tidak mengirim apa pun.", "ne": "प्रश्न पढ्नुहोस् र उत्तर छान्नुहोस्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। उत्तर अन्तर्वार्ता लिने व्यक्तिसँगै हेरिन्छ। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "Read each question and choose an answer. If you are not sure, choose \"Not sure\". You will look at the answers together with the interviewer. This screen does not send anything anywhere.", "my": "မေးခွန်းကို ဖတ်ပြီး အဖြေကို ရွေးပါ။ မသိလျှင် \"မသိ\" ကို ရွေးပါ။ အဖြေများကို တွေ့ဆုံမေးမြန်းသူနှင့် အတူ ကြည့်ပါမည်။ ဤမျက်နှာပြင်သည် မည်သည့်နေရာသို့မျှ မပို့ပါ။"}, "staffonly": {"vi": "Phần bên dưới do người phỏng vấn sử dụng.", "id": "Bagian di bawah ini dipakai oleh pewawancara.", "ne": "तलको भाग अन्तर्वार्ता लिने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the interviewer.", "my": "အောက်ပါအပိုင်းကို တွေ့ဆုံမေးမြန်းသူက အသုံးပြုသည်။"}, "note": false}};</script>
-<script src="/assets/teko-app.js?v=20261216" defer></script>
+<script>window.TEKO_APP={ui:{"title": {"easy": "{面談|めんだん}の きろく", "vi": "Ghi chép buổi trao đổi", "id": "Catatan wawancara", "ne": "अन्तर्वार्ताको अभिलेख", "en": "Interview record"}, "howto": {"easy": "しつもんを {読|よ}んで、こたえを えらんで ください。わからない ときは、「わからない」を えらんで ください。こたえは、{面談|めんだん}を する {人|ひと}と いっしょに {見|み}ます。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Hãy đọc câu hỏi và chọn câu trả lời. Nếu không rõ, hãy chọn \"Không rõ\". Bạn sẽ xem câu trả lời cùng với người phỏng vấn. Màn hình này không gửi đi đâu cả.", "id": "Bacalah pertanyaan dan pilih jawaban. Jika tidak tahu, pilih \"Tidak tahu\". Jawaban dilihat bersama orang yang mewawancarai Anda. Layar ini tidak mengirim apa pun.", "ne": "प्रश्न पढ्नुहोस् र उत्तर छान्नुहोस्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। उत्तर अन्तर्वार्ता लिने व्यक्तिसँगै हेरिन्छ। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "Read each question and choose an answer. If you are not sure, choose \"Not sure\". You will look at the answers together with the interviewer. This screen does not send anything anywhere.", "my": "မေးခွန်းကို ဖတ်ပြီး အဖြေကို ရွေးပါ။ မသိလျှင် \"မသိ\" ကို ရွေးပါ။ အဖြေများကို တွေ့ဆုံမေးမြန်းသူနှင့် အတူ ကြည့်ပါမည်။ ဤမျက်နှာပြင်သည် မည်သည့်နေရာသို့မျှ မပို့ပါ။"}, "staffonly": {"vi": "Phần bên dưới do người phỏng vấn sử dụng.", "id": "Bagian di bawah ini dipakai oleh pewawancara.", "ne": "तलको भाग अन्तर्वार्ता लिने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the interviewer.", "my": "အောက်ပါအပိုင်းကို တွေ့ဆုံမေးမြန်းသူက အသုံးပြုသည်။"}, "note": false, "free": {"easy": "ほかに {伝|つた}えたい ことが あれば、{書|か}いて ください。{母語|ぼご}で {書|か}いて かまいません。", "vi": "Nếu có điều gì khác muốn nói, hãy viết vào đây. Bạn có thể viết bằng tiếng mẹ đẻ.", "id": "Jika ada hal lain yang ingin disampaikan, tulislah di sini. Boleh ditulis dalam bahasa ibu.", "ne": "अरू केही भन्न चाहनुहुन्छ भने यहाँ लेख्नुहोस्। आफ्नै मातृभाषामा लेख्न सक्नुहुन्छ।", "en": "If there is anything else you want to tell us, write it here. You can write in your own language."}, "listen": {"easy": "{聴|き}く", "vi": "Nghe", "id": "Dengar", "ne": "सुन्नुहोस्", "en": "Listen"}, "yes": {"easy": "「はい」は、{困|こま}って いる、と いう {意味|いみ}です。", "vi": "Trả lời \"Có\" nghĩa là bạn đang gặp khó khăn.", "id": "Jawaban \"Ya\" berarti Anda sedang mengalami kesulitan.", "ne": "\"हो\" भन्नाले तपाईंलाई समस्या छ भन्ने बुझिन्छ।", "en": "Answering \"Yes\" means you are having a problem."}}};</script>
+<script src="/assets/teko-app.js?v=20261216b" defer></script>
 <!--teko-tail--><div style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">このような道具を、その職場や園の内容に合わせてつくります。</p><p style="margin:0"><a href="/ryokin/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">料金の目安</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
 </body>
 </html>
