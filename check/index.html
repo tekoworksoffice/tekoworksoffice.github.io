@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伝わり度チェック（無料・登録なし）｜説明が伝わったかを、母語の数問で確かめる｜てこ</title>
+<meta name="description" content="職場の説明が、本人に伝わったか。しおりの内容から6問、本人がやさしい日本語・ベトナム語・インドネシア語・ネパール語・英語で答えると、どこでつまずいたかが日本語の記録に残ります。無料、登録なし、入力は端末の中だけ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="てこ">
+<meta property="og:title" content="伝わり度チェック（無料・登録なし）｜てこ">
+<meta property="og:description" content="職場の説明が、本人に伝わったか。しおりの内容から6問、本人が母語かやさしい日本語で答えると、どこでつまずいたかが日本語の記録に残ります。">
+<meta property="og:url" content="https://teko-works.jp/check/">
+<meta property="og:image" content="https://teko-works.jp/assets/og/top.png?v=20261205r">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://teko-works.jp/check/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#fff;--ink:#23302B;--soft:#66706B;--line:#E4E7E3;--tint:#F4F5F2;--brass:#A9823F;--paper:#F4F1EA;--warn:#A2402A;--good:#2F6B4F;--mincho:"Zen Old Mincho","Hiragino Mincho ProN",serif;--gothic:"BIZ UDPGothic","Hiragino Sans","Noto Sans",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);line-height:1.9;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1,h2{font-family:var(--mincho);font-weight:700;letter-spacing:.04em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+a{color:var(--ink);text-underline-offset:.3em}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.top img{height:48px;display:block;margin-left:-8px}
+.tag{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--soft)}
+h1{font-size:1.9rem;line-height:1.5;margin-top:8px}
+.lead{margin-top:12px}
+.steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--mincho);font-weight:700;font-size:1.2rem;color:var(--brass);line-height:1.6}
+.fuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:8px;margin-top:20px}
+.fuda div{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:.88rem;line-height:1.7}
+.fuda dt{font-weight:700}
+.honin{margin-top:48px;border-top:1px solid var(--ink)}
+.honin h2.ttl{font-size:1.5rem;margin-top:24px}
+.honin h2.ttl[lang]:not([lang=ja]){font-family:var(--gothic);letter-spacing:0}
+.t-how{margin:10px 0 0;line-height:1.9}
+.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 0;margin-top:16px;z-index:2}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.langs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 0;min-width:0}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint);cursor:pointer;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.t-furi{flex:none;white-space:nowrap;font-size:.85rem;color:var(--soft)}
+.count{flex-basis:100%;font-size:.85rem;color:var(--soft);margin-top:2px}
+#say{font-size:.82rem;color:var(--warn);min-height:1.2em;margin:0}
+main h2{font-size:1.2rem;margin:32px 0 14px}
+main h2[lang]:not([lang=ja]){font-family:var(--gothic);letter-spacing:0}
+.qs{list-style:none;padding:0;display:grid;gap:12px;counter-reset:q}
+.q{background:var(--tint);border-radius:10px;padding:16px;counter-increment:q}
+.q .main{font-size:1.15rem;line-height:1.9;font-weight:700}
+.q .main::before{content:counter(q) ". "}
+.q .main[lang=ja]{line-height:2.4}
+.q .ja{font-size:.85rem;color:var(--soft);margin-top:4px}
+rt{font-size:.5em;font-weight:400}
+.play{float:right;margin:0 0 6px 10px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid #AEB5B0;background:#fff;cursor:pointer;font-size:.85rem}
+.ans{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;clear:both}
+@media(min-width:560px){.ans{grid-template-columns:1fr 1fr}}
+.ans button{min-height:52px;border:1px solid #AEB5B0;border-radius:8px;background:var(--ground);cursor:pointer;line-height:1.5;padding:8px 12px;text-align:left}
+.ans button[lang=ja]{line-height:2.1}
+.ans button small{display:block;font-size:.72rem;color:var(--soft);line-height:1.5}
+.ans button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ans button[aria-pressed="true"] small{color:#C9CFCA}
+.ans button:disabled{cursor:default}
+.ans button:disabled:not([aria-pressed="true"]){opacity:.55}
+.res{margin-top:12px;font-weight:700}
+.res.ok{color:var(--good)}
+.res.ng{color:var(--warn)}
+.again{margin-top:12px;padding:12px 14px;border-left:3px solid var(--brass);background:var(--ground);border-radius:0 8px 8px 0}
+.again .p{font-size:.9rem}
+.again blockquote{margin:8px 0 0;font-weight:700;line-height:2.1}
+.again .ja{font-weight:400}
+.again a{font-size:.85rem}
+.t2{margin-top:10px;font-size:.85rem;color:var(--soft)}
+.free textarea{width:100%;min-height:110px;margin-top:12px;padding:10px;border:1px solid #AEB5B0;border-radius:8px;line-height:1.8;background:#fff}
+.free .hint{font-size:.85rem;color:var(--soft);margin-top:4px}
+.go{margin-top:24px;padding:14px 32px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;min-height:52px}
+.go:hover{background:var(--brass)}
+#need{color:var(--warn);margin-top:8px;min-height:1.2em}
+#done{margin-top:16px;padding:14px 16px;background:var(--paper);border-radius:8px;font-weight:700}
+.staff{background:var(--paper);margin-top:56px;padding:8px 0 48px}
+.staff h2{font-size:1.3rem;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--ink)}
+.staff .who{color:var(--soft);font-size:.9rem;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:12px}
+label{display:block;font-size:.85rem;font-weight:700}
+.fields input,.judge select{width:100%;margin-top:4px;background:var(--ground);border:1px solid #AEB5B0;border-radius:6px;padding:10px 12px;line-height:1.6;font-weight:400}
+.judge{margin-top:20px;background:var(--ground);border-radius:10px;padding:16px}
+.judge .k{font-size:.9rem;margin-top:6px}
+.judge .said{white-space:pre-wrap;margin-top:6px;padding:8px 10px;background:var(--tint);border-radius:6px;min-height:2.4em;font-size:.95rem}
+#out{margin-top:32px;background:var(--ground);border-radius:10px;padding:24px 20px;display:none}
+#out h3{font-family:var(--mincho);font-size:1.2rem;margin-bottom:8px}
+#out .meta{color:var(--soft);font-size:.9rem;margin-bottom:12px}
+#out .sum{font-size:1rem;margin-bottom:16px}
+#out .sum b{font-size:1.3rem}
+#out .rows{list-style:none;padding:0;font-size:.92rem}#out .rows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:10px 2px}#out .rows .qq{grid-column:1}#out .rows .aa{grid-column:1;color:var(--soft);font-size:.88rem}#out .rows .r{grid-column:2;grid-row:1/3;align-self:center;white-space:nowrap}#out .rows li.flag .r{color:var(--warn)}#out .rows li.re .r{color:var(--brass)}
+#out .checks{margin-top:20px;padding:16px;border:1px solid var(--warn);border-radius:8px}
+#out .checks h4{margin:0 0 8px;color:var(--warn);font-size:.95rem}
+#out .checks ul{margin:0;padding-left:1.2em;font-size:.92rem}
+#out .checks li+li{margin-top:8px}
+#out .ok{margin-top:20px;color:var(--soft);font-size:.92rem}
+#out .memo-out{margin-top:16px;font-size:.92rem;white-space:pre-wrap}
+#out .fine{margin-top:16px;color:var(--soft);font-size:.82rem}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.acts button{padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:none;cursor:pointer;min-height:44px}
+.acts button:hover{background:var(--ink);color:#fff}
+#said{font-size:.85rem;color:var(--soft);align-self:center}
+.use{margin-top:40px}
+.use h2{font-size:1.2rem;padding-top:16px;border-top:1px solid var(--ink);margin-bottom:10px}
+.use p+p{margin-top:8px}
+footer{color:var(--soft);font-size:.8rem;line-height:1.9;padding:32px 0 48px}
+@media print{body>*:not(.staff),.staff>.wrap>*:not(#out),.acts{display:none!important}.staff{background:none;margin:0;padding:0}#out{display:block!important;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="てこ トップへ"><img src="/assets/teko-logo-horizontal.svg" alt="てこ"></a>
+    <span class="tag">無料・登録なし</span>
+  </header>
+  <h1>伝わり度チェック</h1>
+  <p class="lead">職場で説明したことが、本人に伝わったか。<a href="/sample/">職場のしおり（見本）</a>の内容から6問。本人がやさしい日本語か母語で答えると、どこでつまずいたかが、日本語の記録に残ります。</p>
+  <ol class="steps">
+    <li><span>本人が、<a href="/sample/">職場のしおり（見本）</a>を読む。</span></li>
+    <li><span>本人が、この画面で6問に答える。5問は選んで、1問は自分の言葉で。つまずいた問いは、しおりの文を読み直して、もう一度選べます。</span></li>
+    <li><span>説明した人が、下の「記録をまとめる」で、日本語の記録にする。印刷も、文としてのコピーもできます。</span></li>
+  </ol>
+  <dl class="fuda">
+    <div><dt>言葉</dt><dd>やさしい日本語、ベトナム語、インドネシア語、ネパール語、英語</dd></div>
+    <div><dt>開き方</dt><dd>スマホでもパソコンでも。登録もログインも要りません</dd></div>
+    <div><dt>入力</dt><dd>この端末の中だけで扱い、どこにも送りません</dd></div>
+    <div><dt>合わないのは</dt><dd>合否を決める試験。伝わったかを確かめて、説明を直すための物です</dd></div>
+  </dl>
+</div>
+
+<section class="honin" aria-label="本人が答えるところ">
+  <div class="wrap">
+    <h2 class="ttl" data-ui="title">伝わったかの確かめ</h2>
+    <p class="t-how" data-ui="howto"></p>
+  </div>
+  <div class="bar"><div class="wrap">
+    <div class="langs" id="langs" role="group" aria-label="言葉を選ぶ"></div>
+    <p class="count" id="count" role="status"></p><p id="say" role="status"></p>
+  </div></div>
+  <main class="wrap">
+    <h2 id="h-1"></h2>
+    <ol class="qs" id="qs"></ol>
+    <h2 id="h-2"></h2>
+    <div class="q free" id="free"></div>
+    <button type="button" class="go" id="check"></button>
+    <p id="need" role="status"></p>
+    <p id="done" hidden></p>
+  </main>
+</section>
+
+<section class="staff" aria-label="説明した人が使うところ">
+  <div class="wrap">
+    <h2>記録をまとめる</h2>
+    <p class="who">ここから下は、説明した人が日本語で使います。<span data-ui="staffonly" style="display:block"></span></p>
+    <div class="fields">
+      <label>確かめた日<input type="date" id="f-date"></label>
+      <label>本人の名前<input type="text" id="f-name" autocomplete="off"></label>
+      <label>確かめた人<input type="text" id="f-staff" autocomplete="off"></label>
+    </div>
+    <div class="judge">
+      <label for="f-judge">6問目（自分の言葉で答える問い）を、読んで判断する</label>
+      <p class="k">しおりの要点：<b id="key"></b></p>
+      <p class="k">本人が書いたこと（書いたままの言葉）</p>
+      <p class="said" id="said-free" lang=""></p>
+      <select id="f-judge"><option value="">まだ判断していない</option><option value="ok">伝わっている</option><option value="part">一部だけ伝わっている</option><option value="ng">伝わっていない</option></select>
+    </div>
+    <button type="button" class="go" id="make">記録をまとめる</button>
+    <div id="out" tabindex="-1"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="use">
+    <h2>自分の職場の説明で使うには</h2>
+    <p>この見本は、架空の工場の「職場のしおり」でつくりました。てこでは、その職場のしおりや説明の内容から問いを10問ほどつくり、やさしい日本語ともう1つの言葉で、同じ形の「伝わったかの確かめ」にします。配属の説明のあと、安全の説明のあと、制度の説明のあとなど、説明1つにつき1組です。</p>
+    <p><a href="/tsutawaru/">「伝わる」の道具と料金の目安</a>　<a href="/ikusei/">育成就労を受け入れる方へ</a></p>
+  </section>
+  <footer>この見本は、架空の職場を想定してつくりました。入力した内容はこの端末の中だけで扱い、どこにも送りません。画面を閉じると消えます。まとめた記録は、説明が伝わったかを確かめ、説明を直すための下書きです。本人の力を測ったり、合否を決めたりするものではありません。翻訳は機械翻訳によるもので、母語を話す人の確認はまだ受けていません。内容に違いがあるときは、日本語の原文を正とします。</footer>
+</div>
+
+<script>
+(function(){
+  var D={"Q": [{"ref": {"ch": 1, "chja": "はたらく時間と休み", "ja": "仕事は午前8時30分に始まり、午後5時30分に終わります。", "easy": "{仕事|しごと}は {午前|ごぜん}8{時|じ}30{分|ぷん}に {始|はじ}まります。{午後|ごご}5{時|じ}30{分|ぷん}に {終|お}わります。", "vi": "Công việc bắt đầu lúc 8 giờ 30 sáng và kết thúc lúc 5 giờ 30 chiều.", "id": "Pekerjaan dimulai pukul 08.30 pagi dan selesai pukul 05.30 sore.", "ne": "काम बिहान ८:३० बजे सुरु हुन्छ र बेलुका ५:३० बजे सकिन्छ।", "en": "Work starts at 8:30 in the morning and ends at 5:30 in the evening.", "say": "仕事は 午前はちじさんじゅっぷんに はじまります。午後ごじさんじゅっぷんに おわります。"}, "ok": 1, "ja": "仕事は、何時に始まりますか。", "easy": "{仕事|しごと}は、{何時|なんじ}に {始|はじ}まりますか。", "say": "しごとは、なんじに はじまりますか。", "vi": "Công việc bắt đầu lúc mấy giờ?", "id": "Pekerjaan dimulai pukul berapa?", "ne": "काम कति बजे सुरु हुन्छ?", "en": "What time does work start?", "opts": [{"ja": "午前8時", "easy": "{午前|ごぜん}8{時|じ}", "say": "ごぜん はちじ", "vi": "8 giờ sáng", "id": "Pukul 08.00 pagi", "ne": "बिहान ८ बजे", "en": "8:00 in the morning"}, {"ja": "午前8時30分", "easy": "{午前|ごぜん}8{時|じ}30{分|ぷん}", "say": "ごぜん はちじ さんじゅっぷん", "vi": "8 giờ 30 sáng", "id": "Pukul 08.30 pagi", "ne": "बिहान ८:३० बजे", "en": "8:30 in the morning"}, {"ja": "午前9時30分", "easy": "{午前|ごぜん}9{時|じ}30{分|ぷん}", "say": "ごぜん くじ さんじゅっぷん", "vi": "9 giờ 30 sáng", "id": "Pukul 09.30 pagi", "ne": "बिहान ९:३० बजे", "en": "9:30 in the morning"}]}, {"ref": {"ch": 1, "chja": "はたらく時間と休み", "ja": "休みたいときは、前の日までに、リーダーに伝えてください。", "easy": "{休|やす}みたいときは、{前|まえ}の {日|ひ}までに、リーダーに {言|い}ってください。", "vi": "Khi muốn nghỉ, hãy báo cho trưởng nhóm trước ít nhất một ngày.", "id": "Jika ingin libur, beri tahu ketua tim paling lambat sehari sebelumnya.", "ne": "बिदा लिन चाहनुहुन्छ भने, अघिल्लो दिनसम्ममा टिम लिडरलाई भन्नुहोस्।", "en": "If you want to take a day off, please tell your team leader by the day before.", "say": "やすみたいときは、まえの ひまでに、リーダーに いってください。"}, "ok": 1, "ja": "休みたいときは、どうしますか。", "easy": "{休|やす}みたい ときは、どう しますか。", "say": "やすみたい ときは、どう しますか。", "vi": "Khi muốn nghỉ, bạn làm gì?", "id": "Jika ingin libur, apa yang Anda lakukan?", "ne": "बिदा लिन चाहँदा के गर्नुहुन्छ?", "en": "What do you do when you want to take a day off?", "opts": [{"ja": "休む日の朝に、友だちに言う", "easy": "{休|やす}む {日|ひ}の {朝|あさ}に、{友|とも}だちに {言|い}う", "say": "やすむ ひの あさに、ともだちに いう", "vi": "Sáng hôm nghỉ, nói với bạn bè", "id": "Memberi tahu teman pada pagi hari itu", "ne": "बिदाको दिन बिहान साथीलाई भन्ने", "en": "Tell a friend on the morning of that day"}, {"ja": "前の日までに、リーダーに言う", "easy": "{前|まえ}の {日|ひ}までに、リーダーに {言|い}う", "say": "まえの ひまでに、リーダーに いう", "vi": "Báo cho trưởng nhóm trước ít nhất một ngày", "id": "Memberi tahu ketua tim paling lambat sehari sebelumnya", "ne": "अघिल्लो दिनसम्ममा टिम लिडरलाई भन्ने", "en": "Tell your team leader by the day before"}, {"ja": "だれにも言わなくてよい", "easy": "だれにも {言|い}わなくて いい", "say": "だれにも いわなくて いい", "vi": "Không cần nói với ai", "id": "Tidak perlu memberi tahu siapa pun", "ne": "कसैलाई भन्नु पर्दैन", "en": "You do not need to tell anyone"}]}, {"ref": {"ch": 1, "chja": "はたらく時間と休み", "ja": "給料は、毎月25日に、銀行口座に振り込まれます。", "easy": "{給料|きゅうりょう}は、{毎月|まいつき}25{日|にち}に、{銀行|ぎんこう}の {口座|こうざ}に {入|はい}ります。", "vi": "Lương được chuyển vào tài khoản ngân hàng vào ngày 25 hằng tháng.", "id": "Gaji ditransfer ke rekening bank setiap tanggal 25.", "ne": "तलब हरेक महिनाको २५ तारिखमा बैंक खातामा जम्मा हुन्छ।", "en": "Your pay goes into your bank account on the 25th of every month.", "say": "給料は、まいつきにじゅうごにちに、銀行の 口座に はいります。"}, "ok": 0, "ja": "給料は、いつ、どうやってもらいますか。", "easy": "{給料|きゅうりょう}は、いつ、どう やって もらいますか。", "say": "きゅうりょうは、いつ、どう やって もらいますか。", "vi": "Bạn nhận lương khi nào và bằng cách nào?", "id": "Kapan dan bagaimana Anda menerima gaji?", "ne": "तलब कहिले र कसरी पाउनुहुन्छ?", "en": "When and how do you get your pay?", "opts": [{"ja": "毎月25日に、銀行口座に振り込まれる", "easy": "{毎月|まいつき} 25{日|にち}に、{銀行|ぎんこう}の {口座|こうざ}に {入|はい}る", "say": "まいつき にじゅうごにちに、ぎんこうの こうざに はいる", "vi": "Ngày 25 hằng tháng, chuyển vào tài khoản ngân hàng", "id": "Setiap tanggal 25, ditransfer ke rekening bank", "ne": "हरेक महिनाको २५ गते, बैंक खातामा जम्मा हुन्छ", "en": "On the 25th of every month, into your bank account"}, {"ja": "毎月の終わりに、現金で受け取る", "easy": "{毎月|まいつき}の {終|お}わりに、お{金|かね}を {手|て}で もらう", "say": "まいつきの おわりに、おかねを てで もらう", "vi": "Cuối mỗi tháng, nhận bằng tiền mặt", "id": "Setiap akhir bulan, diterima tunai", "ne": "हरेक महिनाको अन्त्यमा, नगद पाइन्छ", "en": "At the end of every month, in cash"}, {"ja": "毎週金曜日に、銀行口座に振り込まれる", "easy": "{毎週|まいしゅう} {金曜日|きんようび}に、{銀行|ぎんこう}の {口座|こうざ}に {入|はい}る", "say": "まいしゅう きんようびに、ぎんこうの こうざに はいる", "vi": "Thứ Sáu hằng tuần, chuyển vào tài khoản ngân hàng", "id": "Setiap hari Jumat, ditransfer ke rekening bank", "ne": "हरेक शुक्रबार, बैंक खातामा जम्मा हुन्छ", "en": "Every Friday, into your bank account"}]}, {"ref": {"ch": 2, "chja": "安全にはたらく", "ja": "機械を掃除するときは、先に電源を切ります。", "easy": "{機械|きかい}を そうじするときは、{先|さき}に {電源|でんげん}を {切|き}ります。", "vi": "Khi vệ sinh máy, hãy tắt nguồn điện trước.", "id": "Saat membersihkan mesin, matikan listriknya terlebih dahulu.", "ne": "मेसिन सफा गर्दा, पहिले बिजुली बन्द गर्नुहोस्।", "en": "When you clean a machine, turn off the power first.", "say": "機械を そうじするときは、さきに 電源を きります。"}, "ok": 2, "ja": "機械を掃除するときは、先に何をしますか。", "easy": "{機械|きかい}を そうじする ときは、{先|さき}に {何|なに}を しますか。", "say": "きかいを そうじする ときは、さきに なにを しますか。", "vi": "Khi lau chùi máy, bạn phải làm gì trước?", "id": "Saat membersihkan mesin, apa yang dilakukan lebih dulu?", "ne": "मेसिन सफा गर्दा पहिले के गर्नुहुन्छ?", "en": "When you clean a machine, what do you do first?", "opts": [{"ja": "手袋をはずす", "easy": "てぶくろを はずす", "say": "てぶくろを はずす", "vi": "Tháo găng tay", "id": "Melepas sarung tangan", "ne": "पन्जा खोल्ने", "en": "Take off your gloves"}, {"ja": "水をかける", "easy": "{水|みず}を かける", "say": "みずを かける", "vi": "Dội nước lên máy", "id": "Menyiram mesin dengan air", "ne": "मेसिनमा पानी हाल्ने", "en": "Pour water on it"}, {"ja": "電源を切る", "easy": "{電源|でんげん}を {切|き}る", "say": "でんげんを きる", "vi": "Tắt nguồn điện", "id": "Mematikan listrik", "ne": "बिजुली बन्द गर्ने", "en": "Turn off the power"}]}, {"ref": {"ch": 2, "chja": "安全にはたらく", "ja": "非常ベルが鳴ったら、作業をやめて、外の集合場所に集まります。", "easy": "{非常|ひじょう}ベルが {鳴|な}ったら、{作業|さぎょう}を やめて、{外|そと}の {集|あつ}まる {場所|ばしょ}に {行|い}きます。", "vi": "Khi chuông báo động kêu, hãy dừng công việc và tập trung tại điểm tập hợp bên ngoài.", "id": "Jika bel darurat berbunyi, hentikan pekerjaan dan berkumpul di titik kumpul di luar.", "ne": "आपतकालीन घण्टी बजेमा, काम रोकेर बाहिरको भेला हुने ठाउँमा जम्मा हुनुहोस्।", "en": "If the emergency bell rings, stop working and go to the meeting point outside.", "say": "非常ベルが なったら、作業を やめて、そとの あつまる 場所に いきます。"}, "ok": 0, "ja": "非常ベルが鳴ったら、どうしますか。", "easy": "{非常|ひじょう}ベルが {鳴|な}ったら、どう しますか。", "say": "ひじょうベルが なったら、どう しますか。", "vi": "Khi chuông báo động kêu, bạn làm gì?", "id": "Jika bel darurat berbunyi, apa yang Anda lakukan?", "ne": "आपतकालीन घण्टी बज्दा के गर्नुहुन्छ?", "en": "When the emergency bell rings, what do you do?", "opts": [{"ja": "作業をやめて、外の集合場所に集まる", "easy": "{作業|さぎょう}を やめて、{外|そと}の {集合場所|しゅうごうばしょ}に {集|あつ}まる", "say": "さぎょうを やめて、そとの しゅうごうばしょに あつまる", "vi": "Dừng việc, ra điểm tập trung bên ngoài", "id": "Berhenti bekerja, berkumpul di titik kumpul di luar", "ne": "काम रोकेर बाहिरको भेला हुने ठाउँमा जाने", "en": "Stop work and go to the meeting point outside"}, {"ja": "作業を終わらせてから、外に出る", "easy": "{作業|さぎょう}を {終|お}わらせてから、{外|そと}に {出|で}る", "say": "さぎょうを おわらせてから、そとに でる", "vi": "Làm xong việc rồi mới ra ngoài", "id": "Menyelesaikan pekerjaan dulu, lalu keluar", "ne": "काम सकेर मात्र बाहिर निस्कने", "en": "Finish your work, then go outside"}, {"ja": "自分の場所で、待つ", "easy": "{自分|じぶん}の {場所|ばしょ}で、{待|ま}つ", "say": "じぶんの ばしょで、まつ", "vi": "Đứng chờ tại chỗ của mình", "id": "Menunggu di tempat sendiri", "ne": "आफ्नै ठाउँमा पर्खने", "en": "Wait where you are"}]}], "F": {"ref": {"ch": 2, "chja": "安全にはたらく", "ja": "けがをしたら、小さなけがでも、すぐに知らせてください。", "easy": "けがを したら、{小|ちい}さな けがでも、すぐに {知|し}らせてください。", "vi": "Nếu bị thương, dù là vết thương nhỏ, hãy báo ngay.", "id": "Jika terluka, meskipun luka kecil, segera laporkan.", "ne": "चोट लागेमा, सानो चोट भए पनि, तुरुन्तै खबर गर्नुहोस्।", "en": "If you get hurt, even a little, please tell us right away.", "say": "けがを したら、ちいさな けがでも、すぐに しらせてください。"}, "ja": "仕事の途中で、指を少し切りました。小さなけがです。あなたは、どうしますか。自分の言葉で書いてください。", "easy": "{仕事|しごと}の とちゅうで、{指|ゆび}を {少|すこ}し {切|き}りました。{小|ちい}さな けがです。あなたは、どう しますか。{自分|じぶん}の ことばで {書|か}いて ください。", "say": "しごとの とちゅうで、ゆびを すこし きりました。ちいさな けがです。あなたは、どう しますか。じぶんの ことばで かいて ください。", "vi": "Trong lúc làm việc, bạn bị đứt tay một chút. Đó là vết thương nhỏ. Bạn sẽ làm gì? Hãy viết bằng lời của bạn.", "id": "Saat bekerja, jari Anda sedikit teriris. Lukanya kecil. Apa yang akan Anda lakukan? Tulislah dengan kata-kata Anda sendiri.", "ne": "काम गर्दा तपाईंको औंला अलिकति काटियो। सानो चोट हो। तपाईं के गर्नुहुन्छ? आफ्नै शब्दमा लेख्नुहोस्।", "en": "While working, you cut your finger a little. It is a small injury. What do you do? Write in your own words.", "key": "小さなけがでも、すぐに（リーダーなどに）知らせる"}}, U={"dk": {"easy": "わからない", "vi": "Không biết", "id": "Tidak tahu", "ne": "थाहा छैन", "en": "I don't know"}, "count": {"easy": "こたえた かず", "vi": "Đã trả lời", "id": "Sudah dijawab", "ne": "उत्तर दिइएका", "en": "Answered"}, "h1": {"easy": "えらんで こたえる", "vi": "Chọn câu trả lời", "id": "Pilih jawaban", "ne": "उत्तर छान्नुहोस्", "en": "Choose an answer"}, "h2": {"easy": "{自分|じぶん}の ことばで こたえる", "vi": "Trả lời bằng lời của bạn", "id": "Jawab dengan kata-kata sendiri", "ne": "आफ्नै शब्दमा उत्तर दिनुहोस्", "en": "Answer in your own words"}, "check": {"easy": "こたえを たしかめる", "vi": "Xem kết quả", "id": "Periksa jawaban", "ne": "उत्तर जाँच गर्नुहोस्", "en": "Check my answers"}, "needall": {"easy": "まだ こたえて いない しつもんが あります。", "vi": "Vẫn còn câu chưa trả lời.", "id": "Masih ada pertanyaan yang belum dijawab.", "ne": "अझै उत्तर नदिएका प्रश्न छन्।", "en": "Some questions are not answered yet."}, "good": {"easy": "{伝|つた}わって います。", "vi": "Bạn đã hiểu đúng.", "id": "Anda sudah paham.", "ne": "तपाईंले सही बुझ्नुभयो।", "en": "You got it."}, "again": {"easy": "しおりには、こう {書|か}いて あります。もう {一度|いちど} えらんで ください。", "vi": "Sổ tay ghi như sau. Hãy chọn lại một lần nữa.", "id": "Buku panduan menulis seperti ini. Silakan pilih sekali lagi.", "ne": "पुस्तिकामा यस्तो लेखिएको छ। फेरि एक पटक छान्नुहोस्।", "en": "The handbook says this. Please choose once more."}, "good2": {"easy": "こんどは {伝|つた}わりました。", "vi": "Lần này bạn đã hiểu đúng.", "id": "Kali ini Anda sudah paham.", "ne": "यसपटक सही बुझ्नुभयो।", "en": "You got it this time."}, "still": {"easy": "まだ {伝|つた}わって いません。{説明|せつめい}した {人|ひと}と いっしょに {確|たし}かめます。", "vi": "Vẫn chưa hiểu rõ. Bạn sẽ xem lại cùng người đã giải thích.", "id": "Belum tersampaikan. Anda akan memeriksanya bersama orang yang menjelaskan.", "ne": "अझै बुझिएको छैन। व्याख्या गर्ने व्यक्तिसँगै फेरि हेर्नुहुनेछ।", "en": "Not yet. You will go over it with the person who explained it."}, "read": {"easy": "しおりで {読|よ}む", "vi": "Đọc trong sổ tay", "id": "Baca di buku panduan", "ne": "पुस्तिकामा पढ्नुहोस्", "en": "Read in the handbook"}, "hint": {"easy": "{母語|ぼご}で {書|か}いて かまいません。", "vi": "Bạn có thể viết bằng tiếng mẹ đẻ.", "id": "Boleh ditulis dalam bahasa ibu.", "ne": "आफ्नै मातृभाषामा लेख्न सक्नुहुन्छ।", "en": "You can write in your own language."}, "done": {"easy": "これで おわりです。この {画面|がめん}を、{説明|せつめい}した {人|ひと}に {見|み}せて ください。", "vi": "Đã xong. Hãy cho người đã giải thích xem màn hình này.", "id": "Selesai. Tunjukkan layar ini kepada orang yang menjelaskan.", "ne": "सकियो। यो स्क्रिन व्याख्या गर्ने व्यक्तिलाई देखाउनुहोस्।", "en": "That's all. Please show this screen to the person who explained it."}};
+  var Q=D.Q, F=D.F;
+  var LANGS={easy:['やさしい日本語','ja','ja-JP'],vi:['Tiếng Việt','vi','vi-VN'],id:['Bahasa Indonesia','id','id-ID'],ne:['नेपाली','ne','ne-NP'],en:['English','en','en-US']};
+  var DKJA='わからない';
+  var $=function(i){return document.getElementById(i)}, lang='easy', checked=false;
+  var a1=Q.map(function(){return null}), a2=Q.map(function(){return null});
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ruby(s){return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}
+  function show(o){return lang==='easy'?ruby(o.easy):esc(o[lang])}
+  function u(k){return show(U[k])}
+  function code(){return LANGS[lang][1]}
+  function optsOf(q){return q.opts.concat([{ja:DKJA,easy:U.dk.easy,say:'わからない',vi:U.dk.vi,id:U.dk.id,ne:U.dk.ne,en:U.dk.en}])}
+  function btns(i,t,cur,lock){var q=Q[i],c=code();
+    return '<div class="ans" role="group" aria-label="'+(t===2?'2回目の答え':'答え')+'">'+optsOf(q).map(function(o,k){
+      return '<button type="button" data-q="'+i+'" data-t="'+t+'" data-a="'+k+'" aria-pressed="'+(cur===k)+'"'+(lock?' disabled':'')+' lang="'+c+'">'+show(o)+(lang==='easy'?'':'<small lang="ja">'+esc(o.ja)+'</small>')+'</button>';}).join('')+'</div>';}
+  function render(){
+    var c=code();
+    $('h-1').lang=c;$('h-1').innerHTML=u('h1');$('h-2').lang=c;$('h-2').innerHTML=u('h2');
+    var listen=esc((window.TEKO_T&&TEKO_T('listen'))||'聴く');
+    $('qs').innerHTML=Q.map(function(q,i){
+      var h='<li class="q"><button type="button" class="play" data-play="'+i+'" lang="'+c+'">▶ '+listen+'</button><div class="main" lang="'+c+'">'+show(q)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(q.ja)+'</div>');
+      h+=btns(i,1,a1[i],checked);
+      if(checked){
+        if(a1[i]===q.ok) h+='<p class="res ok" lang="'+c+'">○ '+u('good')+'</p>';
+        else{
+          var r=q.ref;
+          h+='<div class="again"><p class="p" lang="'+c+'">'+u('again')+'</p><blockquote lang="'+c+'">'+show(r)+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(r.ja)+'</div>')+'</blockquote><a href="/sample/?lang='+lang+'" target="_blank" rel="noopener" lang="'+c+'">'+u('read')+'</a></div>';
+          h+=btns(i,2,a2[i],a2[i]!==null);
+          if(a2[i]!==null) h+=(a2[i]===q.ok?'<p class="res ok" lang="'+c+'">○ '+u('good2')+'</p>':'<p class="res ng" lang="'+c+'">'+u('still')+'</p>');
+        }
+      }
+      return h+'</li>';
+    }).join('');
+    var fv=$('f-free')?$('f-free').value:'';
+    $('free').innerHTML='<button type="button" class="play" data-play="f" lang="'+c+'">▶ '+listen+'</button><div class="main" lang="'+c+'" style="counter-increment:none">'+show(F)+'</div>'+(lang==='easy'?'':'<div class="ja" lang="ja">'+esc(F.ja)+'</div>')+'<textarea id="f-free" aria-label="答え"></textarea><p class="hint" lang="'+c+'">'+u('hint')+'</p>';
+    $('f-free').value=fv;$('f-free').addEventListener('input',mirror);
+    $('check').lang=c;$('check').innerHTML=u('check');$('check').hidden=checked;
+    $('need').textContent='';
+    var allDone=checked&&Q.every(function(q,i){return a1[i]===q.ok||a2[i]!==null});
+    $('done').hidden=!allDone;$('done').lang=c;$('done').innerHTML=u('done');
+    count();mirror();
+  }
+  function count(){var n=a1.filter(function(a){return a!==null}).length+($('f-free')&&$('f-free').value.trim()?1:0);$('count').textContent=U.count[lang].replace(/\{([^|}]+)\|([^}]+)\}/g,'$1')+'　'+n+' / '+(Q.length+1);}
+  function mirror(){$('said-free').textContent=$('f-free').value.trim()||'（まだ書いていません）';count();}
+  $('key').textContent=F.key;
+  $('langs').innerHTML=Object.keys(LANGS).map(function(k){return '<button type="button" data-lang="'+k+'" aria-pressed="'+(k===lang)+'" lang="'+LANGS[k][1]+'">'+LANGS[k][0]+'</button>'}).join('');
+  $('langs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;
+    [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});render();});
+  document.querySelector('main').addEventListener('click',function(e){
+    var b=e.target.closest('.ans button');
+    if(b&&!b.disabled){var i=+b.dataset.q,k=+b.dataset.a,t=+b.dataset.t;
+      if(t===1){a1[i]=(a1[i]===k?null:k);}else{a2[i]=k;}
+      render();
+      if(t===2){var li=$('qs').children[i];if(li)li.scrollIntoView({block:'nearest'});}
+      return;}
+    var p=e.target.closest('.play');if(p){speak(p.dataset.play);}
+  });
+  $('check').addEventListener('click',function(){
+    if(a1.some(function(a){return a===null})){$('need').lang=code();$('need').innerHTML=u('needall');return;}
+    checked=true;render();
+    var i=Q.findIndex(function(q,j){return a1[j]!==q.ok});
+    var el=i<0?$('done'):$('qs').children[i];if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  function speak(w){var say=$('say');say.textContent='';
+    if(!('speechSynthesis' in window)){say.textContent='この端末では、声を出せません。';return;}
+    speechSynthesis.cancel();
+    var t;
+    if(w==='f') t=lang==='easy'?F.say:F[lang];
+    else{var q=Q[+w];t=(lang==='easy'?q.say:q[lang])+' '+optsOf(q).map(function(o,k){return (k+1)+'. '+(lang==='easy'?o.say:o[lang])}).join('。 ');
+      if(lang==='easy') t=q.say+' '+optsOf(q).map(function(o,k){return ['いち','に','さん','よん'][k]+'、'+o.say}).join('。 ');}
+    var bcp=LANGS[lang][2];var ut=new SpeechSynthesisUtterance(t);ut.lang=bcp;ut.rate=.9;
+    var vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(function(v){return v.lang&&v.lang.slice(0,2)===bcp.slice(0,2)})){say.textContent='この端末には、この言葉の声が入っていないようです。';return;}
+    ut.onerror=function(){say.textContent='この端末には、この言葉の声が入っていないようです。'};speechSynthesis.speak(ut);}
+  var d=new Date();$('f-date').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  function optJa(q,k){return k===null?'未回答':optsOf(q)[k].ja}
+  function build(){
+    var rows=Q.map(function(q,i){var st;
+      if(a1[i]===null) st='未回答';
+      else if(a1[i]===q.ok) st='伝わった';
+      else if(!checked||a2[i]===null) st='まだ伝わっていない';
+      else if(a2[i]===q.ok) st='読み直して伝わった';
+      else st='まだ伝わっていない';
+      return {q:q,st:st,flag:st!=='伝わった'};});
+    var j=$('f-judge').value, JL={ok:'伝わっている',part:'一部だけ伝わっている',ng:'伝わっていない','':'まだ判断していない'};
+    var free=$('f-free').value.trim();
+    var first=rows.filter(function(r){return r.st==='伝わった'}).length+(j==='ok'?1:0);
+    var re=rows.filter(function(r){return r.st==='読み直して伝わった'}).length;
+    var not=rows.filter(function(r){return r.st==='まだ伝わっていない'||r.st==='未回答'}).length+(j==='ng'||j==='part'?1:0);
+    var meta=[['確かめた日',$('f-date').value.replace(/-/g,'/')],['本人',$('f-name').value||'（未記入）'],['確かめた人',$('f-staff').value||'（未記入）'],['使った言葉',LANGS[lang][0]],['もとにした説明','職場のしおり（見本）']];
+    var html='<h3>伝わり度チェックの記録</h3><p class="meta">'+meta.map(function(m){return esc(m[0])+'：'+esc(m[1])}).join('　／　')+'</p>'+
+      '<p class="sum">伝わり度　<b>'+first+' / 6</b>　（はじめから伝わった問い）<br>読み直して伝わった：'+re+'問　／　まだ伝わっていない：'+not+'問'+(j===''?'　／　6問目は判断待ち':'')+'</p>';
+    if(!checked) html+='<p class="ok">本人は、まだ「こたえを たしかめる」を押していません。1回目の答えだけを記録しています。</p>';
+    html+='<ol class="rows">'+rows.map(function(r,i){
+      return '<li class="'+(r.st==='伝わった'?'':(r.st==='読み直して伝わった'?'re':'flag'))+'"><span class="qq">'+(i+1)+'. '+esc(r.q.ja)+'</span><span class="aa">1回目：'+esc(optJa(r.q,a1[i]))+(a2[i]===null?'':'　2回目：'+esc(optJa(r.q,a2[i])))+'</span><b class="r">'+r.st+'</b></li>'}).join('')+
+      '<li class="'+(j==='ok'?'':'flag')+'"><span class="qq">6. '+esc(F.ja)+'</span><span class="aa">'+(free?'下の「本人が書いたこと」':'未回答')+'</span><b class="r">'+JL[j]+'</b></li></ol>';
+    var tips=[];
+    rows.forEach(function(r,i){if(!r.flag)return;var rf=r.q.ref;
+      var t='しおり 第'+rf.ch+'章「'+rf.chja+'」：'+rf.ja+'<br>';
+      if(r.st==='読み直して伝わった') t+='しおりを読み直して伝わりました。次に説明する時は、この文を指して、口でも一度伝えると確かです。';
+      else if(r.st==='未回答') t+='答えがありません。本人と一緒に、もう一度問いを読んでください。';
+      else t+='まだ伝わっていません。言い方を変えて（短い文、図、実物、その場で見せる）もう一度説明し、日を置いてもう一度確かめてください。'+(a1[i]===3?'「わからない」を選んでいるので、問いの言葉そのものが分からなかった可能性もあります。':'');
+      tips.push('<li>'+(i+1)+'問目　'+t+'</li>');});
+    if(j!=='ok'){var rf=F.ref;tips.push('<li>6問目　しおり 第'+rf.ch+'章「'+rf.chja+'」：'+esc(rf.ja)+'<br>'+(j===''?'本人が書いたことを読んで、上で判断してください。':'要点（'+esc(F.key)+'）を、もう一度伝えてください。')+'</li>');}
+    if(tips.length) html+='<div class="checks"><h4>つまずいた所と、次にすること（'+tips.length+'件）</h4><ul>'+tips.join('')+'</ul></div>';
+    else html+='<p class="ok">6問とも、はじめから伝わっていました。</p>';
+    html+='<p class="memo-out"><b>本人が書いたこと（書いたままの言葉。訳は説明した人が確かめる）</b>\n'+(free?esc(free):'（なし）')+'\nしおりの要点：'+esc(F.key)+'</p>';
+    html+='<p class="fine">この記録は、説明が伝わったかを確かめ、説明を直すためのものです。本人の力を測ったり、合否を決めたりするものではありません。</p>';
+    html+='<div class="acts"><button type="button" id="print">印刷する</button><button type="button" id="copy">文としてコピーする</button><span id="said" role="status"></span></div>';
+    var text='伝わり度チェックの記録\n'+meta.map(function(m){return m[0]+'：'+m[1]}).join('\n')+'\n\n伝わり度 '+first+' / 6（はじめから伝わった問い）\n読み直して伝わった：'+re+'問／まだ伝わっていない：'+not+'問\n\n'+
+      rows.map(function(r,i){return (i+1)+'. '+r.q.ja+'\n   1回目：'+optJa(r.q,a1[i])+(a2[i]===null?'':'／2回目：'+optJa(r.q,a2[i]))+' → '+r.st}).join('\n')+
+      '\n6. '+F.ja+'\n   → '+JL[j]+'\n\n本人が書いたこと（書いたままの言葉）\n'+(free||'（なし）')+'\nしおりの要点：'+F.key+
+      (tips.length?'\n\nつまずいた所と、次にすること\n'+tips.map(function(t){return '・'+t.replace(/<br>/g,'　').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')}).join('\n'):'');
+    return {html:html,text:text};
+  }
+  $('make').addEventListener('click',function(){var o=build(),out=$('out');out.innerHTML=o.html;out.style.display='block';out.focus();out.scrollIntoView({behavior:'smooth',block:'start'});
+    $('print').onclick=function(){window.print()};
+    $('copy').onclick=function(){var s=$('said');(navigator.clipboard?navigator.clipboard.writeText(o.text):Promise.reject()).then(function(){s.textContent='コピーしました'},function(){s.textContent='コピーできませんでした。印刷をお使いください'})};});
+  render();
+})();
+</script>
+<script>window.TEKO_APP={"ui": {"title": {"easy": "{伝|つた}わったかの {確|たし}かめ", "vi": "Kiểm tra xem bạn đã hiểu chưa", "id": "Cek apakah sudah paham", "ne": "बुझिएको छ कि छैन जाँच", "en": "Did it get across?"}, "howto": {"easy": "しおりの {内容|ないよう}から、6つ しつもんが あります。わからない ときは、「わからない」を えらんで ください。これは {試験|しけん}では ありません。この {画面|がめん}は、どこにも {送|おく}りません。", "vi": "Có 6 câu hỏi về nội dung sổ tay. Nếu không biết, hãy chọn \"Không biết\". Đây không phải là bài thi. Màn hình này không gửi đi đâu cả.", "id": "Ada 6 pertanyaan tentang isi buku panduan. Jika tidak tahu, pilih \"Tidak tahu\". Ini bukan ujian. Layar ini tidak mengirim apa pun.", "ne": "पुस्तिकाको विषयबाट ६ वटा प्रश्न छन्। थाहा छैन भने \"थाहा छैन\" छान्नुहोस्। यो परीक्षा होइन। यो स्क्रिनले कतै केही पठाउँदैन।", "en": "There are 6 questions about the handbook. If you don't know, choose \"I don't know\". This is not a test. This screen does not send anything anywhere."}, "listen": {"easy": "{聴|き}く", "vi": "Nghe", "id": "Dengar", "ne": "सुन्नुहोस्", "en": "Listen"}, "staffonly": {"vi": "Phần bên dưới do người đã giải thích sử dụng.", "id": "Bagian di bawah ini dipakai oleh orang yang menjelaskan.", "ne": "तलको भाग व्याख्या गर्ने व्यक्तिले प्रयोग गर्छ।", "en": "The part below is used by the person who explained."}}};</script>
+<script src="/assets/teko-app.js?v=20261216b" defer></script>
+<!--teko-tail--><div style="max-width:720px;margin:48px auto 0;padding:20px 20px 56px;border-top:1px solid #23302B;font-family:'BIZ UDPGothic',sans-serif;font-size:14px;line-height:2;color:#23302B"><p style="margin:0 0 6px">このような道具を、その職場や園の内容に合わせてつくります。</p><p style="margin:0"><a href="/ryokin/" style="color:#23302B;font-weight:700;text-underline-offset:.4em">料金の目安</a>　　<a href="/#contact" style="color:#23302B;font-weight:700;text-underline-offset:.4em">相談する</a>　　<a href="/" style="color:#23302B;text-underline-offset:.4em">てこのサイトへ</a></p></div><!--/teko-tail-->
+</body>
+</html>
