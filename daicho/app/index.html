@@ -245,6 +245,14 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   <footer id="foot">記録は、この端末と、ご自分の置き場のファイルにだけ残ります。外へは送りません。税の判断と申告書の作成は、この道具では行いません。</footer>
 </div>
 <nav class="bnav" id="bnav"></nav>
+<dialog class="dlg" id="fbDlg"><form method="dialog" id="fbForm"><h2>気づき・困りごとを送る</h2>
+  <p style="margin-top:0">分かりにくい所、うまく動かない所、こうしてほしいこと。小さなことでも、台帳を直す大事な手がかりです。てこ（関）に届きます。</p>
+  <label>どんなこと<select name="kind"><option>使い方が分からない</option><option>うまく動かない・おかしい</option><option>こうしてほしい</option><option>その他</option></select></label>
+  <label>何をしようとして、どうなったか<textarea name="text" rows="5" maxlength="1500" required placeholder="例：カードの明細を読み込もうとしたら、日付が入らなかった"></textarea></label>
+  <p class="note" style="margin:6px 0">金額・取引先の名前・口座などは書かないでください。必要な時は、こちらから別にお聞きします。いっしょに送るのは、開いていた画面、台帳の版、パソコンかスマホか、利用者コードだけです。</p>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="reply" style="width:auto;margin:0" checked>返事がほしい</label>
+  <div class="err" id="fbErr" style="color:var(--red);font-size:13px"></div>
+  <div class="row"><button type="button" id="fbCancel">閉じる</button><button class="on" id="fbOk">送る</button></div></form></dialog>
 <dialog class="dlg" id="menuDlg"><form method="dialog" style="padding-bottom:16px"><h2>ほかの画面</h2><ul class="menu" id="menuList"></ul><div class="row"><button>閉じる</button></div></form></dialog>
 
 <dialog class="dlg" id="entDlg"><form method="dialog" id="entForm">
@@ -575,10 +583,10 @@ function drawNav(){
   $("nCam").onclick=startCam;
 }
 $("btnMenu").onclick=function(){
-  var M=[["set","設定","屋号、口座・カード、科目、よく使う記録","gear"],["help","困った時は","使い方と、この台帳がすること・しないこと","help"],["imp","明細を読み込む","カード・銀行の明細のファイル（CSV）から","imp"],["open","別の台帳のファイルを開く","置き場のフォルダから選びます","file"]];
+  var M=[["set","設定","屋号、口座・カード、科目、よく使う記録","gear"],["help","困った時は","使い方と、この台帳がすること・しないこと","help"],["fb","気づき・困りごとを送る","分かりにくい所や、こうしてほしいことを、てこへ","help"],["imp","明細を読み込む","カード・銀行の明細のファイル（CSV）から","imp"],["open","別の台帳のファイルを開く","置き場のフォルダから選びます","file"]];
   $("menuList").innerHTML=M.map(function(m){return'<li><button type="button" data-m="'+m[0]+'">'+ic(m[3])+'<span>'+m[1]+'<small>'+m[2]+'</small></span></button></li>'}).join("");
   Array.prototype.forEach.call($("menuList").querySelectorAll("[data-m]"),function(b){b.onclick=function(){var m=b.getAttribute("data-m");$("menuDlg").close();
-    if(m==="imp"){if(D.settings.done)openImp()}else if(m==="open")$("btnOpen").click();else if(D.settings.done)go(m)}});
+    if(m==="fb")openFb();else if(m==="imp"){if(D.settings.done)openImp()}else if(m==="open")$("btnOpen").click();else if(D.settings.done)go(m)}});
   $("menuDlg").showModal()};
 function render(){
   $("foot").textContent="記録は、この端末と、ご自分の置き場のファイルにだけ残ります。"+(pingOn()?"外へ送るのは、利用の知らせ（件数と日付だけ）です。":"外へは送りません。")+"税の判断と申告書の作成は、この道具では行いません。";
@@ -603,6 +611,7 @@ function viewHome(){
   var late=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate&&d.payBy&&d.payBy<t});
   var unpaid=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate}),unpaidSum=unpaid.reduce(function(s,d){return s+d.amount},0);
   var A=[];
+  var NC=D.settings.done?newChanges():[];if(NC.length)A.push('<li><span class="tag">新しい版</span>台帳が新しい版になりました。'+NC.map(function(c){return esc(c[1])}).join(" ")+'データはそのまま使えます。<button class="small" id="qSeen">分かった</button></li>');
   if(KCONF&&KCONF.notice)A.push('<li><span class="tag">てこから</span>'+esc(KCONF.notice)+'</li>');
   if(KCONF&&KCONF.end&&KCONF.end>=t&&(new Date(KCONF.end)-new Date(t))/864e5<=14)A.push('<li><span class="tag warn">お約束</span>'+esc(KCONF.kind||"ご利用")+'の期間は '+esc(md(KCONF.end))+' までです。続けるかどうか、てこ（関）からご相談します。</li>');
   if(checkResult&&checkResult.ng.length)checkResult.ng.forEach(function(x){A.push('<li><span class="tag alert">確かめ</span>'+esc(x)+'</li>')});
@@ -633,7 +642,7 @@ function viewHome(){
    '<p class="note" style="margin:0">'+(checkResult?('開いた時の確かめ（'+esc(checkResult.at)+'）：'+(checkResult.ng.length?'<b style="color:var(--red)">'+checkResult.ng.length+'件、見てほしい所があります</b>':'問題ありません')+'。記録 '+D.entries.length+'件、請求 '+D.deals.length+'件。'):'')+'</p>';
   bindYear();bindMonths();
   Array.prototype.forEach.call($("view").querySelectorAll("[data-go]"),function(b){b.onclick=function(){tab=b.getAttribute("data-go");flt.only=b.getAttribute("data-only")||"";flt.month="";flt.acct="";render()}});
-  if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
+  if($("qSeen"))$("qSeen").onclick=function(){seenChanges();render()};if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
 }
 
 function kamokuOptions(kind,cur){
@@ -972,9 +981,10 @@ function viewHelp(){
    ["スマホでは、どう使いますか","お知らせした台帳の URL をスマホのブラウザで開き、「ホーム画面に追加」で置いてください（iPhone は Safari の共有ボタンから）。次からはホーム画面から開きます。はじめに右上の「ほか」→「別の台帳のファイルを開く」で、パソコンで保存した台帳のファイルを、置き場のフォルダから選んでください。撮って入れたら「保存する」を押し、同じフォルダに保存します。パソコンでは、そのファイルを開けば続きが見られます。"],
    ["スマホとパソコンの両方で直したら","あとから保存したほうが残ります。使う前に「開く」（スマホは「ほか」の中）で、置き場のいちばん新しいファイルを開いてから入れてください。"],
    ["撮った写真は、どこに残りますか","「入れる」を押すと、写しのファイル（receipt-日付-金額-記号.jpg）を保存する画面が出ます。台帳のファイルと同じ置き場（iCloud Drive や Google ドライブのフォルダなど）を選んでください。記録には、そのファイルの名前が残ります。紙の領収書は、これまでどおり保管してください。"],
-   ["使い方がわからない、動かない","関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
-  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
+   ["使い方がわからない、動かない","「困った時は」の画面の「気づき・困りごとを送る」から送るか、関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
+  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a></p><p style="margin:8px 0 0">分かりにくい所や、こうしてほしいことがあれば、<button type="button" class="small" id="hFb">気づき・困りごとを送る</button></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
    '</section><p class="note" style="text-align:right">'+esc(APP_VER)+'</p>';
+  if($("hFb"))$("hFb").onclick=openFb;
 }
 
 // ── 領収書を撮る・読み取る（読み取りは端末の中だけ。写真も数字も外へ送らない）
@@ -1346,6 +1356,27 @@ function ping(ev,force){if(!pingOn()||!window.fetch)return;var k="teko-daicho-pi
 function pingHtml(first){if(!ucode())return"";
   return'<div class="guide"><b>試しに使っていただく間の「利用の知らせ」</b><br>この台帳は、使い始めの様子を見守るため、1日1回まで、てこ（関）に<b>件数と日付だけ</b>を知らせます（'+esc(PING_WHAT)+'）。<b>金額・相手先・内容・メモ・写真・ファイルは送りません。</b>'+
    (first?'':'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink)"><input type="checkbox" id="sPing" style="width:auto;margin:0"'+(D.settings.pingOff?" checked":"")+'>知らせを止める</label>')+'<span class="note">利用者コード：'+esc(ucode())+'</span>'+(kLine()?'<br>'+kLine():'')+'</div>'}
+
+// ── 気づき・困りごとを送る（文と、開いていた画面・版・機器・利用者コードだけ。帳簿の中身は送らない）
+function openFb(){var f=$("fbForm");f.text.value="";$("fbErr").textContent="";$("fbOk").disabled=false;$("fbDlg").showModal();setTimeout(function(){f.text.focus()},50)}
+$("fbCancel").onclick=function(){$("fbDlg").close()};
+$("fbForm").onsubmit=function(ev){ev.preventDefault();var f=$("fbForm"),t=f.text.value.trim();if(!t){$("fbErr").textContent="気づいたことを書いてください。";return}
+  if(!window.fetch||!navigator.onLine){$("fbErr").textContent="いまはインターネットにつながっていないようです。つながる所で、もう一度お試しください。";return}
+  var body="台帳の気づき・困りごと\n\n種類："+f.kind.value+"\n返事："+(f.reply.checked?"ほしい":"なくてよい")+"\n\n"+t+"\n\n――\n利用者コード："+(ucode()||"（なし）")+"\n開いていた画面："+((TABS.filter(function(x){return x[0]===tab})[0]||[0,tab])[1])+"\n台帳の版："+APP_VER+"\nてこの設定の版："+(D.settings.kRev||"—")+"\n開いた機器："+(MOBILE?"スマホ":"パソコン")+"\n送った日時："+nowStr();
+  $("fbOk").disabled=true;$("fbErr").textContent="";
+  fetch(PING_URL,{method:"POST",body:new URLSearchParams({kind:"台帳の気づき",name:"利用者コード "+(ucode()||"なし"),org:"",email:"info@teko-works.jp",body:body,page:"/daicho/app/"})})
+   .then(function(r){if(r&&r.type!=="opaque"&&!r.ok)throw new Error(r.status);$("fbDlg").close();window.alert("送りました。ありがとうございます。"+(f.reply.checked?"てこ（関）から、お返事します。":""))})
+   .catch(function(){$("fbOk").disabled=false;$("fbErr").textContent="送れませんでした。少し時間をおいて、もう一度お試しください。"})};
+
+// ── 新しい版で変わったこと（版が上がって最初に開いた時に、ホームに1回だけ出す）
+var CHANGES=[
+  ["0.8.1","はじめての方への手引きを付けました（「困った時は」から開けます）。分かりにくい所や困りごとを、台帳から送れるようにしました（「困った時は」の画面から。スマホは「ほか」からも）。"],
+  ["0.8","やよいに取り込むファイルの書き出し、明細の入金と請求のつなぎ、月ごとの確かめ、置き場のフォルダへの自動保存を足しました。"]];
+var SEEN_KEY="teko-daicho-seen";
+function newChanges(){var seen="";try{seen=localStorage.getItem(SEEN_KEY)||""}catch(e){}var cur=CHANGES[0][0];if(seen===cur)return[];
+  if(!seen){try{localStorage.setItem(SEEN_KEY,cur)}catch(e){}return[]}
+  var out=[];for(var i=0;i<CHANGES.length&&CHANGES[i][0]!==seen;i++)out.push(CHANGES[i]);return out}
+function seenChanges(){try{localStorage.setItem(SEEN_KEY,CHANGES[0][0])}catch(e){}}
 
 // ── てこ からの設定（お客さまごと。利用者コードの付いた台帳だけ）
 // てこ（関）が、関の台帳の画面から k/<利用者コード>.json に置く。中身は お客さまを特定しないものだけ：
