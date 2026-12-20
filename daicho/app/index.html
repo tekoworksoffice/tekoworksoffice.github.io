@@ -77,6 +77,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--brass-soft)}
 dialog.dlg{overflow:auto;border:0;border-radius:6px;padding:0;width:min(94vw,560px);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
 dialog.dlg::backdrop{background:rgba(31,29,26,.45)}
 dialog.dlg.wide{width:min(96vw,860px)}
+.onb .onbl{list-style:none;margin:0;padding:0}.onb .onbl li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.onb .mk{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.onb li.done .mk{background:var(--ink);color:#fff;border-color:var(--ink)}.onb li.done .tx b{color:var(--mute);font-weight:400}
+.onb li.now{background:#fbf5e3;margin:0 -10px;padding:8px 10px}.onb .tx{flex:1;min-width:0}.onb .tx small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.onb .bt{flex:none;display:flex;gap:6px;align-items:center}.onb .bt a{font-size:12px;color:var(--brass)}
 .rcpt{display:flex;gap:12px;align-items:flex-start;background:var(--brass-soft);border-radius:4px;padding:10px;margin:0 0 10px}
 .rcpt img{width:120px;max-height:200px;object-fit:contain;background:#fff;border:1px solid var(--line);cursor:zoom-in}
 .rcpt img.big{width:100%;max-height:none;cursor:zoom-out}
@@ -242,9 +247,17 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   <div id="banner"></div>
   <div class="tabs" id="tabs"></div>
   <main id="view"></main>
-  <footer>記録は、この端末と、ご自分の置き場のファイルにだけ残ります。外へは送りません。税の判断と申告書の作成は、この道具では行いません。</footer>
+  <footer id="foot">記録は、この端末と、ご自分の置き場のファイルにだけ残ります。外へは送りません。税の判断と申告書の作成は、この道具では行いません。</footer>
 </div>
 <nav class="bnav" id="bnav"></nav>
+<dialog class="dlg" id="fbDlg"><form method="dialog" id="fbForm"><h2>気づき・困りごとを送る</h2>
+  <p style="margin-top:0">分かりにくい所、うまく動かない所、こうしてほしいこと。小さなことでも、台帳を直す大事な手がかりです。てこ（関）に届きます。</p>
+  <label>どんなこと<select name="kind"><option>使い方が分からない</option><option>うまく動かない・おかしい</option><option>こうしてほしい</option><option>その他</option></select></label>
+  <label>何をしようとして、どうなったか<textarea name="text" rows="5" maxlength="1500" required placeholder="例：カードの明細を読み込もうとしたら、日付が入らなかった"></textarea></label>
+  <p class="note" style="margin:6px 0">金額・取引先の名前・口座などは書かないでください。必要な時は、こちらから別にお聞きします。いっしょに送るのは、開いていた画面、台帳の版、パソコンかスマホか、利用者コードだけです。</p>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="reply" style="width:auto;margin:0" checked>返事がほしい</label>
+  <div class="err" id="fbErr" style="color:var(--red);font-size:13px"></div>
+  <div class="row"><button type="button" id="fbCancel">閉じる</button><button class="on" id="fbOk">送る</button></div></form></dialog>
 <dialog class="dlg" id="menuDlg"><form method="dialog" style="padding-bottom:16px"><h2>ほかの画面</h2><ul class="menu" id="menuList"></ul><div class="row"><button>閉じる</button></div></form></dialog>
 
 <dialog class="dlg" id="entDlg"><form method="dialog" id="entForm">
@@ -366,7 +379,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.8（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.8.1（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -575,12 +588,13 @@ function drawNav(){
   $("nCam").onclick=startCam;
 }
 $("btnMenu").onclick=function(){
-  var M=[["set","設定","屋号、口座・カード、科目、よく使う記録","gear"],["help","困った時は","使い方と、この台帳がすること・しないこと","help"],["imp","明細を読み込む","カード・銀行の明細のファイル（CSV）から","imp"],["open","別の台帳のファイルを開く","置き場のフォルダから選びます","file"]];
+  var M=[["set","設定","屋号、口座・カード、科目、よく使う記録","gear"],["help","困った時は","使い方と、この台帳がすること・しないこと","help"],["fb","気づき・困りごとを送る","分かりにくい所や、こうしてほしいことを、てこへ","help"],["imp","明細を読み込む","カード・銀行の明細のファイル（CSV）から","imp"],["open","別の台帳のファイルを開く","置き場のフォルダから選びます","file"]];
   $("menuList").innerHTML=M.map(function(m){return'<li><button type="button" data-m="'+m[0]+'">'+ic(m[3])+'<span>'+m[1]+'<small>'+m[2]+'</small></span></button></li>'}).join("");
   Array.prototype.forEach.call($("menuList").querySelectorAll("[data-m]"),function(b){b.onclick=function(){var m=b.getAttribute("data-m");$("menuDlg").close();
-    if(m==="imp"){if(D.settings.done)openImp()}else if(m==="open")$("btnOpen").click();else if(D.settings.done)go(m)}});
+    if(m==="fb")openFb();else if(m==="imp"){if(D.settings.done)openImp()}else if(m==="open")$("btnOpen").click();else if(D.settings.done)go(m)}});
   $("menuDlg").showModal()};
 function render(){
+  $("foot").textContent="記録は、この端末と、ご自分の置き場のファイルにだけ残ります。"+(pingOn()?"外へ送るのは、利用の知らせ（件数と日付だけ）です。":"外へは送りません。")+"税の判断と申告書の作成は、この道具では行いません。";
   $("hName").textContent=D.settings.name?D.settings.name+" の台帳":"てこ台帳";
   $("hYear").textContent=D.settings.done?yearSel+"年":"";
   var tabsEl=$("tabs");
@@ -602,6 +616,9 @@ function viewHome(){
   var late=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate&&d.payBy&&d.payBy<t});
   var unpaid=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate}),unpaidSum=unpaid.reduce(function(s,d){return s+d.amount},0);
   var A=[];
+  var NC=D.settings.done?newChanges():[];if(NC.length)A.push('<li><span class="tag">新しい版</span>台帳が新しい版になりました。'+NC.map(function(c){return esc(c[1])}).join(" ")+'データはそのまま使えます。<button class="small" id="qSeen">分かった</button></li>');
+  if(KCONF&&KCONF.notice)A.push('<li><span class="tag">てこから</span>'+esc(KCONF.notice)+'</li>');
+  if(KCONF&&KCONF.end&&KCONF.end>=t&&(new Date(KCONF.end)-new Date(t))/864e5<=14)A.push('<li><span class="tag warn">お約束</span>'+esc(KCONF.kind||"ご利用")+'の期間は '+esc(md(KCONF.end))+' までです。続けるかどうか、てこ（関）からご相談します。</li>');
   if(checkResult&&checkResult.ng.length)checkResult.ng.forEach(function(x){A.push('<li><span class="tag alert">確かめ</span>'+esc(x)+'</li>')});
   late.forEach(function(d){A.push('<li><span class="tag alert">入金</span>期日を過ぎています：<b>'+esc(d.client)+'</b>　'+yen(d.amount)+'円（期日 '+md(d.payBy)+'）<button class="small" data-go="deal">請求を見る</button></li>')});
   if(undecided)A.push('<li><span class="tag warn">記録</span>科目がまだ決まっていない記録が <b>'+undecided+'件</b> あります<button class="small" data-go="ent" data-only="undecided">決める</button></li>');
@@ -619,7 +636,7 @@ function viewHome(){
     '<button class="act" id="qAdd">'+ic("pen")+'<span>手で入れる<small>支払い・入金を1件</small></span></button>'+
     '<button class="act" id="qDeal">'+ic("deal")+'<span>案件・請求<small>相談から入金まで</small></span></button></div>'+
    '<div class="minor"><button class="pill" id="qGal">'+'写真から選ぶ</button>'+(D.tpls.length?'<span class="lbl">よく使う：</span>'+D.tpls.map(function(t){return'<button class="pill tpl" data-tpl="'+t.id+'">'+esc(t.name)+'</button>'}).join(""):'')+'<button class="pill wide" id="qImp">明細を読み込む</button></div>'+
-   '<div class="'+(A.length?(hard?"alerts":"alerts soft"):"alerts calm")+'"><h2>気にかけること'+(A.length?"（"+A.length+"件）":"")+'</h2>'+(A.length?'<ul>'+A.join("")+'</ul>':'<p class="note" style="margin:0">いまは、ありません。</p>')+'</div>'+
+   onbHtml()+'<div class="'+(A.length?(hard?"alerts":"alerts soft"):"alerts calm")+'"><h2>気にかけること'+(A.length?"（"+A.length+"件）":"")+'</h2>'+(A.length?'<ul>'+A.join("")+'</ul>':'<p class="note" style="margin:0">いまは、ありません。</p>')+'</div>'+
    '<section><div class="cardhead"><h2>'+yearSel+'年のいま</h2><select id="selYear">'+yearOptions()+'</select></div><div class="kpis">'+
     '<div class="kpi"><div class="l">売上</div><div class="v">'+yen(T.sales)+'<small>円</small></div><div class="s">請求した額と、入金の記録から</div></div>'+
     '<div class="kpi brass"><div class="l">経費</div><div class="v">'+yen(T.exp)+'<small>円</small></div><div class="s">科目が決まっている支払い</div></div>'+
@@ -630,7 +647,7 @@ function viewHome(){
    '<p class="note" style="margin:0">'+(checkResult?('開いた時の確かめ（'+esc(checkResult.at)+'）：'+(checkResult.ng.length?'<b style="color:var(--red)">'+checkResult.ng.length+'件、見てほしい所があります</b>':'問題ありません')+'。記録 '+D.entries.length+'件、請求 '+D.deals.length+'件。'):'')+'</p>';
   bindYear();bindMonths();
   Array.prototype.forEach.call($("view").querySelectorAll("[data-go]"),function(b){b.onclick=function(){tab=b.getAttribute("data-go");flt.only=b.getAttribute("data-only")||"";flt.month="";flt.acct="";render()}});
-  if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
+  bindOnb();if($("qSeen"))$("qSeen").onclick=function(){seenChanges();render()};if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
 }
 
 function kamokuOptions(kind,cur){
@@ -891,8 +908,8 @@ function dlCsv(rows,name){var text="﻿"+rows.map(function(r){return r.map(csvCe
 var TYPE={bank:"銀行の口座（事業用）",card:"カード（事業用）",cash:"現金（事業用）",own:"個人のお金（事業用ではない財布・口座・カード）"};
 function viewSet(first){
   var S=D.settings;
-  $("view").innerHTML='<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。</p>'+doesHtml():'<h2>設定</h2>')+
-   '<div class="two"><label>屋号・お名前<input id="sName" value="'+esc(S.name)+'" placeholder="例：そら工房"></label><label>台帳を使い始める日<input type="date" id="sStart" value="'+esc(S.start)+'"></label><label>年（1月〜12月）<input type="number" id="sYear" value="'+esc(S.year)+'"></label></div>'+
+  $("view").innerHTML='<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。手順は<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）</a>にあります。</p>'+doesHtml():'<h2>設定</h2>')+
+   pingHtml(first)+'<div class="two"><label>屋号・お名前<input id="sName" value="'+esc(S.name)+'" placeholder="例：そら工房"></label><label>台帳を使い始める日<input type="date" id="sStart" value="'+esc(S.start)+'"></label><label>年（1月〜12月）<input type="number" id="sYear" value="'+esc(S.year)+'"></label></div>'+
    '<h3>口座とカード</h3><p class="note" style="margin:0 0 8px">仕事のお金が出入りする所を、呼び名で入れます（番号は入れません）。個人の財布やカードで立て替えることがあれば、「個人のお金」を1つ足してください。</p>'+
    '<div id="sAccts"></div><button id="sAddA" class="small">＋ 口座・カードを足す</button>'+
    '<div class="guide"><b>年初の残高の入れ方</b><br>銀行の口座：1月1日の時点の残高（通帳やネットバンキングで見られます）。<br>カード：1月1日の時点で、まだ引き落とされていない利用額。<br>現金：1月1日の時点で、仕事用として手元にあった額。<br>前の年の申告で貸借対照表をつくっていれば、その「期末」の数字がそのまま年初の残高です。わからなければ 0 のまま始めて、あとで直せます。</div>'+
@@ -901,7 +918,7 @@ function viewSet(first){
    '<div class="guide"><b>入れ方</b><br>前の年の決算書（青色申告決算書なら「減価償却費の計算」の表）を見て、名前、取得した年月、取得価額、「未償却残高（期末残高）」を写します。今年いくら経費にするか（償却費）の計算と判断は、この道具では行いません。</div>'+
    (first?'':'<h3>科目</h3><div class="chips" id="sKamoku"></div><div class="filters" style="margin-top:8px"><select id="kKind"><option>経費</option><option>収入</option></select><input id="kName" placeholder="足す科目の名前" style="padding:6px 9px;border:1px solid #cfc8b8;border-radius:3px"><button id="kAdd" class="small">足す</button></div>'+
     '<h3>よく使う記録</h3>'+(D.tpls.length?'<div class="chips" id="sTpl">'+D.tpls.map(function(t,i){return'<span>'+esc(t.name)+'<small class="note">　'+esc(t.kamoku||KIND[t.kind])+(t.amount?"・"+yen(t.amount)+"円":"")+'</small><button data-rt="'+i+'" title="外す">×</button></span>'}).join("")+'</div>':'<p class="note" style="margin:0">記録を入れる時に「よく使う記録として残す」を選ぶと、ここに並びます。</p>')+
-    '<h3>だれが直したかの名前（任意）</h3><input id="sUser" value="'+esc(S.user)+'" placeholder="例：空" style="max-width:16em">'+
+    (D.settings.onbHide?'<p class="note"><button type="button" class="small" id="sOnb">導入の手順を、ホームにまた出す</button></p>':'')+'<h3>だれが直したかの名前（任意）</h3><input id="sUser" value="'+esc(S.user)+'" placeholder="例：空" style="max-width:16em">'+
     (CAN_DIR?'<h3>保存の置き場のフォルダ</h3><p class="note" style="margin:0 0 8px">'+(dirH?'いまは「<b>'+esc(dirH.name)+'</b>」につないでいます。変えると数秒で自動で保存し、日ごとの控えを「控え」のフォルダに60日分残します。領収書の写しは「領収書/年-月」に入ります。':'フォルダを選ぶと、保存のたびに同じフォルダへ書き、変えた時は自動で保存します。日ごとの控えも残ります。')+'</p><button class="small" id="sDir">'+(dirH?'別のフォルダにする':'置き場のフォルダを選ぶ')+'</button>'+(dirH?' <button class="small" id="sDirOff">つなぐのをやめる</button>':''):''))+
    '<div class="row" style="display:flex;justify-content:flex-end;margin-top:16px"><button class="on" id="sOk">'+(first?"この内容で始める":"設定を入れる")+'</button></div><div class="err" id="sErr" style="color:var(--red);font-size:13px"></div></section>'+
    (first?'<p class="note">前に使っていた台帳のファイルがある時は、右上の「開く」（スマホは「ほか」）から開いてください。</p>':'');
@@ -925,18 +942,22 @@ function viewSet(first){
     Array.prototype.forEach.call($("view").querySelectorAll("[data-rt]"),function(b){b.onclick=function(){D.tpls.splice(+b.getAttribute("data-rt"),1);touched();render()}});
     drawK();$("kAdd").onclick=function(){var n=$("kName").value.trim();if(!n)return;if(D.kamoku.some(function(k){return k.name===n})){window.alert("同じ名前の科目があります。");return}D.kamoku.push({kind:$("kKind").value,name:n});$("kName").value="";touched();drawK()};
   }
+  if($("sOnb"))$("sOnb").onclick=function(){D.settings.onbHide=false;touched();tab="home";render()};
   $("sOk").onclick=function(){
     var name=$("sName").value.trim();accts=accts.filter(function(a){return a.name.trim()});assets=assets.filter(function(a){return a.name.trim()});
     if(!name){$("sErr").textContent="屋号・お名前を入れてください。";return}
     if(!accts.some(function(a){return a.type!=="own"})&&!accts.length){$("sErr").textContent="口座・カードを1つ、呼び名を付けて入れてください。";return}
     var seen={};if(accts.some(function(a){var d=seen[a.name];seen[a.name]=1;return d})){$("sErr").textContent="同じ呼び名の口座・カードがあります。";return}
+    if(ucode()&&!S.code)S.code=ucode();if($("sPing"))S.pingOff=$("sPing").checked;
     S.name=name;S.start=$("sStart").value;S.year=Math.round(+$("sYear").value)||new Date().getFullYear();S.accts=accts;S.assets=assets;if(!first)S.user=$("sUser").value.trim();
-    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();
+    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();if(!was){if(applyK())render();ping("はじめの設定が済んだ",true)}
     if(!was)$("banner").innerHTML=CAN_DIR?'<div class="banner">設定ができました。右上の「保存する」を押して、台帳を置くフォルダを選んでください（例：ドキュメントの中に「台帳」というフォルダをつくって選ぶ）。次からは、そのフォルダに自動で保存します。</div>':'<div class="banner">設定ができました。右上の「保存する」を押して、台帳のファイルを、わかりやすい置き場に保存してください。次からは「開く」でそのファイルを開きます。</div>';
   };
 }
 
 // ── すること・しないこと（設定の最初の画面と、困った時は、の両方に出す。文はここ1か所）
+var TEBIKI=HOSTED_URL("tebiki/");
+function HOSTED_URL(p){return(location.protocol==="https:"&&/\/daicho\/app\//.test(location.pathname))?p:"https://teko-works.jp/daicho/app/"+p}
 var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、科目ごとに整理する","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
 var DOESNT=["経費になるかどうか、どの科目・区分にするか、の判断","減価償却費の計算、消費税の計算、申告書・決算書の作成（申告は、これまでどおり会計ソフトで）","記録や数字、領収書の写しをお預かりすること（すべて、ご自分の端末と置き場の中に残ります）","記録の写し（バックアップ）を、こちらで持つこと（記録のファイルは、ご自分の端末と置き場にだけあります。消えると戻せないので、ときどきコピーを別の場所にも置いてください）","入力の誤りを見つけること（開いた時に確かめるのは、形の整い方だけです）"];
 function doesHtml(){return'<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0"><div class="guide" style="margin:0"><b>この台帳がすること</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOES.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div><div class="guide" style="margin:0;background:var(--red-soft)"><b>しないこと</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOESNT.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div></div><p class="note" style="margin:0 0 6px">迷う所は「確かめたい」の印を付け、税務署か税理士に確かめてください。申告の内容は、ご本人の責任で確かめてください。</p>'}
@@ -966,9 +987,10 @@ function viewHelp(){
    ["スマホでは、どう使いますか","お知らせした台帳の URL をスマホのブラウザで開き、「ホーム画面に追加」で置いてください（iPhone は Safari の共有ボタンから）。次からはホーム画面から開きます。はじめに右上の「ほか」→「別の台帳のファイルを開く」で、パソコンで保存した台帳のファイルを、置き場のフォルダから選んでください。撮って入れたら「保存する」を押し、同じフォルダに保存します。パソコンでは、そのファイルを開けば続きが見られます。"],
    ["スマホとパソコンの両方で直したら","あとから保存したほうが残ります。使う前に「開く」（スマホは「ほか」の中）で、置き場のいちばん新しいファイルを開いてから入れてください。"],
    ["撮った写真は、どこに残りますか","「入れる」を押すと、写しのファイル（receipt-日付-金額-記号.jpg）を保存する画面が出ます。台帳のファイルと同じ置き場（iCloud Drive や Google ドライブのフォルダなど）を選んでください。記録には、そのファイルの名前が残ります。紙の領収書は、これまでどおり保管してください。"],
-   ["使い方がわからない、動かない","関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
-  $("view").innerHTML='<section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
+   ["使い方がわからない、動かない","「困った時は」の画面の「気づき・困りごとを送る」から送るか、関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
+  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a></p><p style="margin:8px 0 0">分かりにくい所や、こうしてほしいことがあれば、<button type="button" class="small" id="hFb">気づき・困りごとを送る</button></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
    '</section><p class="note" style="text-align:right">'+esc(APP_VER)+'</p>';
+  if($("hFb"))$("hFb").onclick=openFb;
 }
 
 // ── 領収書を撮る・読み取る（読み取りは端末の中だけ。写真も数字も外へ送らない）
@@ -1320,6 +1342,90 @@ $("impForm").onsubmit=function(ev){ev.preventDefault();var f=$("impForm"),m=mapN
   var ms=findMatches(fresh.filter(function(e){return e.kind==="in"}));if(ms.length)showMatches(ms);
 };
 
+// ── 利用の知らせ（利用者コードの付いた台帳だけ。1日1回まで、件数と日付だけを、てこ（関）に知らせる）
+// 送るもの：利用者コード、できごと（開いた・はじめの設定が済んだ）、版、設定が済んだか、記録と案件の件数、今月入れた件数、最後に入れた日、最後に保存した日、置き場のフォルダの有無、パソコンかスマホか。
+// 送らないもの：金額、相手先、内容、メモ、科目、写真、ファイル。送り先は、てこのサイトの相談フォームと同じ受け口（関のメールに届く）。設定で止められる。
+var PING_URL="https://script.google.com/macros/s/AKfycbzTn5hYKEAZrx5kjPSyr3JmMmehF7utvAuqhnEqFuYkdES1syBRy2pf0kzVzSpmwqVc/exec";
+var UCODE=(function(){var q=null;try{q=new URLSearchParams(location.search).get("u")}catch(e){}q=(q&&/^[a-z0-9-]{2,24}$/i.test(q))?q.toLowerCase():null;
+  try{if(q)localStorage.setItem("teko-daicho-u",q);else q=localStorage.getItem("teko-daicho-u")}catch(e){}return q})();
+function ucode(){return(D&&D.settings&&D.settings.code)||UCODE||""}
+function pingOn(){return!!ucode()&&!(D&&D.settings.pingOff)}
+var PING_WHAT="開いた日、はじめの設定が済んだか、記録と案件の件数、今月入れた件数、最後に記録を入れた日と保存した日、台帳の版、パソコンかスマホか";
+function pingBody(ev){var E=D.entries,ym=today().slice(0,7),lastIn="",lastDate="";
+  E.forEach(function(e){var a=String(e.at||"").slice(0,10);if(a>lastIn)lastIn=a;if(e.date>lastDate)lastDate=e.date});
+  return[["利用者コード",ucode()],["できごと",ev],["台帳の版",APP_VER],["はじめの設定",D.settings.done?"済":"まだ"],["記録の件数",E.length],["今月入れた記録",E.filter(function(e){return String(e.at||"").slice(0,7)===ym}).length],
+    ["案件の件数",D.deals.length],["最後に記録を入れた日",lastIn||"—"],["記録の最後の日付",lastDate||"—"],["最後に保存した日時",D.savedAt||"—"],["置き場のフォルダ",dirH?"つないでいる":"なし"],["開いた機器",MOBILE?"スマホ":"パソコン"],["てこの設定の版",D.settings.kRev||"—"],["導入の手順",onbState()],["送った日時",nowStr()]]}
+function ping(ev,force){if(!pingOn()||!window.fetch)return;var k="teko-daicho-ping-"+ucode(),t=today();try{if(!force&&localStorage.getItem(k)===t)return}catch(e){}
+  var rows=pingBody(ev),text="台帳の利用の知らせ（件数と日付だけです。金額・相手先・内容は含みません）\n\n"+rows.map(function(r){return r[0]+"："+r[1]}).join("\n");
+  try{localStorage.setItem(k,t)}catch(e){}
+  fetch(PING_URL,{method:"POST",body:new URLSearchParams({kind:"台帳の利用の知らせ",name:"利用者コード "+ucode(),org:"",email:"info@teko-works.jp",body:text,page:"/daicho/app/"})}).catch(function(){try{localStorage.removeItem(k)}catch(e){}})}
+function pingHtml(first){if(!ucode())return"";
+  return'<div class="guide"><b>試しに使っていただく間の「利用の知らせ」</b><br>この台帳は、使い始めの様子を見守るため、1日1回まで、てこ（関）に<b>件数と日付だけ</b>を知らせます（'+esc(PING_WHAT)+'）。<b>金額・相手先・内容・メモ・写真・ファイルは送りません。</b>'+
+   (first?'':'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink)"><input type="checkbox" id="sPing" style="width:auto;margin:0"'+(D.settings.pingOff?" checked":"")+'>知らせを止める</label>')+'<span class="note">利用者コード：'+esc(ucode())+'</span>'+(kLine()?'<br>'+kLine():'')+'</div>'}
+
+// ── 導入の手順（お客さまが、ひとりで導入を済ませるための道しるべ。済んだかは台帳のデータから判定する）
+// 各手順の「やり方」は手引きの同じ番号へ。済んだ手順の数は、利用の知らせで てこ にも届く（止まっている所が分かる）。
+function onbSteps(){var S=D.settings,E=D.entries,ac=function(t){return S.accts.filter(function(a){return a.type===t})},
+  inAcct=function(L){var ids={};L.forEach(function(a){ids[a.id]=1});return E.some(function(e){return ids[e.acct]})},
+  und=E.filter(function(e){return(e.kind==="in"||e.kind==="out")&&!e.kamoku}).length,last=D.exportLog[D.exportLog.length-1];
+  var L=[
+   {k:"s1",t:"はじめの設定",h:"屋号、使い始める日、口座とカード、1月1日の残高",ok:!!S.done},
+   {k:"s2",t:"置き場のフォルダを決める",h:CAN_DIR?"右上の「保存する」で、台帳を置くフォルダ（OneDrive の中など）を選ぶ。以後は自動で保存":"右上の「保存する」で台帳のファイルを保存し、決めた場所に置く",ok:CAN_DIR?!!dirH:!!D.savedAt,act:["保存する","save"]},
+   {k:"s3",t:"銀行の明細を読み込む",h:"ネットバンキングから明細（CSV）を取り出し、「明細を読み込む」で選ぶ",ok:!ac("bank").length||inAcct(ac("bank")),act:["明細を読み込む","imp"],skip:!ac("bank").length},
+   {k:"s4",t:"カードの明細を読み込む",h:"カード会社のサイトから明細（CSV）を取り出して、同じように読み込む",ok:!ac("card").length||inAcct(ac("card")),act:["明細を読み込む","imp"],skip:!ac("card").length},
+   {k:"s5",t:"科目を決める",h:"「記録」で、科目がまだの行を決める。同じ相手先は次から自動で当たる",ok:E.length>0&&!und,act:["決める","ent"]},
+   {k:"s6",t:"請求を1件入れる",h:"「案件・請求」で、相手・額・源泉徴収・請求日・入金の期日を入れる。入金は明細から自動でつながる",ok:D.deals.length>0,act:["請求を入れる","deal"]},
+   {k:"s7",t:"やよいに書き出して、取り込む",h:"「まとめ」の「やよいに取り込むファイルをつくる」で書き出し、やよいの「インポート」で取り込む",ok:D.exportLog.length>0,act:["書き出す","yayoi"]},
+   {k:"s8",t:"やよいと台帳の数を見比べる",h:last?"やよいの仕訳日記帳で、"+last.range+"の仕訳が "+last.n+"件"+(last.sum!=null?"、金額の合計が "+yen(last.sum)+"円":"")+" か確かめる":"書き出したあと、やよいの仕訳日記帳で、件数と金額の合計が台帳と同じか確かめる",ok:!!S.onbOk,act:last?["合っていた","ok"]:null}];
+  return L.filter(function(x){return!x.skip})}
+function onbHtml(){if(!D.settings.done||D.settings.onbHide)return"";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length;if(n===L.length&&D.settings.onbOk)return"";
+  var cur=L.filter(function(x){return!x.ok})[0];
+  return'<section class="card onb"><div class="cardhead"><h2>導入の手順（'+n+'／'+L.length+' 済み）</h2><button class="link" id="onbHide">しまう</button></div><p class="note" style="margin:0 0 8px">上から順に済ませると、ひとりで導入が終わります。済んだものには、自動で印が付きます。分からない時は「やり方」か、「困った時は」の「気づき・困りごとを送る」から。</p><ol class="onbl">'+
+   L.map(function(x,i){var me=cur&&x.k===cur.k;return'<li class="'+(x.ok?"done":me?"now":"")+'"><span class="mk">'+(x.ok?"✓":(i+1))+'</span><span class="tx"><b>'+esc(x.t)+'</b>'+(me||!x.ok?'<small>'+esc(x.h)+'</small>':'')+'</span><span class="bt">'+(!x.ok&&x.act?'<button class="small'+(me?" on":"")+'" data-onb="'+x.act[1]+'">'+esc(x.act[0])+'</button>':'')+'<a class="small" href="'+TEBIKI+'#'+x.k+'" target="_blank" rel="noopener">やり方</a></span></li>'}).join("")+'</ol></section>'}
+function bindOnb(){if($("onbHide"))$("onbHide").onclick=function(){if(!window.confirm("導入の手順をしまいますか。設定の画面から、また出せます。"))return;D.settings.onbHide=true;touched();render()};
+  Array.prototype.forEach.call($("view").querySelectorAll("[data-onb]"),function(b){b.onclick=function(){var a=b.getAttribute("data-onb");
+    if(a==="save")$("btnSave").click();else if(a==="imp")openImp();else if(a==="ent"){tab="ent";flt.only="undecided";flt.month="";flt.acct="";render()}else if(a==="deal"){tab="deal";render()}else if(a==="yayoi")openYayoi();
+    else if(a==="ok"){var l=D.exportLog[D.exportLog.length-1];if(!window.confirm("やよいの仕訳日記帳の件数と金額の合計が、台帳と同じでしたか。\n（"+l.range+"："+l.n+"件"+(l.sum!=null?"・"+yen(l.sum)+"円":"")+"）\n\n違っていた時は「キャンセル」を押し、「気づき・困りごとを送る」から知らせてください。"))return;D.settings.onbOk=today();touched();ping("導入の手順が済んだ",true);render()}}})}
+function onbState(){if(!D.settings.done)return"0/8";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length,c=L.filter(function(x){return!x.ok})[0];return n+"/"+L.length+(c?"（次："+c.t+"）":"（済）")}
+
+// ── 気づき・困りごとを送る（文と、開いていた画面・版・機器・利用者コードだけ。帳簿の中身は送らない）
+function openFb(){var f=$("fbForm");f.text.value="";$("fbErr").textContent="";$("fbOk").disabled=false;$("fbDlg").showModal();setTimeout(function(){f.text.focus()},50)}
+$("fbCancel").onclick=function(){$("fbDlg").close()};
+$("fbForm").onsubmit=function(ev){ev.preventDefault();var f=$("fbForm"),t=f.text.value.trim();if(!t){$("fbErr").textContent="気づいたことを書いてください。";return}
+  if(!window.fetch||!navigator.onLine){$("fbErr").textContent="いまはインターネットにつながっていないようです。つながる所で、もう一度お試しください。";return}
+  var body="台帳の気づき・困りごと\n\n種類："+f.kind.value+"\n返事："+(f.reply.checked?"ほしい":"なくてよい")+"\n\n"+t+"\n\n――\n利用者コード："+(ucode()||"（なし）")+"\n開いていた画面："+((TABS.filter(function(x){return x[0]===tab})[0]||[0,tab])[1])+"\n台帳の版："+APP_VER+"\nてこの設定の版："+(D.settings.kRev||"—")+"\n開いた機器："+(MOBILE?"スマホ":"パソコン")+"\n送った日時："+nowStr();
+  $("fbOk").disabled=true;$("fbErr").textContent="";
+  fetch(PING_URL,{method:"POST",body:new URLSearchParams({kind:"台帳の気づき",name:"利用者コード "+(ucode()||"なし"),org:"",email:"info@teko-works.jp",body:body,page:"/daicho/app/"})})
+   .then(function(r){if(r&&r.type!=="opaque"&&!r.ok)throw new Error(r.status);$("fbDlg").close();window.alert("送りました。ありがとうございます。"+(f.reply.checked?"てこ（関）から、お返事します。":""))})
+   .catch(function(){$("fbOk").disabled=false;$("fbErr").textContent="送れませんでした。少し時間をおいて、もう一度お試しください。"})};
+
+// ── 新しい版で変わったこと（版が上がって最初に開いた時に、ホームに1回だけ出す）
+var CHANGES=[
+  ["0.8.1","ホームに「導入の手順」を出し、ひとりで導入を済ませられるようにしました。はじめての方への手引きを付けました（「困った時は」から開けます）。分かりにくい所や困りごとを、台帳から送れるようにしました（「困った時は」の画面から。スマホは「ほか」からも）。"],
+  ["0.8","やよいに取り込むファイルの書き出し、明細の入金と請求のつなぎ、月ごとの確かめ、置き場のフォルダへの自動保存を足しました。"]];
+var SEEN_KEY="teko-daicho-seen";
+function newChanges(){var seen="";try{seen=localStorage.getItem(SEEN_KEY)||""}catch(e){}var cur=CHANGES[0][0];if(seen===cur)return[];
+  if(!seen){try{localStorage.setItem(SEEN_KEY,cur)}catch(e){}return[]}
+  var out=[];for(var i=0;i<CHANGES.length&&CHANGES[i][0]!==seen;i++)out.push(CHANGES[i]);return out}
+function seenChanges(){try{localStorage.setItem(SEEN_KEY,CHANGES[0][0])}catch(e){}}
+
+// ── てこ からの設定（お客さまごと。利用者コードの付いた台帳だけ）
+// てこ（関）が、関の台帳の画面から k/<利用者コード>.json に置く。中身は お客さまを特定しないものだけ：
+// rev（設定の版）, kind（試験利用・契約など）, end（期間の終わり）, kamoku（足す科目 [{kind,name}]）, yayoiEd（desktop／online）, yayoiMap（{台帳の名前:{k,h}}）, notice（お知らせの文）。
+// 当てるのは、はじめの設定のあと、rev が上がった時だけ。お客さまが自分で直した名前や科目は上書きしない（足すだけ）。
+var KCONF=null;
+function kKey(){return"teko-daicho-k-"+ucode()}
+function loadK(){if(!ucode())return Promise.resolve(null);try{var c=localStorage.getItem(kKey());if(c)KCONF=JSON.parse(c)}catch(e){}
+  if(!window.fetch)return Promise.resolve(KCONF);
+  return fetch(HOSTED_URL("k/"+ucode()+".json")+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&String(j.code||"").toLowerCase()===ucode()){KCONF=j;try{localStorage.setItem(kKey(),JSON.stringify(j))}catch(e){}}return KCONF}).catch(function(){return KCONF})}
+function applyK(){var k=KCONF;if(!k||!D||!D.settings.done)return false;var rev=+k.rev||0;if(!rev||(+D.settings.kRev||0)>=rev)return false;
+  (Array.isArray(k.kamoku)?k.kamoku:[]).forEach(function(x){var n=x&&String(x.name||"").trim().slice(0,20);if(n&&!D.kamoku.some(function(y){return y.name===n}))D.kamoku.push({kind:x.kind==="収入"?"収入":"経費",name:n})});
+  if(k.yayoiEd&&YED[k.yayoiEd]&&!D.settings.kRev)D.yayoi.ed=k.yayoiEd;
+  var M=k.yayoiMap&&typeof k.yayoiMap==="object"?k.yayoiMap:{};Object.keys(M).forEach(function(n){if(!D.yayoi.map[n]&&M[n])D.yayoi.map[n]={k:String(M[n].k||"").slice(0,24),h:String(M[n].h||"").slice(0,24)}});
+  D.settings.kRev=rev;touched();return true}
+function kLine(){var k=KCONF;if(!k)return"";var t=(k.kind?esc(k.kind):"")+(k.end?"（"+esc(md(k.end))+"まで）":"");return t?'<span class="note">てことのお約束：'+t+'</span>':""}
+
 // ── 月ごとの確かめ（ひと月ずつ済ませる。済みにした月を直す時は、ひと言たずねる）
 function isClosed(date){return!!(date&&D.closes[String(date).slice(0,7)])}
 function closedWarn(dates){var c={};dates.forEach(function(d){if(isClosed(d))c[(+String(d).slice(5,7))+"月"]=1});c=Object.keys(c);if(!c.length)return false;
@@ -1466,9 +1572,9 @@ $("yForm").onsubmit=function(ev){ev.preventDefault();var o=yOpt(),P=yPlan(o);if(
   var where=(CAN_DIR&&dirH)?perm(dirH,true).then(function(ok){if(!ok)throw 0;return Promise.all(files.map(function(x){return writeIn(dirH,"やよいへ/"+x.name,x.bytes)}))}).then(function(){return"置き場のフォルダの「やよいへ」"}):Promise.reject(0);
   where.catch(function(){files.forEach(function(x){dlBytes(x.bytes,x.name)});return"ダウンロードのフォルダ"}).then(function(place){
     P.rows.forEach(function(j){D.exported[j.key]={date:j.date,dr:j.dr,cr:j.cr,amount:j.amount,text:j.text,sig:jsig(j),at:at}});
-    D.exportLog.push({at:at,range:range,n:P.rows.length,ed:o.ed,keys:P.rows.map(function(j){return j.key})});
+    var ysum=P.rows.reduce(function(a,j){return a+(+j.amount||0)},0);D.exportLog.push({at:at,range:range,n:P.rows.length,sum:ysum,ed:o.ed,keys:P.rows.map(function(j){return j.key})});
     $("yDlg").close();changed();
-    $("banner").innerHTML='<div class="banner"><span>やよいに取り込むファイル（'+files.map(function(x){return esc(x.name)}).join("、")+'）を、'+esc(place)+'に書き出しました。'+P.rows.length+'件。やよいの「インポート」（オンラインの版は「弥生データのインポート」）で、このファイルを選んでください。手順は「困った時は」にあります。</span><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'})};
+    $("banner").innerHTML='<div class="banner"><span>やよいに取り込むファイル（'+files.map(function(x){return esc(x.name)}).join("、")+'）を、'+esc(place)+'に書き出しました。'+P.rows.length+'件・金額の合計 '+yen(ysum)+'円（やよいで取り込んだあと、仕訳日記帳の件数と合計が同じか見てください）。やよいの「インポート」（オンラインの版は「弥生データのインポート」）で、このファイルを選んでください。手順は「困った時は」にあります。</span><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'})};
 
 // ── 始まり
 (function(){
@@ -1479,7 +1585,7 @@ $("yForm").onsubmit=function(ev){ev.preventDefault();var o=yOpt(),P=yPlan(o);if(
     render();setDirty(wasDirty);afterStart();return}catch(e){}}
   D=blank();yearSel=D.settings.year;render();setDirty(false);afterStart();
 })();
-function afterStart(){if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
+function afterStart(){loadK().then(function(){if(applyK())render();else if(KCONF&&tab==="home")render()});setTimeout(function(){ping(D.settings.done?"開いた":"開いた（はじめの設定はまだ）")},1500);if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
 </script>
 </body>
 </html>
