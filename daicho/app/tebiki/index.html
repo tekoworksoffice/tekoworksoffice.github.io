@@ -38,6 +38,23 @@ svg.i{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .fix{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:9px 12px;background:#eef4ea;border-radius:5px;font-size:14px;color:#3f5a35;line-height:1.7}
 .fix svg.i{flex:none;width:18px;height:18px;margin-top:4px;stroke-width:1.8}
 @media(max-width:600px){.box.step{grid-template-columns:1fr;gap:8px}.pict{width:56px;height:56px}.pict svg.i{width:30px;height:30px}.map a span.l{display:none}.map .d{width:36px;height:36px}.map svg.i{width:20px;height:20px}}
+.ch{margin-top:40px}.ch .chi{width:36px;height:36px;border-radius:50%;background:var(--brass);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ch::before{display:none}.ch .chi svg.i{width:20px;height:20px;stroke-width:1.8}.chs{display:block;font-family:var(--gothic);font-size:12px;color:var(--mute);font-weight:400}
+ol.flow{list-style:none;padding:0;margin:10px 0;counter-reset:f}
+ol.flow>li{display:grid;grid-template-columns:44px 1fr;gap:12px;margin:0;padding:0 0 14px;position:relative;counter-increment:f}
+ol.flow>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:#e3d6b5}
+.fi{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brass);color:var(--brass);display:flex;align-items:center;justify-content:center;position:relative}
+.fi::after{content:counter(f);position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.fi svg.i{width:22px;height:22px;stroke-width:1.7}
+.ft{display:block;font-size:16px;margin:8px 0 2px}ol.flow p{margin:0;font-size:15px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--brass-soft);border-radius:6px;padding:11px 14px;font-size:14px;margin:10px 0;line-height:1.7}
+.tip svg.i{flex:none;width:20px;height:20px;margin-top:2px;stroke-width:1.8;color:var(--brass)}
+.tip.warn{background:#fbf1dc}.tip.warn svg.i{color:#a06c10}.tip.no{background:var(--red-soft)}.tip.no svg.i{color:#a14a3a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.cd{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;text-align:center}
+.cd svg.i{width:34px;height:34px;stroke-width:1.5;color:var(--brass);display:block;margin:0 auto 6px}
+.cd>b{display:block;font-size:15px;margin-bottom:4px}.cd p{margin:0;font-size:13px;line-height:1.7;color:var(--ink2);text-align:left}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.cd{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;text-align:left}.cd svg.i{grid-row:span 2;margin:2px 0 0;width:30px;height:30px}}
 </style>
 </head>
 <body><div class="wrap">
@@ -45,7 +62,7 @@ svg.i{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 <p class="lead">導入（ひとりで60分ほど）から、毎月の使い方、会計ソフト（やよい）への取り込みまでを、この1ページにまとめました。使っている途中は、台帳の「困った時は」からも開けます。</p>
 <nav class="toc"><a href="#start">1. 導入（8つの手順）</a><a href="#month">2. 毎月の使い方</a><a href="#seikyu">3. 請求と入金</a><a href="#yayoi">4. やよいへ</a><a href="#rcpt">5. 領収書</a><a href="#data">6. データのこと</a><a href="#help">7. 困った時</a></nav>
 
-<h2 id="start">1. 導入（ひとりで、60分ほど）</h2>
+<h2 id="start" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span>1. 導入<small class="chs">ひとりで、60分ほど</small></span></h2>
 <p>台帳のホームに<b>「導入の手順」</b>が出ます。上から順に済ませると、導入が終わります。済んだ手順には、台帳が自動で印を付けます。ここでは、その8つのやり方を書きます。</p>
 <ul class="map" aria-label="導入の8つの手順"><li><a href="#s1"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M18 24h14M18 32h20M18 40h12"/><circle cx="46" cy="40" r="7"/><path d="M46 36v4l3 2"/></svg></span><span class="l">1. はじめの設定</span></a></li><li><a href="#s2"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M8 18h18l5 6h25v26H8z"/><path d="M24 38l6 6 12-12"/></svg></span><span class="l">2. 置き場のフォルダ</span></a></li><li><a href="#s3"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M8 26L32 12l24 14"/><path d="M12 26v20M22 26v20M32 26v20M42 26v20M52 26v20"/><path d="M8 50h48"/></svg></span><span class="l">3. 銀行の明細</span></a></li><li><a href="#s4"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="4"/><path d="M8 26h48"/><path d="M16 40h10"/></svg></span><span class="l">4. カードの明細</span></a></li><li><a href="#s5"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M34 8H52v18L28 50 10 32z"/><circle cx="43" cy="17" r="3"/></svg></span><span class="l">5. 科目を決める</span></a></li><li><a href="#s6"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10"/><path d="M22 30h20M22 38h20M22 46h12"/></svg></span><span class="l">6. 請求を1件</span></a></li><li><a href="#s7"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="34" width="48" height="18" rx="3"/><path d="M32 8v26M22 24l10 10 10-10"/></svg></span><span class="l">7. やよいに書き出す</span></a></li><li><a href="#s8"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M32 10v42M16 52h32"/><path d="M10 22h44"/><path d="M10 22l-6 14h12zM54 22l-6 14h12z"/></svg></span><span class="l">8. やよいと見比べる</span></a></li></ul>
 <div class="note"><b>用意するもの</b>：パソコン（Windows か Mac）の <b>Chrome</b> か <b>Edge</b>／前の年の決算書（青色申告決算書）／ネットバンキングとカード会社のサイトに入るための ID とパスワード（台帳には入れません）／お使いのやよい。<br>途中で分からなくなったら、台帳の「困った時は」の<b>「気づき・困りごとを送る」</b>から、どの手順で止まったかを送ってください。</div>
@@ -135,52 +152,24 @@ svg.i{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 <h3>アプリとして置く（任意）</h3>
 <p>Chrome のアドレス欄の右にある「インストール」の印を押すと、デスクトップから開けるようになります。</p>
 
-<h2 id="month">2. 毎月の使い方（月初めに15〜30分）</h2>
-<p>「いま」の画面の<b>「月ごとの確かめ」</b>に、月ごとの進み具合が並びます。月初めに、前の月の分を次の順で済ませると、申告の前にまとめてする手間がなくなります。</p>
-<ol>
-<li><b>明細を読み込む</b>：銀行とカード会社のサイトで、前の月の明細を <b>CSV</b> で取り出し、「明細を読み込む」で選びます。はじめての明細だけ、どの列が日付・相手先・金額かを選びます（次からは要りません）。同じ明細を2回読み込んでも、重なりません。</li>
-<li><b>科目を決める</b>：科目が未定の行を、表の中で選びます。一度決めた相手先は、次から同じ科目が自動で入ります。</li>
-<li><b>入金を確かめる</b>：銀行の明細を読み込むと、請求と額が合う入金を見つけて、つなぐかをたずねます（3章）。</li>
-<li><b>現金</b>（仕事用の現金がある方だけ）：月末に手元の現金を数えて「まとめ」に入れます。</li>
-<li><b>やよいへ書き出す</b>（4章）→ <b>「済みにする」</b>。</li>
-</ol>
-<div class="note">カードの引き落としは、種類を「移す」にします（口座 → カード）。買い物は使った日に入っているので、引き落としを「支払い」にすると二重になります。</div>
-
-<h2 id="seikyu">3. 請求と入金・源泉徴収</h2>
-<ol>
-<li>請求書を出したら、「案件と請求」の「＋ 入れる」で、相手・額・請求した日を入れます。源泉徴収がある取引先は「10.21％で計算する」を押します（相手先の計算と違う時は、相手先に合わせてください）。同じ取引先の2回目からは、源泉徴収と入金の期日（翌月末など）を自動で当てます。</li>
-<li>入金されたら：銀行の明細を読み込むと、<b>請求の額 − 源泉徴収</b>（振込手数料が引かれた時は1,000円まで少ない額も）と合う入金を探して、つなぐかをたずねます。通帳で見た時は、「入金の確かめ」の「入金があった」を押します。</li>
-<li><b>支払調書との照らし合わせ</b>：年が明けて支払調書が届いたら、「支払金額」と「源泉徴収税額」を、取引先ごとの行に入れます。台帳の合計と合っているかが出ます。支払調書は、相手によっては届かないことがあります。</li>
-</ol>
-<div class="note">前の年に請求して、今年入金されるものは、前の年の請求した日のまま入れ、入金された日を今年にします（今年の売上には数えず、入金と照らし合わせにだけ入ります）。</div>
-
-<h2 id="yayoi">4. やよいへの取り込み</h2>
-<ol>
-<li>「まとめ」の<b>「やよいに取り込むファイルをつくる」</b>を押します。はじめての時だけ、お使いのやよいの種類（パソコンに入れる版／オンラインの版）と、<b>名前の合わせ方</b>（台帳の名前 → やよいの勘定科目・補助科目）を確かめます。やよいに登録されている名前と、1文字も違わないようにします。</li>
-<li>月を選んで「書き出す」。ファイル（やよい取込_….csv）ができます。置き場のフォルダにつないでいれば「やよいへ」のフォルダに入ります。</li>
-<li>やよいで取り込みます。パソコンに入れる版は「ファイル」→「インポート」、オンラインの版は「弥生データのインポート」です。</li>
-<li>やよいの仕訳日記帳で、件数と合計が合っているかを見ます。</li>
-</ol>
-<div class="note">書き出した仕訳には印が付き、次は<b>まだのものだけ</b>を出します。書き出したあとで台帳を直した時は、次の書き出しの時に知らせるので、やよいの側も同じように直してください。書き出したのに取り込まなかった時は、「これまでの書き出し」の「取り消す」で戻せます。</div>
-
-<h2 id="rcpt">5. 領収書</h2>
-<ul>
-<li>パソコンでは「領収書を撮る」で、スキャンした写真のファイルを選びます。スマホでは、その場で撮れます。</li>
-<li>読み取った金額・日付・相手先・内容を、1つずつ確かめます。違う時は、写真のその文字を押すか、指でなぞって囲むと、そこだけ読み直します。</li>
-<li>写しは、置き場のフォルダの「領収書/年-月」に入ります。<b>紙の領収書は、これまでどおり保管してください。</b></li>
-</ul>
-
-<h2 id="data">6. データのこと</h2>
-<div class="box">
-<ul style="margin:0">
-<li>記録は、ご自分のパソコン（と選んだフォルダ）にだけ残ります。てこは、記録・金額・写しを預かりません。</li>
-<li>日ごとの控えを「控え」のフォルダに60日分残します。うっかり消した時は、前の日のファイルを「開く」で開けば戻せます。</li>
-<li>試しに使っていただく間は、使い始めの様子を見守るため、1日1回まで<b>件数と日付だけ</b>をてこに知らせます（金額・相手先・内容・写真は送りません。「設定」で止められます）。</li>
-</ul></div>
-<div class="note no"><b>この台帳がしないこと</b>：経費になるかどうか・科目の判断、減価償却費や消費税の計算、申告書・決算書の作成。申告は、これまでどおり会計ソフトで行い、迷う所は税務署か税理士に確かめてください。</div>
-
-<h2 id="help">7. 困った時</h2>
-<p>台帳の「困った時は」に、よくある問いをまとめています。分からない所・動かない所・こうしてほしい所は、同じ画面の<b>「気づき・困りごとを送る」</b>から送ってください。てこ（関）が受け取り、お返事します。直したものは、台帳を次に開いた時に新しい版として入ります（データはそのまま使えます）。金額・取引先の名前・口座などは書かないでください。</p>
+<h2 id="month" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>2. 毎月の使い方<small class="chs">月初めに15〜30分</small></span></h2>
+<p>台帳の「いま」の画面の<b>「月ごとの確かめ」</b>に、月ごとの進みが並びます。月初めに前の月の分を、次の順に済ませます。申告の前にまとめてする手間がなくなります。</p>
+<ol class="flow"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></span><div><b class="ft">明細を読み込む</b><p>銀行とカード会社のサイトで、前の月の明細を <b>CSV</b> で取り出し、「明細を読み込む」で選びます。列を選ぶのは、はじめての明細だけです。同じ明細を2回読み込んでも、重なりません。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h8v8L11 21 3 13z"/><circle cx="17" cy="7" r="1.3"/></svg></span><div><b class="ft">科目を決める</b><p>科目がまだの行を、表の中で選びます。一度決めた相手先は、次から同じ科目が自動で入ります。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><b class="ft">入金を確かめる</b><p>銀行の明細を読み込むと、請求と額が合う入金を探して、つなぐかをたずねます（3章）。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M12 12v5M9 13h6M9 15.5h6"/></svg></span><div><b class="ft">現金を数える</b><p>仕事用の現金がある方だけ。月末に手元の現金を数えて、「まとめ」に入れます。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M12 3v10M8 9l4 4 4-4"/></svg></span><div><b class="ft">やよいへ書き出す</b><p>4章のとおりに書き出して、やよいに取り込みます。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><div><b class="ft">「済みにする」</b><p>その月の行の「済みにする」を押します。済みにした月を直す時は、台帳がひと言たずねます。</p></div></li></ol>
+<div class="tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><div><b>カードの引き落とし</b>は、種類を「移す」にします（口座 → カード）。買い物は使った日に入っているので、引き落としを「支払い」にすると二重になります。</div></div>
+<h2 id="seikyu" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span>3. 請求と入金・源泉徴収</span></h2>
+<ol class="flow"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><div><b class="ft">請求を入れる</b><p>請求書を出したら、「案件と請求」の「＋ 入れる」で、相手・額・請求した日を入れます。源泉徴収がある取引先は「10.21％で計算する」を押します（相手先の計算と違う時は、相手先に合わせてください）。同じ取引先の2回目からは、源泉徴収と入金の期日を自動で当てます。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><div><b class="ft">入金とつなぐ</b><p>銀行の明細を読み込むと、<b>請求の額 − 源泉徴収</b>と合う入金を探して、つなぐかをたずねます。振込手数料が引かれて1,000円まで少ない時も探します。通帳で見た時は、「入金の確かめ」の「入金があった」を押します。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><b class="ft">支払調書と照らす</b><p>年が明けて支払調書が届いたら、「支払金額」と「源泉徴収税額」を取引先ごとの行に入れます。台帳の合計と合っているかが出ます。支払調書は、相手によっては届かないことがあります。</p></div></li></ol>
+<div class="tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><div><b>前の年に請求して、今年入金されるもの</b>は、請求した日は前の年のまま、入金された日を今年にして入れます。今年の売上には数えず、入金の照らし合わせにだけ入ります。</div></div>
+<h2 id="yayoi" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M12 3v10M8 9l4 4 4-4"/></svg></span><span>4. やよいへの取り込み</span></h2>
+<ol class="flow"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><b class="ft">はじめての時だけ、合わせる</b><p>「まとめ」の<b>「やよいに取り込むファイルをつくる」</b>を押します。お使いのやよいの種類（パソコンに入れる版／オンラインの版）と、<b>名前の合わせ方</b>（台帳の名前 → やよいの勘定科目・補助科目）を確かめます。やよいに登録されている名前と、1文字も違わないようにします。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M12 3v10M8 9l4 4 4-4"/></svg></span><div><b class="ft">月を選んで書き出す</b><p>ファイル（やよい取込_….csv）ができます。置き場のフォルダにつないでいれば、「やよいへ」のフォルダに入ります。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></span><div><b class="ft">やよいで取り込む</b><p>パソコンに入れる版は <kbd>ファイル</kbd> → <kbd>インポート</kbd>、オンラインの版は <kbd>弥生データのインポート</kbd> です。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><div><b class="ft">件数と合計を見比べる</b><p>やよいの仕訳日記帳で、件数と金額の合計が、台帳が書き出した時の数と同じかを見ます。</p></div></li></ol>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5M12 8v4l3 2"/></svg><div><b>あとから直せます。</b>書き出した仕訳には印が付き、次は<b>まだのものだけ</b>を出します。書き出したあとで台帳を直した時は、次の書き出しの時に知らせるので、やよいの側も同じように直してください。書き出したのに取り込まなかった時は、「これまでの書き出し」の「取り消す」で戻せます。</div></div>
+<h2 id="rcpt" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>5. 領収書</span></h2>
+<ol class="flow"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b class="ft">撮る・選ぶ</b><p>パソコンでは「領収書を撮る」で、スキャンした写真のファイルを選びます。スマホでは、その場で撮れます。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v3c0 4-3 7-7 7h-1c-3 0-5-2-6-4l-2-4a2 2 0 0 1 3.4-2L9 13"/></svg></span><div><b class="ft">1つずつ確かめる</b><p>読み取った金額・日付・相手先・内容を、1つずつ確かめます。違う時は、写真のその文字を押すか、指でなぞって囲むと、そこだけ読み直します。</p></div></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><div><b class="ft">写しは置き場に</b><p>写しは、置き場のフォルダの「領収書/年-月」に入ります。</p></div></li></ol>
+<div class="tip warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>紙の領収書は、これまでどおり保管してください。</b>写しは記帳のための控えです。</div></div>
+<h2 id="data" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>6. データのこと</span></h2>
+<div class="cards "><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>手元にだけ残ります</b><p>記録は、ご自分のパソコン（と選んだフォルダ）にだけ残ります。てこは、記録・金額・写しを預かりません。</p></div><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5M12 8v4l3 2"/></svg><b>60日分の控え</b><p>日ごとの控えを「控え」のフォルダに60日分残します。うっかり消した時は、前の日のファイルを「開く」で開けば戻せます。</p></div><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>件数と日付だけを知らせます</b><p>試しに使っていただく間は、1日1回まで<b>件数と日付だけ</b>をてこに知らせます。金額・相手先・内容・写真は送りません。「設定」で止められます。</p></div></div>
+<div class="tip no"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><b>この台帳がしないこと</b>：経費になるかどうか・科目の判断、減価償却費や消費税の計算、申告書・決算書の作成。申告は、これまでどおり会計ソフトで行い、迷う所は税務署か税理士に確かめてください。</div></div>
+<h2 id="help" class="ch"><span class="chi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span>7. 困った時</span></h2>
+<div class="cards "><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><b>よくある問い</b><p>台帳の「困った時は」に、よくある問いをまとめています。</p></div><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>気づき・困りごとを送る</b><p>分からない所・動かない所・こうしてほしい所は、同じ画面の「気づき・困りごとを送る」から。てこ（関）が受け取り、お返事します。金額・取引先の名前・口座などは書かないでください。</p></div><div class="cd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.7 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg><b>直したものは自動で届きます</b><p>直したものは、台帳を次に開いた時に新しい版として入ります。データはそのまま使えます。</p></div></div>
 <p><a class="btn" href="/daicho/app/">台帳を開く</a></p>
 <p class="mute">てこ台帳｜2026年12月版</p>
 </div></body></html>
