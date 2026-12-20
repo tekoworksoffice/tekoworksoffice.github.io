@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>てこ台帳｜はじめての方へ（導入と使い方）</title>
+<style>
+:root{--paper:#faf8f3;--card:#fff;--ink:#1f1d1a;--ink2:#4a4640;--mute:#8a847a;--line:#e6e1d6;--brass:#a8823c;--brass-soft:#f3ecdc;--red-soft:#f6e6e1;
+ --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--gothic:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{font-family:var(--mincho);font-size:26px;margin:0 0 4px;letter-spacing:.06em}
+.lead{color:var(--ink2);margin:0 0 20px}
+h2{font-family:var(--mincho);font-size:19px;margin:34px 0 10px;display:flex;gap:10px;align-items:center}h2::before{content:"";width:4px;height:19px;background:var(--brass)}
+h3{font-size:16px;margin:18px 0 4px}
+ol,ul{padding-left:1.4em;margin:6px 0}li{margin:4px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}
+.note{background:var(--brass-soft);border-radius:4px;padding:10px 14px;font-size:14px;margin:10px 0}
+.no{background:var(--red-soft)}
+a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:700;margin:6px 0}
+nav.toc{font-size:14px}nav.toc a{color:var(--ink2);margin-right:12px;white-space:nowrap}
+small,.mute{color:var(--mute);font-size:13px}
+kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff;font-family:inherit;font-size:14px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>てこ台帳　はじめての方へ</h1>
+<p class="lead">導入から、毎月の使い方、会計ソフト（やよい）への取り込みまでを、この1ページにまとめました。使っている途中は、台帳の「困った時は」からも開けます。</p>
+<nav class="toc"><a href="#start">1. はじめる</a><a href="#month">2. 毎月の使い方</a><a href="#seikyu">3. 請求と入金</a><a href="#yayoi">4. やよいへ</a><a href="#rcpt">5. 領収書</a><a href="#data">6. データのこと</a><a href="#help">7. 困った時</a></nav>
+
+<h2 id="start">1. はじめる（20分ほど）</h2>
+<div class="box">
+<p style="margin-top:0">お知らせした台帳の URL を、パソコンの <b>Chrome</b> か <b>Edge</b> で開きます。</p>
+<ol>
+<li><b>はじめの設定</b>：屋号、使い始める日、口座とカードの呼び名、1月1日の時点の残高を入れます（番号は入れません。わからない残高は 0 で始めて、あとで直せます）。立て替えがある方は「個人のお金」を残しておきます。</li>
+<li><b>続きの資産</b>：前の年の決算書（青色申告決算書の「減価償却費の計算」）を見て、パソコンや機材などの名前、取得した年月、取得価額、未償却残高を写します。</li>
+<li><b>置き場のフォルダを選ぶ</b>：右上の「保存する」を押し、台帳を置くフォルダを選びます。<br><small>おすすめ：OneDrive や Google ドライブの中に「台帳」というフォルダをつくって選ぶ（パソコンが壊れても戻せます）。ブラウザが、このフォルダを見る・変えてよいかをたずねたら、許可してください。</small></li>
+<li><b>アプリとして置く（任意）</b>：Chrome のアドレス欄の右にある「インストール」の印を押すと、デスクトップから開けるようになります。</li>
+</ol>
+<p style="margin-bottom:0">次に開く時は、上に出る<b>「置き場の台帳を開く」</b>を押します。そのあとは、入れるたびに数秒で自動で保存します。</p>
+</div>
+
+<h2 id="month">2. 毎月の使い方（月初めに15〜30分）</h2>
+<p>「いま」の画面の<b>「月ごとの確かめ」</b>に、月ごとの進み具合が並びます。月初めに、前の月の分を次の順で済ませると、申告の前にまとめてする手間がなくなります。</p>
+<ol>
+<li><b>明細を読み込む</b>：銀行とカード会社のサイトで、前の月の明細を <b>CSV</b> で取り出し、「明細を読み込む」で選びます。はじめての明細だけ、どの列が日付・相手先・金額かを選びます（次からは要りません）。同じ明細を2回読み込んでも、重なりません。</li>
+<li><b>科目を決める</b>：科目が未定の行を、表の中で選びます。一度決めた相手先は、次から同じ科目が自動で入ります。</li>
+<li><b>入金を確かめる</b>：銀行の明細を読み込むと、請求と額が合う入金を見つけて、つなぐかをたずねます（3章）。</li>
+<li><b>現金</b>（仕事用の現金がある方だけ）：月末に手元の現金を数えて「まとめ」に入れます。</li>
+<li><b>やよいへ書き出す</b>（4章）→ <b>「済みにする」</b>。</li>
+</ol>
+<div class="note">カードの引き落としは、種類を「移す」にします（口座 → カード）。買い物は使った日に入っているので、引き落としを「支払い」にすると二重になります。</div>
+
+<h2 id="seikyu">3. 請求と入金・源泉徴収</h2>
+<ol>
+<li>請求書を出したら、「案件と請求」の「＋ 入れる」で、相手・額・請求した日を入れます。源泉徴収がある取引先は「10.21％で計算する」を押します（相手先の計算と違う時は、相手先に合わせてください）。同じ取引先の2回目からは、源泉徴収と入金の期日（翌月末など）を自動で当てます。</li>
+<li>入金されたら：銀行の明細を読み込むと、<b>請求の額 − 源泉徴収</b>（振込手数料が引かれた時は1,000円まで少ない額も）と合う入金を探して、つなぐかをたずねます。通帳で見た時は、「入金の確かめ」の「入金があった」を押します。</li>
+<li><b>支払調書との照らし合わせ</b>：年が明けて支払調書が届いたら、「支払金額」と「源泉徴収税額」を、取引先ごとの行に入れます。台帳の合計と合っているかが出ます。支払調書は、相手によっては届かないことがあります。</li>
+</ol>
+<div class="note">前の年に請求して、今年入金されるものは、前の年の請求した日のまま入れ、入金された日を今年にします（今年の売上には数えず、入金と照らし合わせにだけ入ります）。</div>
+
+<h2 id="yayoi">4. やよいへの取り込み</h2>
+<ol>
+<li>「まとめ」の<b>「やよいに取り込むファイルをつくる」</b>を押します。はじめての時だけ、お使いのやよいの種類（パソコンに入れる版／オンラインの版）と、<b>名前の合わせ方</b>（台帳の名前 → やよいの勘定科目・補助科目）を確かめます。やよいに登録されている名前と、1文字も違わないようにします。</li>
+<li>月を選んで「書き出す」。ファイル（やよい取込_….csv）ができます。置き場のフォルダにつないでいれば「やよいへ」のフォルダに入ります。</li>
+<li>やよいで取り込みます。パソコンに入れる版は「ファイル」→「インポート」、オンラインの版は「弥生データのインポート」です。</li>
+<li>やよいの仕訳日記帳で、件数と合計が合っているかを見ます。</li>
+</ol>
+<div class="note">書き出した仕訳には印が付き、次は<b>まだのものだけ</b>を出します。書き出したあとで台帳を直した時は、次の書き出しの時に知らせるので、やよいの側も同じように直してください。書き出したのに取り込まなかった時は、「これまでの書き出し」の「取り消す」で戻せます。</div>
+
+<h2 id="rcpt">5. 領収書</h2>
+<ul>
+<li>パソコンでは「領収書を撮る」で、スキャンした写真のファイルを選びます。スマホでは、その場で撮れます。</li>
+<li>読み取った金額・日付・相手先・内容を、1つずつ確かめます。違う時は、写真のその文字を押すか、指でなぞって囲むと、そこだけ読み直します。</li>
+<li>写しは、置き場のフォルダの「領収書/年-月」に入ります。<b>紙の領収書は、これまでどおり保管してください。</b></li>
+</ul>
+
+<h2 id="data">6. データのこと</h2>
+<div class="box">
+<ul style="margin:0">
+<li>記録は、ご自分のパソコン（と選んだフォルダ）にだけ残ります。てこは、記録・金額・写しを預かりません。</li>
+<li>日ごとの控えを「控え」のフォルダに60日分残します。うっかり消した時は、前の日のファイルを「開く」で開けば戻せます。</li>
+<li>試しに使っていただく間は、使い始めの様子を見守るため、1日1回まで<b>件数と日付だけ</b>をてこに知らせます（金額・相手先・内容・写真は送りません。「設定」で止められます）。</li>
+</ul></div>
+<div class="note no"><b>この台帳がしないこと</b>：経費になるかどうか・科目の判断、減価償却費や消費税の計算、申告書・決算書の作成。申告は、これまでどおり会計ソフトで行い、迷う所は税務署か税理士に確かめてください。</div>
+
+<h2 id="help">7. 困った時</h2>
+<p>台帳の「困った時は」に、よくある問いをまとめています。わからない所・動かない所は、関（てこ）に LINE でそのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。</p>
+<p><a class="btn" href="/daicho/app/">台帳を開く</a></p>
+<p class="mute">てこ台帳｜2026年12月版</p>
+</div></body></html>

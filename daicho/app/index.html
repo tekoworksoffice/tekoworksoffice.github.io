@@ -242,7 +242,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   <div id="banner"></div>
   <div class="tabs" id="tabs"></div>
   <main id="view"></main>
-  <footer>記録は、この端末と、ご自分の置き場のファイルにだけ残ります。外へは送りません。税の判断と申告書の作成は、この道具では行いません。</footer>
+  <footer id="foot">記録は、この端末と、ご自分の置き場のファイルにだけ残ります。外へは送りません。税の判断と申告書の作成は、この道具では行いません。</footer>
 </div>
 <nav class="bnav" id="bnav"></nav>
 <dialog class="dlg" id="menuDlg"><form method="dialog" style="padding-bottom:16px"><h2>ほかの画面</h2><ul class="menu" id="menuList"></ul><div class="row"><button>閉じる</button></div></form></dialog>
@@ -366,7 +366,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.8（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.8.1（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -581,6 +581,7 @@ $("btnMenu").onclick=function(){
     if(m==="imp"){if(D.settings.done)openImp()}else if(m==="open")$("btnOpen").click();else if(D.settings.done)go(m)}});
   $("menuDlg").showModal()};
 function render(){
+  $("foot").textContent="記録は、この端末と、ご自分の置き場のファイルにだけ残ります。"+(pingOn()?"外へ送るのは、利用の知らせ（件数と日付だけ）です。":"外へは送りません。")+"税の判断と申告書の作成は、この道具では行いません。";
   $("hName").textContent=D.settings.name?D.settings.name+" の台帳":"てこ台帳";
   $("hYear").textContent=D.settings.done?yearSel+"年":"";
   var tabsEl=$("tabs");
@@ -891,8 +892,8 @@ function dlCsv(rows,name){var text="﻿"+rows.map(function(r){return r.map(csvCe
 var TYPE={bank:"銀行の口座（事業用）",card:"カード（事業用）",cash:"現金（事業用）",own:"個人のお金（事業用ではない財布・口座・カード）"};
 function viewSet(first){
   var S=D.settings;
-  $("view").innerHTML='<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。</p>'+doesHtml():'<h2>設定</h2>')+
-   '<div class="two"><label>屋号・お名前<input id="sName" value="'+esc(S.name)+'" placeholder="例：そら工房"></label><label>台帳を使い始める日<input type="date" id="sStart" value="'+esc(S.start)+'"></label><label>年（1月〜12月）<input type="number" id="sYear" value="'+esc(S.year)+'"></label></div>'+
+  $("view").innerHTML='<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。手順は<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）</a>にあります。</p>'+doesHtml():'<h2>設定</h2>')+
+   pingHtml(first)+'<div class="two"><label>屋号・お名前<input id="sName" value="'+esc(S.name)+'" placeholder="例：そら工房"></label><label>台帳を使い始める日<input type="date" id="sStart" value="'+esc(S.start)+'"></label><label>年（1月〜12月）<input type="number" id="sYear" value="'+esc(S.year)+'"></label></div>'+
    '<h3>口座とカード</h3><p class="note" style="margin:0 0 8px">仕事のお金が出入りする所を、呼び名で入れます（番号は入れません）。個人の財布やカードで立て替えることがあれば、「個人のお金」を1つ足してください。</p>'+
    '<div id="sAccts"></div><button id="sAddA" class="small">＋ 口座・カードを足す</button>'+
    '<div class="guide"><b>年初の残高の入れ方</b><br>銀行の口座：1月1日の時点の残高（通帳やネットバンキングで見られます）。<br>カード：1月1日の時点で、まだ引き落とされていない利用額。<br>現金：1月1日の時点で、仕事用として手元にあった額。<br>前の年の申告で貸借対照表をつくっていれば、その「期末」の数字がそのまま年初の残高です。わからなければ 0 のまま始めて、あとで直せます。</div>'+
@@ -930,13 +931,16 @@ function viewSet(first){
     if(!name){$("sErr").textContent="屋号・お名前を入れてください。";return}
     if(!accts.some(function(a){return a.type!=="own"})&&!accts.length){$("sErr").textContent="口座・カードを1つ、呼び名を付けて入れてください。";return}
     var seen={};if(accts.some(function(a){var d=seen[a.name];seen[a.name]=1;return d})){$("sErr").textContent="同じ呼び名の口座・カードがあります。";return}
+    if(ucode()&&!S.code)S.code=ucode();if($("sPing"))S.pingOff=$("sPing").checked;
     S.name=name;S.start=$("sStart").value;S.year=Math.round(+$("sYear").value)||new Date().getFullYear();S.accts=accts;S.assets=assets;if(!first)S.user=$("sUser").value.trim();
-    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();
+    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();if(!was)ping("はじめの設定が済んだ",true);
     if(!was)$("banner").innerHTML=CAN_DIR?'<div class="banner">設定ができました。右上の「保存する」を押して、台帳を置くフォルダを選んでください（例：ドキュメントの中に「台帳」というフォルダをつくって選ぶ）。次からは、そのフォルダに自動で保存します。</div>':'<div class="banner">設定ができました。右上の「保存する」を押して、台帳のファイルを、わかりやすい置き場に保存してください。次からは「開く」でそのファイルを開きます。</div>';
   };
 }
 
 // ── すること・しないこと（設定の最初の画面と、困った時は、の両方に出す。文はここ1か所）
+var TEBIKI=HOSTED_URL("tebiki/");
+function HOSTED_URL(p){return(location.protocol==="https:"&&/\/daicho\/app\//.test(location.pathname))?p:"https://teko-works.jp/daicho/app/"+p}
 var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、科目ごとに整理する","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
 var DOESNT=["経費になるかどうか、どの科目・区分にするか、の判断","減価償却費の計算、消費税の計算、申告書・決算書の作成（申告は、これまでどおり会計ソフトで）","記録や数字、領収書の写しをお預かりすること（すべて、ご自分の端末と置き場の中に残ります）","記録の写し（バックアップ）を、こちらで持つこと（記録のファイルは、ご自分の端末と置き場にだけあります。消えると戻せないので、ときどきコピーを別の場所にも置いてください）","入力の誤りを見つけること（開いた時に確かめるのは、形の整い方だけです）"];
 function doesHtml(){return'<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0"><div class="guide" style="margin:0"><b>この台帳がすること</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOES.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div><div class="guide" style="margin:0;background:var(--red-soft)"><b>しないこと</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOESNT.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div></div><p class="note" style="margin:0 0 6px">迷う所は「確かめたい」の印を付け、税務署か税理士に確かめてください。申告の内容は、ご本人の責任で確かめてください。</p>'}
@@ -967,7 +971,7 @@ function viewHelp(){
    ["スマホとパソコンの両方で直したら","あとから保存したほうが残ります。使う前に「開く」（スマホは「ほか」の中）で、置き場のいちばん新しいファイルを開いてから入れてください。"],
    ["撮った写真は、どこに残りますか","「入れる」を押すと、写しのファイル（receipt-日付-金額-記号.jpg）を保存する画面が出ます。台帳のファイルと同じ置き場（iCloud Drive や Google ドライブのフォルダなど）を選んでください。記録には、そのファイルの名前が残ります。紙の領収書は、これまでどおり保管してください。"],
    ["使い方がわからない、動かない","関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
-  $("view").innerHTML='<section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
+  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
    '</section><p class="note" style="text-align:right">'+esc(APP_VER)+'</p>';
 }
 
@@ -1320,6 +1324,27 @@ $("impForm").onsubmit=function(ev){ev.preventDefault();var f=$("impForm"),m=mapN
   var ms=findMatches(fresh.filter(function(e){return e.kind==="in"}));if(ms.length)showMatches(ms);
 };
 
+// ── 利用の知らせ（利用者コードの付いた台帳だけ。1日1回まで、件数と日付だけを、てこ（関）に知らせる）
+// 送るもの：利用者コード、できごと（開いた・はじめの設定が済んだ）、版、設定が済んだか、記録と案件の件数、今月入れた件数、最後に入れた日、最後に保存した日、置き場のフォルダの有無、パソコンかスマホか。
+// 送らないもの：金額、相手先、内容、メモ、科目、写真、ファイル。送り先は、てこのサイトの相談フォームと同じ受け口（関のメールに届く）。設定で止められる。
+var PING_URL="https://script.google.com/macros/s/AKfycbzTn5hYKEAZrx5kjPSyr3JmMmehF7utvAuqhnEqFuYkdES1syBRy2pf0kzVzSpmwqVc/exec";
+var UCODE=(function(){var q=null;try{q=new URLSearchParams(location.search).get("u")}catch(e){}q=(q&&/^[a-z0-9-]{2,24}$/i.test(q))?q.toLowerCase():null;
+  try{if(q)localStorage.setItem("teko-daicho-u",q);else q=localStorage.getItem("teko-daicho-u")}catch(e){}return q})();
+function ucode(){return(D&&D.settings&&D.settings.code)||UCODE||""}
+function pingOn(){return!!ucode()&&!(D&&D.settings.pingOff)}
+var PING_WHAT="開いた日、はじめの設定が済んだか、記録と案件の件数、今月入れた件数、最後に記録を入れた日と保存した日、台帳の版、パソコンかスマホか";
+function pingBody(ev){var E=D.entries,ym=today().slice(0,7),lastIn="",lastDate="";
+  E.forEach(function(e){var a=String(e.at||"").slice(0,10);if(a>lastIn)lastIn=a;if(e.date>lastDate)lastDate=e.date});
+  return[["利用者コード",ucode()],["できごと",ev],["台帳の版",APP_VER],["はじめの設定",D.settings.done?"済":"まだ"],["記録の件数",E.length],["今月入れた記録",E.filter(function(e){return String(e.at||"").slice(0,7)===ym}).length],
+    ["案件の件数",D.deals.length],["最後に記録を入れた日",lastIn||"—"],["記録の最後の日付",lastDate||"—"],["最後に保存した日時",D.savedAt||"—"],["置き場のフォルダ",dirH?"つないでいる":"なし"],["開いた機器",MOBILE?"スマホ":"パソコン"],["送った日時",nowStr()]]}
+function ping(ev,force){if(!pingOn()||!window.fetch)return;var k="teko-daicho-ping-"+ucode(),t=today();try{if(!force&&localStorage.getItem(k)===t)return}catch(e){}
+  var rows=pingBody(ev),text="台帳の利用の知らせ（件数と日付だけです。金額・相手先・内容は含みません）\n\n"+rows.map(function(r){return r[0]+"："+r[1]}).join("\n");
+  try{localStorage.setItem(k,t)}catch(e){}
+  fetch(PING_URL,{method:"POST",body:new URLSearchParams({kind:"台帳の利用の知らせ",name:"利用者コード "+ucode(),org:"",email:"info@teko-works.jp",body:text,page:"/daicho/app/"})}).catch(function(){try{localStorage.removeItem(k)}catch(e){}})}
+function pingHtml(first){if(!ucode())return"";
+  return'<div class="guide"><b>試しに使っていただく間の「利用の知らせ」</b><br>この台帳は、使い始めの様子を見守るため、1日1回まで、てこ（関）に<b>件数と日付だけ</b>を知らせます（'+esc(PING_WHAT)+'）。<b>金額・相手先・内容・メモ・写真・ファイルは送りません。</b>'+
+   (first?'':'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink)"><input type="checkbox" id="sPing" style="width:auto;margin:0"'+(D.settings.pingOff?" checked":"")+'>知らせを止める</label>')+'<span class="note">利用者コード：'+esc(ucode())+'</span></div>'}
+
 // ── 月ごとの確かめ（ひと月ずつ済ませる。済みにした月を直す時は、ひと言たずねる）
 function isClosed(date){return!!(date&&D.closes[String(date).slice(0,7)])}
 function closedWarn(dates){var c={};dates.forEach(function(d){if(isClosed(d))c[(+String(d).slice(5,7))+"月"]=1});c=Object.keys(c);if(!c.length)return false;
@@ -1479,7 +1504,7 @@ $("yForm").onsubmit=function(ev){ev.preventDefault();var o=yOpt(),P=yPlan(o);if(
     render();setDirty(wasDirty);afterStart();return}catch(e){}}
   D=blank();yearSel=D.settings.year;render();setDirty(false);afterStart();
 })();
-function afterStart(){if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
+function afterStart(){setTimeout(function(){ping(D.settings.done?"開いた":"開いた（はじめの設定はまだ）")},1500);if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
 </script>
 </body>
 </html>
