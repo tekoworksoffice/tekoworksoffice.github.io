@@ -380,15 +380,15 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   <div class="row"><button type="button" id="impCancel">やめる</button><button class="on" id="impOk" disabled>読み込む</button></div>
 </form></dialog>
 <dialog class="dlg wide" id="yDlg"><form method="dialog" id="yForm">
-  <h2>やよいに取り込むファイルをつくる <small id="yYear" class="note"></small></h2>
-  <p class="note" style="margin-top:0">台帳の仕訳を、やよい（弥生）の「インポート」で読める形（弥生インポート形式・Shift_JIS の CSV）で書き出します。この端末の中でつくり、外へは送りません。</p>
+  <h2><span id="yTtl">やよいに取り込むファイルをつくる</span> <small id="yYear" class="note"></small></h2>
+  <p class="note" style="margin-top:0" id="yLead"></p>
   <div class="grid">
-    <label class="full">お使いのやよい<select name="ed"><option value="desktop">やよいの青色申告・弥生会計（パソコンに入れる版）</option><option value="online">やよいの青色申告 オンライン・弥生会計 オンライン</option></select></label>
+    <label class="full">お使いの会計ソフト<select name="ed"><option value="desktop">やよいの青色申告・弥生会計（パソコンに入れる版）</option><option value="online">やよいの青色申告 オンライン・弥生会計 オンライン</option><option value="mf">マネーフォワード クラウド確定申告</option></select></label>
     <label>はじめの月<select name="from"></select></label><label>おわりの月<select name="to"></select></label>
     <label class="full" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="onlyNew" style="width:auto;margin:0" checked>まだ書き出していない仕訳だけ（ふだんはこれ。二重に入るのを防ぎます）</label>
   </div>
   <div id="yBody"></div>
-  <p class="note">消費税は、免税事業者（インボイスの登録なし）の形で書き出します（税区分は、パソコンの版は「対象外」、オンラインの版は空けて、やよいの設定に任せます）。課税事業者になった時は、書き出しの形を合わせ直すので、関にお知らせください。</p>
+  <p class="note"><span id="yTax"></span>課税事業者になった時は、書き出しの形を合わせ直すので、関にお知らせください。</p>
   <div id="yLog"></div>
   <div class="row"><button type="button" id="yCancel">閉じる</button><button class="on" id="yOk">書き出す</button></div>
 </form></dialog>
@@ -408,7 +408,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.8.3（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.9（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -897,8 +897,8 @@ function viewSum(){
    '<table><thead><tr><th>名前</th><th>種類</th><th class="num">年初の残高</th><th class="num">いまの残高（台帳の上）</th></tr></thead><tbody>'+D.settings.accts.filter(function(a){return a.type!=="own"}).map(function(a){return'<tr><td>'+esc(a.name)+'</td><td>'+TYPE[a.type]+'</td><td class="num">'+yen(a.opening)+'</td><td class="num">'+yen(B[a.id])+(a.type==="card"?'<span class="sub">まだ引き落とされていない額</span>':'')+'</td></tr>'}).join("")+'</tbody></table></section>'+
    projHtml()+cashHtml()+
    '<section class="card"><h2>資産の一覧</h2>'+(D.settings.assets.length?'<table><thead><tr><th>名前</th><th>取得した年月</th><th class="num">取得価額</th><th class="num">年初の未償却残高</th></tr></thead><tbody>'+D.settings.assets.map(function(a){return'<tr><td>'+esc(a.name)+'</td><td>'+esc(a.acquired||"—")+'</td><td class="num">'+yen(a.cost)+'</td><td class="num">'+yen(a.book)+'</td></tr>'}).join("")+'</tbody></table>':'<p class="empty">入っていません。</p>')+'<p class="note">足す・直すのは「設定」から。今年の減価償却費の計算と判断は、ご自分か税理士の方で行ってください。</p></section>'+
-   '<section class="card"><h2>書き出す</h2><div class="filters"><button class="on" id="xY">やよいに取り込むファイルをつくる</button><button id="xJ">仕訳の一覧（CSV）</button><button id="xF">確かめたい印の一覧（CSV）</button></div>'+
-   '<p class="note" style="margin:0">やよいの書き出しは、まだ書き出していない仕訳だけを出します（'+yearSel+'年でまだのもの '+journal().filter(function(j){return j.date.slice(0,4)===String(yearSel)&&!D.exported[j.key]}).length+'件）。仕訳の一覧は、日付・借方・貸方・金額・摘要の並びで、見て確かめる時や、税理士に渡す時に使います。確かめたい印は、いま '+fl.length+'件。</p></section>';
+   '<section class="card"><h2>書き出す</h2><div class="filters"><button class="on" id="xY">'+SN()+'に取り込むファイルをつくる</button><button id="xJ">仕訳の一覧（CSV）</button><button id="xF">確かめたい印の一覧（CSV）</button></div>'+
+   '<p class="note" style="margin:0">'+SN()+'の書き出しは、まだ書き出していない仕訳だけを出します（'+yearSel+'年でまだのもの '+journal().filter(function(j){return j.date.slice(0,4)===String(yearSel)&&!D.exported[j.key]}).length+'件）。仕訳の一覧は、日付・借方・貸方・金額・摘要の並びで、見て確かめる時や、税理士に渡す時に使います。確かめたい印は、いま '+fl.length+'件。</p></section>';
   bindYear();
   Array.prototype.forEach.call($("view").querySelectorAll("input[data-count]"),function(i){i.onchange=function(){var a=i.getAttribute("data-count"),ym=i.getAttribute("data-ym");D.counts[a]=D.counts[a]||{};var v=i.value.replace(/[,，円\s]/g,"");if(v==="")delete D.counts[a][ym];else D.counts[a][ym]=Math.round(+v)||0;changed()}});
   $("xY").onclick=openYayoi;
@@ -949,6 +949,7 @@ function viewSet(first){
     '<h3>よく使う記録</h3>'+(D.tpls.length?'<div class="chips" id="sTpl">'+D.tpls.map(function(t,i){return'<span>'+esc(t.name)+'<small class="note">　'+esc(t.kamoku||KIND[t.kind])+(t.amount?"・"+yen(t.amount)+"円":"")+'</small><button data-rt="'+i+'" title="外す">×</button></span>'}).join("")+'</div>':'<p class="note" style="margin:0">記録を入れる時に「よく使う記録として残す」を選ぶと、ここに並びます。</p>')+
     (D.settings.onbHide?'<p class="note"><button type="button" class="small" id="sOnb">導入の手順を、ホームにまた出す</button></p>':'')+'<h3>だれが直したかの名前（任意）</h3><input id="sUser" value="'+esc(S.user)+'" placeholder="例：空" style="max-width:16em">'+
     (CAN_DIR?'<h3>保存の置き場のフォルダ</h3><p class="note" style="margin:0 0 8px">'+(dirH?'いまは「<b>'+esc(dirH.name)+'</b>」につないでいます。変えると数秒で自動で保存し、日ごとの控えを「控え」のフォルダに60日分残します。領収書の写しは「領収書/年-月」に入ります。':'フォルダを選ぶと、保存のたびに同じフォルダへ書き、変えた時は自動で保存します。日ごとの控えも残ります。')+'</p><button class="small" id="sDir">'+(dirH?'別のフォルダにする':'置き場のフォルダを選ぶ')+'</button>'+(dirH?' <button class="small" id="sDirOff">つなぐのをやめる</button>':''):''))+
+   (first?'<label class="riyou" style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;background:var(--brass-soft,#f3ecdc);border-radius:6px;font-size:14px;line-height:1.7"><input type="checkbox" id="sRiyou" style="width:20px;height:20px;margin:2px 0 0;flex:none"><span>「<a href="'+RIYOU+'" target="_blank" rel="noopener">ご利用にあたって</a>」（データはお客さまの手元にだけ残ること、てこに届くもの、期間と料金）を読みました</span></label>':'<p class="note" style="margin-top:14px"><a href="'+RIYOU+'" target="_blank" rel="noopener">ご利用にあたって（データの扱い・期間と料金）</a>'+(S.riyouOk?'　'+esc(S.riyouOk)+' に読みました':'')+'</p>')+
    '<div class="row" style="display:flex;justify-content:flex-end;margin-top:16px"><button class="on" id="sOk">'+(first?"この内容で始める":"設定を入れる")+'</button></div><div class="err" id="sErr" style="color:var(--red);font-size:13px"></div></section>'+
    (first?'<p class="note">前に使っていた台帳のファイルがある時は、右上の「開く」（スマホは「ほか」）から開いてください。</p>':'');
   var accts=S.accts.map(function(a){return Object.assign({},a)}),assets=S.assets.map(function(a){return Object.assign({},a)});
@@ -975,9 +976,10 @@ function viewSet(first){
   $("sOk").onclick=function(){
     var name=$("sName").value.trim();accts=accts.filter(function(a){return a.name.trim()});assets=assets.filter(function(a){return a.name.trim()});
     if(!name){$("sErr").textContent="屋号・お名前を入れてください。";return}
+    if(first&&$("sRiyou")&&!$("sRiyou").checked){$("sErr").textContent="「ご利用にあたって」を読んで、印を付けてください。";return}
     if(!accts.some(function(a){return a.type!=="own"})&&!accts.length){$("sErr").textContent="口座・カードを1つ、呼び名を付けて入れてください。";return}
     var seen={};if(accts.some(function(a){var d=seen[a.name];seen[a.name]=1;return d})){$("sErr").textContent="同じ呼び名の口座・カードがあります。";return}
-    if(ucode()&&!S.code)S.code=ucode();if($("sPing"))S.pingOff=$("sPing").checked;
+    if(ucode()&&!S.code)S.code=ucode();if($("sPing"))S.pingOff=$("sPing").checked;if(first&&!S.riyouOk)S.riyouOk=today();
     S.name=name;S.start=$("sStart").value;S.year=Math.round(+$("sYear").value)||new Date().getFullYear();S.accts=accts;S.assets=assets;if(!first)S.user=$("sUser").value.trim();
     var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();if(!was){if(applyK())render();ping("はじめの設定が済んだ",true)}
     if(!was)$("banner").innerHTML=CAN_DIR?'<div class="banner">設定ができました。右上の「保存する」を押して、台帳を置くフォルダを選んでください（例：ドキュメントの中に「台帳」というフォルダをつくって選ぶ）。次からは、そのフォルダに自動で保存します。</div>':'<div class="banner">設定ができました。右上の「保存する」を押して、台帳のファイルを、わかりやすい置き場に保存してください。次からは「開く」でそのファイルを開きます。</div>';
@@ -985,9 +987,9 @@ function viewSet(first){
 }
 
 // ── すること・しないこと（設定の最初の画面と、困った時は、の両方に出す。文はここ1か所）
-var TEBIKI=HOSTED_URL("tebiki/");
+var TEBIKI=HOSTED_URL("tebiki/"),RIYOU=HOSTED_URL("riyou/");
 function HOSTED_URL(p){return(location.protocol==="https:"&&/\/daicho\/app\//.test(location.pathname))?p:"https://teko-works.jp/daicho/app/"+p}
-var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、科目ごとに整理する","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
+var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、科目ごとに整理する","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい・マネーフォワード クラウド確定申告）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
 var DOESNT=["経費になるかどうか、どの科目・区分にするか、の判断","減価償却費の計算、消費税の計算、申告書・決算書の作成（申告は、これまでどおり会計ソフトで）","記録や数字、領収書の写しをお預かりすること（すべて、ご自分の端末と置き場の中に残ります）","記録の写し（バックアップ）を、こちらで持つこと（記録のファイルは、ご自分の端末と置き場にだけあります。消えると戻せないので、ときどきコピーを別の場所にも置いてください）","入力の誤りを見つけること（開いた時に確かめるのは、形の整い方だけです）"];
 function doesHtml(){return'<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0"><div class="guide" style="margin:0"><b>この台帳がすること</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOES.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div><div class="guide" style="margin:0;background:var(--red-soft)"><b>しないこと</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOESNT.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div></div><p class="note" style="margin:0 0 6px">迷う所は「確かめたい」の印を付け、税務署か税理士に確かめてください。申告の内容は、ご本人の責任で確かめてください。</p>'}
 
@@ -997,6 +999,7 @@ function viewHelp(){
    ["保存は、どうなっていますか","パソコンの Chrome・Edge では、はじめて「保存する」を押した時に、台帳を置くフォルダを選びます（例：ドキュメントの中に「台帳」というフォルダをつくって選ぶ）。そのあとは、変えるたびに数秒で自動で保存し、日ごとの控えを「控え」のフォルダに60日分残します。次に開いた時は、上に出る「置き場の台帳を開く」を押します（ブラウザが、フォルダを使ってよいかをたずねるので「許可」を押してください）。スマホや、ほかのブラウザでは、「保存する」で台帳のファイル（.json）を書き出し、次は「開く」でそのファイルを選びます。保存していない変更がある時は、ボタンの色が変わります。"],
    ["パソコンが壊れたら、記録は戻せますか","記録は、選んだフォルダの中にだけあります。てこは持っていません。フォルダを、OneDrive や Google ドライブなど、写しが自動で取られる場所の中につくっておくと、パソコンが壊れても戻せます。うっかり消した・おかしくなった時は、「控え」のフォルダの前の日のファイルを「開く」で開けば、その日の状態に戻ります。"],
    ["やよいには、どう取り込みますか","「まとめ」の「やよいに取り込むファイルをつくる」で、月を選んで「書き出す」を押します（はじめは、お使いのやよいの種類と、科目の名前の合わせ方を確かめてください）。できたファイルを、やよいの「インポート」で選びます。パソコンに入れる版は「ファイル」→「インポート」、オンラインの版は「弥生データのインポート」のメニューです（版によって名前が少し違います）。取り込んだら、やよいの仕訳日記帳で、件数と合計が合っているかを見てください。書き出した仕訳には印が付き、次はまだのものだけを出します。"],
+   ["マネーフォワードを使っています","「まとめ」の書き出しの画面で、「お使いの会計ソフト」を「マネーフォワード クラウド確定申告」にします。できたファイルを、マネーフォワードの「会計帳簿」→「仕訳帳」→「インポート」→「仕訳帳」で選び、画面の案内のとおり「保存」まで進めます。マネーフォワードは、取り込むたびに新しい仕訳として入り、上書きはしません。台帳は書き出した仕訳に印を付け、次はまだのものだけを出すので、同じファイルを2回取り込まないようにしてください。取り込んだら、仕訳帳の件数と合計が台帳と合っているかを見てください。"],
    ["やよいに取り込んだあとで、台帳を直しました","次に「やよいに取り込むファイルをつくる」を開くと、「書き出したあとで直した仕訳」として出ます。直した分は二重に入らないように書き出さないので、やよいの側でも同じように直し、「やよいの側も直した」を押してください。書き出したのに取り込まなかった時は、「これまでの書き出し」の「取り消す」で、まだの扱いに戻せます。"],
    ["請求の入金は、どう確かめますか","「案件と請求」の「入金の確かめ」に、まだ入金されていない請求が並びます。通帳で入金を見つけたら「入金があった」を押します。銀行の明細を読み込んだ時は、源泉徴収を引いた額と合う入金を探して、つなぐかをたずねます。振込手数料が引かれて少し少ない時も（1,000円まで）、候補に出します。つなぐと、手数料の分は「支払手数料」として記録します。"],
    ["前の年に請求して、今年入金されるものは","前の年の請求は、やよいに前の年の分として入っているはずです。台帳には「案件と請求」で、前の年の請求した日と額のまま入れ、入金された日を今年にします。今年の売上には数えず、今年の入金と、支払調書の照らし合わせにだけ入ります。やよいへは、今年の分（入金）だけが書き出されます。"],
@@ -1017,7 +1020,7 @@ function viewHelp(){
    ["スマホとパソコンの両方で直したら","あとから保存したほうが残ります。使う前に「開く」（スマホは「ほか」の中）で、置き場のいちばん新しいファイルを開いてから入れてください。"],
    ["撮った写真は、どこに残りますか","「入れる」を押すと、写しのファイル（receipt-日付-金額-記号.jpg）を保存する画面が出ます。台帳のファイルと同じ置き場（iCloud Drive や Google ドライブのフォルダなど）を選んでください。記録には、そのファイルの名前が残ります。紙の領収書は、これまでどおり保管してください。"],
    ["使い方がわからない、動かない","「困った時は」の画面の「気づき・困りごとを送る」から送るか、関に LINE で、そのまま聞いてください。画面の写しを送る時は、金額の所を隠していただいて構いません。"]];
-  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a></p><p style="margin:8px 0 0">分かりにくい所や、こうしてほしいことがあれば、<button type="button" class="small" id="hFb">気づき・困りごとを送る</button></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
+  $("view").innerHTML='<section class="card"><h2>はじめての方へ</h2><p style="margin:0">導入から毎月の使い方、やよいへの取り込みまでを1ページにまとめています。<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）を開く</a>　<a href="'+RIYOU+'" target="_blank" rel="noopener">ご利用にあたって</a></p><p style="margin:8px 0 0">分かりにくい所や、こうしてほしいことがあれば、<button type="button" class="small" id="hFb">気づき・困りごとを送る</button></p></section><section class="card"><h2>この台帳のこと</h2>'+doesHtml()+'</section><section class="card"><h2>困った時は</h2><dl class="faq">'+Q.map(function(q){return'<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join("")+'</dl>'+
    '</section><p class="note" style="text-align:right">'+esc(APP_VER)+'</p>';
   if($("hFb"))$("hFb").onclick=openFb;
 }
@@ -1451,7 +1454,7 @@ var ONB_DO={
 var onbSee="";
 function onbStep(x,i,L){var S=D.settings,later=!x.ok&&S.onbLater&&S.onbLater[x.k],dl=ONB_DO[x.k]||[x.h];
   if(x.k==="s2")dl=CAN_DIR?["右上の「保存する」を押す","台帳を置くフォルダを選ぶ（OneDrive の中など、控えが残る所）","以後は、変えるたびに自動で保存されます"]:["右上の「保存する」で、台帳のファイルを保存する","決めた場所（OneDrive の中など）に置く"];
-  if(x.k==="s8"){var l=D.exportLog[D.exportLog.length-1];dl=l?["やよいの「仕訳日記帳」を開く",l.range+" の仕訳が <b>"+l.n+"件</b>"+(l.sum!=null?"、金額の合計が <b>"+yen(l.sum)+"円</b>":"")+" かを見る","同じなら「合っていた」、違えば「合わなかった」"]:["先に、手順7でやよいに書き出して取り込む","やよいの「仕訳日記帳」で、件数と金額の合計が台帳と同じかを見る"]}
+  if(x.k==="s8"){var l=D.exportLog[D.exportLog.length-1];dl=l?["やよいの「仕訳日記帳」を開く",l.range+" の仕訳が <b>"+l.n+"件</b>"+(l.sum!=null?"、金額の合計が <b>"+yen(l.sum)+"円</b>":"")+" かを見る","同じなら「合っていた」、違えば「合わなかった」"]:["先に、ひとつ前の手順で、やよいに書き出して取り込む","やよいの「仕訳日記帳」で、件数と金額の合計が台帳と同じかを見る"]}
   var btn="";if(!x.ok&&x.act)btn='<button type="button" class="on go" data-onb="'+x.act[1]+'">'+esc(x.act[0])+'</button>';
   if(!x.ok&&x.k==="s8"&&D.exportLog.length)btn+='<button type="button" data-onb="ng">合わなかった</button>';
   var canLater=!x.ok&&x.k!=="s1"&&x.k!=="s8";
@@ -1464,13 +1467,15 @@ function onbStep(x,i,L){var S=D.settings,later=!x.ok&&S.onbLater&&S.onbLater[x.k
    (canLater?(later?'<button type="button" class="link later" data-onblater="0">「あとで」をやめる</button>':'<button type="button" class="link later" data-onblater="1">この手順は、あとで</button>'):'<span></span>')+
    '<span>'+(i<L.length-1?'<button type="button" class="small" data-onbsee="'+L[i+1].k+'">次の手順 ›</button>':'')+'</span></div></div></div>'}
 // はじめの設定の画面の上に、導入の8つの手順の全体を見せる（いまは手順1）
-function onbIntro(){var T=[["s1","はじめの設定"],["s2","置き場のフォルダ"],["s3","銀行の明細"],["s4","カードの明細"],["s5","科目を決める"],["s6","請求を1件"],["s7","やよいに書き出す"],["s8","やよいと見比べる"]];
+function onbIntro(){return sw(onbIntro0())}
+function onbIntro0(){var T=[["s1","はじめの設定"],["s2","置き場のフォルダ"],["s3","銀行の明細"],["s4","カードの明細"],["s5","科目を決める"],["s6","請求を1件"],["s7","やよいに書き出す"],["s8","やよいと見比べる"]];
   return'<section class="onbx" id="onbBox"><div class="top"><h2>導入の手順</h2><span class="cnt">手順 1／8　全部で60分ほど</span></div>'+
    '<p class="calm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>8つの手順を、1つずつ進めます。一度に全部でなくて大丈夫です。入れたものは、あとから直せます。</p>'+
    '<ul class="map">'+T.map(function(x,i){return'<li style="flex:1;min-width:0;display:flex"><button type="button" class="'+(i===0?"cur see":"")+'" tabindex="-1" title="'+x[1]+'" style="cursor:default"><span class="d"><svg viewBox="0 0 64 64" style="stroke-width:3.2">'+ONB_PIC[x[0]]+'</svg></span><span class="t">'+(i+1)+'. '+x[1]+'</span></button></li>'}).join("")+'</ul>'+
    '<p style="margin:0;font-size:14px"><b>手順1：はじめの設定</b>　下の欄を入れて「この内容で始める」を押すと、ホームに次の手順が出ます。<a href="'+TEBIKI+'#s1" target="_blank" rel="noopener" style="color:var(--brass)">やり方を詳しく見る（手引き）</a></p></section>'}
 function onbCur(L){var lt=D.settings.onbLater||{};return L.filter(function(x){return!x.ok&&!lt[x.k]})[0]||L.filter(function(x){return!x.ok})[0]}
-function onbHtml(){if(!D.settings.done||D.settings.onbHide)return"";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length;if(n===L.length&&D.settings.onbOk)return"";
+function onbHtml(){return sw(onbHtml0())}
+function onbHtml0(){if(!D.settings.done||D.settings.onbHide)return"";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length;if(n===L.length&&D.settings.onbOk)return"";
   var lt=D.settings.onbLater||{},cur=onbCur(L),see=L.filter(function(x){return x.k===onbSee})[0]||cur||L[L.length-1],si=L.indexOf(see),
    later=L.filter(function(x){return!x.ok&&lt[x.k]});
   return'<section class="onbx" id="onbBox"><div class="top"><h2>導入の手順</h2><span class="cnt">'+n+'／'+L.length+' 済み'+(later.length?'・あとで '+later.length:'')+'　<button class="link" id="onbHide">しまう</button></span></div>'+
@@ -1485,8 +1490,8 @@ function bindOnb(){if($("onbHide"))$("onbHide").onclick=function(){if(!window.co
     if(b.getAttribute("data-onblater")==="1"){D.settings.onbLater[cur.k]=today();onbSee=""}else{delete D.settings.onbLater[cur.k];onbSee=cur.k}touched();render()}});
   Array.prototype.forEach.call($("view").querySelectorAll("[data-onb]"),function(b){b.onclick=function(){var a=b.getAttribute("data-onb");onbSee="";
     if(a==="save")$("btnSave").click();else if(a==="imp")openImp();else if(a==="ent"){tab="ent";flt.only="undecided";flt.month="";flt.acct="";render()}else if(a==="deal"){tab="deal";render()}else if(a==="yayoi")openYayoi();
-    else if(a==="ng"){var g=D.exportLog[D.exportLog.length-1];openFb("やよいに取り込んだ件数か合計が、台帳と合いませんでした。\n台帳："+g.range+" "+g.n+"件\nやよい：（件数）件\n気づいたこと：","うまく動かない・おかしい")}
-    else if(a==="ok"){var l=D.exportLog[D.exportLog.length-1];if(!window.confirm("やよいの仕訳日記帳の件数と金額の合計が、台帳と同じでしたか。\n（"+l.range+"："+l.n+"件"+(l.sum!=null?"・"+yen(l.sum)+"円":"")+"）"))return;D.settings.onbOk=today();touched();ping("導入の手順が済んだ",true);render()}}})}
+    else if(a==="ng"){var g=D.exportLog[D.exportLog.length-1];openFb(sw("やよいに取り込んだ件数か合計が、台帳と合いませんでした。\n台帳："+g.range+" "+g.n+"件\nやよい：（件数）件\n気づいたこと："),"うまく動かない・おかしい")}
+    else if(a==="ok"){var l=D.exportLog[D.exportLog.length-1];if(!window.confirm(sw("やよいの仕訳日記帳の件数と金額の合計が、台帳と同じでしたか。\n（"+l.range+"："+l.n+"件"+(l.sum!=null?"・"+yen(l.sum)+"円":"")+"）")))return;D.settings.onbOk=today();touched();ping("導入の手順が済んだ",true);render()}}})}
 function onbState(){if(!D.settings.done)return"0/8";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length,c=onbCur(L),lt=D.settings.onbLater||{},la=L.filter(function(x){return!x.ok&&lt[x.k]}).map(function(x){return x.t});return n+"/"+L.length+(c?"（次："+c.t+"）":"（済）")+(la.length?"（あとで："+la.join("・")+"）":"")}
 
 // ── 気づき・困りごとを送る（文と、開いていた画面・版・機器・利用者コードだけ。帳簿の中身は送らない）
@@ -1502,6 +1507,7 @@ $("fbForm").onsubmit=function(ev){ev.preventDefault();var f=$("fbForm"),t=f.text
 
 // ── 新しい版で変わったこと（版が上がって最初に開いた時に、ホームに1回だけ出す）
 var CHANGES=[
+  ["0.9","やよいに加えて、マネーフォワード クラウド確定申告に取り込むファイルも書き出せるようにしました。書き出しの画面の「お使いの会計ソフト」で選びます。「ご利用にあたって」（データの扱い・期間と料金）を、困った時は と 設定 から読めるようにしました。"],
   ["0.8.3","はじめの設定の画面にも、導入の8つの手順の全体を出しました。"],
   ["0.8.2","「導入の手順」を、1つずつ絵で案内する形にしました。手順は「あとで」にもでき、入れたものは、あとから直せます。明細の読み込みをまちがえた時は、読み込みの画面の「これまでの読み込み」から取り消せます。"],
   ["0.8.1","ホームに「導入の手順」を出し、ひとりで導入を済ませられるようにしました。はじめての方への手引きを付けました（「困った時は」から開けます）。分かりにくい所や困りごとを、台帳から送れるようにしました（「困った時は」の画面から。スマホは「ほか」からも）。"],
@@ -1544,7 +1550,8 @@ function monthRows(){
     var Jm=J.filter(function(j){return j.date.slice(0,7)===ym}),rest=Jm.filter(function(j){return!D.exported[j.key]}).length;
     R.push({ym:ym,m:m,n:E.length,und:und,imp:imp,accs:accs.length,cOk:cOk,cash:cash.length,j:Jm.length,rest:rest,closed:D.closes[ym]||""})}
   return R}
-function monthsHtml(){var R=monthRows();if(!R.length)return"";
+function monthsHtml(){return sw(monthsHtml0())}
+function monthsHtml0(){var R=monthRows();if(!R.length)return"";
   function ok(t){return'<span class="tag ok">'+t+'</span>'}function ng(t){return'<span class="tag warn">'+t+'</span>'}
   return'<section class="card"><div class="cardhead"><h2>月ごとの確かめ</h2><span class="note">ひと月ずつ済ませると、申告の前にまとめてする手間がなくなります</span></div><div class="scroll"><table class="months"><thead><tr><th>月</th><th class="num">記録</th><th>科目</th><th>明細</th>'+(R[0].cash?'<th>現金</th>':'')+'<th>やよいへ</th><th>しめ</th></tr></thead><tbody>'+R.slice().reverse().map(function(r){
     return'<tr><td><b>'+r.m+'月</b></td><td class="num">'+r.n+'</td><td>'+(r.und?'<button class="small" data-mu="'+r.ym+'">未定 '+r.und+'件</button>':r.n?ok("済"):'<span class="note">—</span>')+'</td>'+
@@ -1558,7 +1565,7 @@ function bindMonths(){
   Array.prototype.forEach.call($("view").querySelectorAll("[data-my]"),function(b){b.onclick=function(){openYayoi();var f=$("yForm");f.from.value=f.to.value=b.getAttribute("data-my");drawY()}});
   Array.prototype.forEach.call($("view").querySelectorAll("[data-mc]"),function(b){b.onclick=function(){var ym=b.getAttribute("data-mc"),r=monthRows().filter(function(x){return x.ym===ym})[0];
     if(D.closes[ym]){if(!window.confirm((+ym.slice(5))+"月の「済み」を外しますか。"))return;delete D.closes[ym]}
-    else{var w=[];if(r.und)w.push("科目が未定の記録が "+r.und+"件");if(r.rest)w.push("やよいへ書き出していない仕訳が "+r.rest+"件");if(r.accs&&r.imp<r.accs)w.push("明細を読み込んでいない口座・カード");
+    else{var w=[];if(r.und)w.push("科目が未定の記録が "+r.und+"件");if(r.rest)w.push(SN()+"へ書き出していない仕訳が "+r.rest+"件");if(r.accs&&r.imp<r.accs)w.push("明細を読み込んでいない口座・カード");
       if(w.length&&!window.confirm(w.join("、")+" があります。それでも"+(+ym.slice(5))+"月を「済み」にしますか。"))return;D.closes[ym]=today()}
     changed()}})}
 
@@ -1602,7 +1609,15 @@ function bindPay(){
 // 消費税は免税事業者の形（税区分は、パソコンの版は「対象外」、オンラインの版は空け、やよいの設定に任せる）。
 // 書き出した仕訳は、番号と中身の控えを残す（D.exported）。次は「まだ書き出していないもの」だけを出し、書き出したあとで直した・消したものを知らせる。
 var YED={desktop:{label:"やよいの青色申告・弥生会計（パソコンに入れる版）",tek:64,kam:24,hoj:24,byte:true,tax:"対象外"},
-  online:{label:"やよいの青色申告 オンライン・弥生会計 オンライン",tek:30,kam:10,hoj:15,byte:false,tax:""}};
+  online:{label:"やよいの青色申告 オンライン・弥生会計 オンライン",tek:30,kam:10,hoj:15,byte:false,tax:""},
+  mf:{label:"マネーフォワード クラウド確定申告",tek:200,kam:30,hoj:30,byte:false,tax:"対象外",mf:true}};
+// マネーフォワード（MF）は、MF の「仕訳帳」のインポートの形（サンプルフォーマットと同じ列・1行目は見出し・Shift_JIS）。
+// 取引No はファイルの中の通し番号（MF の側で使っていれば、MF が次の番号に振り直す）。インポートは毎回新しい仕訳として入る（上書きしない）。
+function isMF(ed){return(ed||D.yayoi.ed)==="mf"}
+function SN(ed){return isMF(ed)?"マネーフォワード":"やよい"}
+// 画面の言葉を、選んだ会計ソフトに合わせる（やよい → マネーフォワード、仕訳日記帳 → 仕訳帳）
+function sw(s,ed){if(!isMF(ed))return s;return String(s).replace(/やよいの「インポート」/g,"マネーフォワードの「仕訳帳」の「インポート」").replace(/やよい（弥生）/g,"マネーフォワード").replace(/やよい/g,"マネーフォワード").replace(/仕訳日記帳/g,"仕訳帳")}
+var MF_HEAD=["取引No","取引日","借方勘定科目","借方補助科目","借方部門","借方取引先","借方税区分","借方インボイス","借方金額(円)","借方税額","貸方勘定科目","貸方補助科目","貸方部門","貸方取引先","貸方税区分","貸方インボイス","貸方金額(円)","貸方税額","摘要","仕訳メモ","タグ","MF仕訳タイプ","決算整理仕訳","作成日時","作成者","最終更新日時","最終更新者"];
 var YLIMIT=1000; // オンラインの版は、1つのファイルに1000行まで
 function yDef(name){var m=String(name).match(/^(普通預金|未払金)（(.+)）$/);return{k:m?m[1]:name,h:""}}
 function yMap(name){var x=D.yayoi.map[name],d=yDef(name);return{k:(x&&x.k)||d.k,h:x?(x.h||""):d.h}}
@@ -1630,11 +1645,12 @@ function yPlan(o){
   var changedL=[],gone=[];Object.keys(D.exported).forEach(function(k){var x=D.exported[k];if(String(x.date||"").slice(0,4)!==String(o.year))return;if(!now[k])gone.push(x);else if(jsig(now[k])!==x.sig)changedL.push({old:x,now:now[k]})});
   return{rows:rows,bad:bad,changed:changedL,gone:gone,all:ok.length}}
 function yRows(rows,ed){var E=YED[ed],bad={};
-  var lines=rows.map(function(j){var dr=yMap(j.dr),cr=yMap(j.cr);
+  var lines=rows.map(function(j,i){var dr=yMap(j.dr),cr=yMap(j.cr);
     var tek=cut(sjFix(yClean(j.text),bad),E.tek,E.byte);
+    if(E.mf)return[String(i+1),j.date.replace(/-/g,"/"),sjFix(yClean(dr.k),bad),sjFix(yClean(dr.h),bad),"","",E.tax,"",String(j.amount),"0",sjFix(yClean(cr.k),bad),sjFix(yClean(cr.h),bad),"","",E.tax,"",String(j.amount),"0",tek,"てこ台帳 "+j.key,"","","","","","",""].join(",");
     return["2000","","",j.date.replace(/-/g,"/"),sjFix(yClean(dr.k),bad),sjFix(yClean(dr.h),bad),"",E.tax,String(j.amount),"",sjFix(yClean(cr.k),bad),sjFix(yClean(cr.h),bad),"",E.tax,String(j.amount),"",tek,"","","0","",ed==="desktop"?"てこ台帳 "+j.key:"","","","no"].join(",")});
   return{lines:lines,bad:Object.keys(bad)}}
-function yLenNg(ed,names){var E=YED[ed],ng=[];names.forEach(function(n){var m=yMap(n);[[m.k,E.kam,"勘定科目"],[m.h,E.hoj,"補助科目"]].forEach(function(x){if(!x[0])return;var l=E.byte?sjLen(sjFix(x[0])):Array.from(x[0]).length;if(l>x[1])ng.push("「"+x[0]+"」は、やよいの"+x[2]+"の長さ（"+(E.byte?"半角"+x[1]+"文字分":x[1]+"文字")+"）を超えています")})});return ng}
+function yLenNg(ed,names){var E=YED[ed],ng=[];names.forEach(function(n){var m=yMap(n);[[m.k,E.kam,"勘定科目"],[m.h,E.hoj,"補助科目"]].forEach(function(x){if(!x[0])return;var l=E.byte?sjLen(sjFix(x[0])):Array.from(x[0]).length;if(l>x[1])ng.push("「"+x[0]+"」は、"+SN(ed)+"の"+x[2]+"の長さ（"+(E.byte?"半角"+x[1]+"文字分":x[1]+"文字")+"）を超えています")})});return ng}
 function openYayoi(){
   var y=yearSel,f=$("yForm");f.ed.value=D.yayoi.ed||"desktop";
   var mOpt="";for(var m=1;m<=12;m++)mOpt+='<option value="'+m+'">'+m+'月</option>';f.from.innerHTML=mOpt;f.to.innerHTML=mOpt;
@@ -1648,17 +1664,20 @@ function drawY(){
   if(P.changed.length||P.gone.length)h+='<div class="guide" style="background:#fbf5e3"><b>前に書き出したあとで、台帳で直した仕訳が '+P.changed.length+'件、消した仕訳が '+P.gone.length+'件 あります。</b>やよいの側にも、同じ直しを手で入れてください（ここからは書き出しません。二重に入るのを防ぐため）。<ul style="margin:4px 0 0;padding-left:1.2em">'+
     P.changed.slice(0,10).map(function(c){return'<li>直した：'+esc(c.old.date)+' '+esc(c.old.dr)+'／'+esc(c.old.cr)+' '+yen(c.old.amount)+'円 → '+esc(c.now.date)+' '+esc(c.now.dr)+'／'+esc(c.now.cr)+' '+yen(c.now.amount)+'円</li>'}).join("")+
     P.gone.slice(0,10).map(function(x){return'<li>消した：'+esc(x.date)+' '+esc(x.dr)+'／'+esc(x.cr)+' '+yen(x.amount)+'円 '+esc(x.text||"")+'</li>'}).join("")+'</ul><button type="button" class="small" id="yAck">やよいの側も直した（この知らせを消す）</button></div>';
-  h+='<p style="margin:10px 0 6px"><b>書き出す仕訳：'+P.rows.length+'件</b>'+(o.onlyNew?'（'+o.from+'月〜'+o.to+'月で、まだ書き出していないもの。この期間の仕訳は全部で '+P.all+'件）':'（'+o.from+'月〜'+o.to+'月のすべて）')+(P.rows.length>YLIMIT?'。'+YLIMIT+'件ごとに、ファイルを分けます':'')+'</p>';
+  h+='<p style="margin:10px 0 6px"><b>書き出す仕訳：'+P.rows.length+'件</b>'+(o.onlyNew?'（'+o.from+'月〜'+o.to+'月で、まだ書き出していないもの。この期間の仕訳は全部で '+P.all+'件）':'（'+o.from+'月〜'+o.to+'月のすべて）')+(P.rows.length>YLIMIT&&o.ed==="online"?'。'+YLIMIT+'件ごとに、ファイルを分けます':'')+'</p>';
   if(!o.onlyNew&&P.rows.some(function(j){return D.exported[j.key]}))h+='<p class="warnline" style="margin:0 0 6px">すでに書き出した仕訳も含みます。やよいに同じ仕訳が二重に入らないよう、やよいの側で、その期間の取り込み分を消してから取り込んでください。</p>';
   if(nl.length){h+='<h3>名前の合わせ方（台帳の名前 → やよいの勘定科目・補助科目）</h3><p class="note" style="margin:0 0 6px">やよいに登録されている名前と、1文字も違わないようにします。補助科目を使っていなければ、空けておきます。直した名前は覚えて、次から使います。</p><div class="scroll"><table><thead><tr><th>台帳の名前</th><th>やよいの勘定科目</th><th>補助科目</th></tr></thead><tbody>'+
     nl.map(function(n){var m=yMap(n);return'<tr><td>'+esc(n)+'</td><td><input class="cell wtext" data-yk="'+esc(n)+'" value="'+esc(m.k)+'"></td><td><input class="cell wtext" data-yh="'+esc(n)+'" value="'+esc(m.h)+'" placeholder="（なし）"></td></tr>'}).join("")+'</tbody></table></div>';
     var ng=yLenNg(o.ed,nl);if(ng.length)h+='<p class="warnline">'+ng.map(esc).join("<br>")+'</p>'}
-  $("yBody").innerHTML=h;$("yOk").disabled=!P.rows.length;
+  var E=YED[o.ed];$("yTtl").textContent=SN(o.ed)+"に取り込むファイルをつくる";
+  $("yLead").textContent=E.mf?"台帳の仕訳を、マネーフォワード クラウド確定申告の「仕訳帳」の「インポート」で読める形（MF のサンプルフォーマットと同じ列・Shift_JIS の CSV）で書き出します。この端末の中でつくり、外へは送りません。":"台帳の仕訳を、やよい（弥生）の「インポート」で読める形（弥生インポート形式・Shift_JIS の CSV）で書き出します。この端末の中でつくり、外へは送りません。";
+  $("yTax").textContent=E.mf?"消費税は、免税事業者（インボイスの登録なし）の形で書き出します（税区分は「対象外」）。マネーフォワードには、その会計期間（その年）の中の日付の仕訳だけを取り込めます。年をまたぐ時は、年ごとに分けて書き出してください。":"消費税は、免税事業者（インボイスの登録なし）の形で書き出します（税区分は、パソコンの版は「対象外」、オンラインの版は空けて、やよいの設定に任せます）。";
+  $("yBody").innerHTML=sw(h,o.ed);$("yOk").disabled=!P.rows.length;
   Array.prototype.forEach.call($("yBody").querySelectorAll("[data-yk],[data-yh]"),function(i){i.onchange=function(){var n=i.getAttribute("data-yk")||i.getAttribute("data-yh"),m=yMap(n),v=i.value.trim();
     if(i.hasAttribute("data-yk"))m.k=v||yDef(n).k;else m.h=v;D.yayoi.map[n]=m;touched();drawY()}});
   if($("yAck"))$("yAck").onclick=function(){P.changed.forEach(function(c){D.exported[c.now.key]={date:c.now.date,dr:c.now.dr,cr:c.now.cr,amount:c.now.amount,text:c.now.text,sig:jsig(c.now),at:c.old.at}});P.gone.forEach(function(x){Object.keys(D.exported).forEach(function(k){if(D.exported[k]===x)delete D.exported[k]})});touched();drawY()};
   drawYLog()}
-function drawYLog(){var L=D.exportLog.slice(-6).reverse();$("yLog").innerHTML=L.length?'<h3>これまでの書き出し</h3><ul style="margin:0;padding-left:1.2em;font-size:13px">'+L.map(function(x,i){return'<li>'+esc(x.at)+'　'+esc(x.range)+'　'+x.n+'件'+(i===0?'　<button type="button" class="link" id="yUndo">取り消す（やよいに取り込まなかった時）</button>':'')+'</li>'}).join("")+'</ul>':"";
+function drawYLog(){var L=D.exportLog.slice(-6).reverse();$("yLog").innerHTML=L.length?sw('<h3>これまでの書き出し</h3><ul style="margin:0;padding-left:1.2em;font-size:13px">'+L.map(function(x,i){return'<li>'+esc(x.at)+'　'+esc(x.range)+'　'+x.n+'件'+(i===0?'　<button type="button" class="link" id="yUndo">取り消す（やよいに取り込まなかった時）</button>':'')+'</li>'}).join("")+'</ul>',$("yForm").ed.value):"";
   if($("yUndo"))$("yUndo").onclick=function(){var x=D.exportLog[D.exportLog.length-1];if(!window.confirm(x.at+" の書き出し（"+x.n+"件）を、まだ書き出していない扱いに戻します。やよいに取り込んでいない時だけ使ってください。よろしいですか。"))return;
     (x.keys||[]).forEach(function(k){delete D.exported[k]});D.exportLog.pop();touched();drawY()}}
 function dlBytes(bytes,name,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:type||"text/csv"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
@@ -1666,18 +1685,19 @@ $("yCancel").onclick=function(){$("yDlg").close()};
 ["ed","from","to","onlyNew"].forEach(function(k){$("yForm")[k].onchange=function(){if(k==="ed"){D.yayoi.ed=this.value;touched()}drawY()}});
 $("yForm").onsubmit=function(ev){ev.preventDefault();var o=yOpt(),P=yPlan(o);if(!P.rows.length)return;
   var names={};P.rows.forEach(function(j){names[j.dr]=1;names[j.cr]=1});var ng=yLenNg(o.ed,Object.keys(names));
-  if(ng.length&&!window.confirm(ng.join("\n")+"\n\nやよいの側で名前が切れて、別の科目として入ることがあります。このまま書き出しますか。"))return;
+  if(ng.length&&!window.confirm(ng.join("\n")+"\n\n"+SN(o.ed)+"の側で名前が切れて、別の科目として入ることがあります。このまま書き出しますか。"))return;
   var R=yRows(P.rows,o.ed);
-  if(R.bad.length&&!window.confirm("やよいが読める文字（Shift_JIS）にない文字があります："+R.bad.join(" ")+"\n「？」に置きかえて書き出します。よろしいですか。"))return;
+  if(R.bad.length&&!window.confirm(SN(o.ed)+"が読める文字（Shift_JIS）にない文字があります："+R.bad.join(" ")+"\n「？」に置きかえて書き出します。よろしいですか。"))return;
   var at=nowStr(),range=o.year+"年"+o.from+"月〜"+o.to+"月",parts=[];D.yayoi.ed=o.ed;
-  for(var i=0;i<R.lines.length;i+=YLIMIT)parts.push(R.lines.slice(i,i+YLIMIT));
-  var files=parts.map(function(p,i){return{name:"やよい取込_"+(D.settings.name||"").replace(/[\\\/:*?"<>|\s]/g,"").slice(0,12)+"_"+o.year+"-"+p2(o.from)+(o.to!==o.from?"_"+p2(o.to):"")+(parts.length>1?"_"+(i+1):"")+".csv",bytes:sjBytes(p.join("\r\n")+"\r\n")}});
-  var where=(CAN_DIR&&dirH)?perm(dirH,true).then(function(ok){if(!ok)throw 0;return Promise.all(files.map(function(x){return writeIn(dirH,"やよいへ/"+x.name,x.bytes)}))}).then(function(){return"置き場のフォルダの「やよいへ」"}):Promise.reject(0);
+  var lim=o.ed==="online"?YLIMIT:1e9;for(var i=0;i<R.lines.length;i+=lim)parts.push((YED[o.ed].mf?[MF_HEAD.join(",")]:[]).concat(R.lines.slice(i,i+lim)));
+  var pre=YED[o.ed].mf?"MF取込_":"やよい取込_",sub=YED[o.ed].mf?"マネーフォワードへ":"やよいへ";
+  var files=parts.map(function(p,i){return{name:pre+(D.settings.name||"").replace(/[\\\/:*?"<>|\s]/g,"").slice(0,12)+"_"+o.year+"-"+p2(o.from)+(o.to!==o.from?"_"+p2(o.to):"")+(parts.length>1?"_"+(i+1):"")+".csv",bytes:sjBytes(p.join("\r\n")+"\r\n")}});
+  var where=(CAN_DIR&&dirH)?perm(dirH,true).then(function(ok){if(!ok)throw 0;return Promise.all(files.map(function(x){return writeIn(dirH,sub+"/"+x.name,x.bytes)}))}).then(function(){return"置き場のフォルダの「"+sub+"」"}):Promise.reject(0);
   where.catch(function(){files.forEach(function(x){dlBytes(x.bytes,x.name)});return"ダウンロードのフォルダ"}).then(function(place){
     P.rows.forEach(function(j){D.exported[j.key]={date:j.date,dr:j.dr,cr:j.cr,amount:j.amount,text:j.text,sig:jsig(j),at:at}});
     var ysum=P.rows.reduce(function(a,j){return a+(+j.amount||0)},0);D.exportLog.push({at:at,range:range,n:P.rows.length,sum:ysum,ed:o.ed,keys:P.rows.map(function(j){return j.key})});
     $("yDlg").close();changed();
-    $("banner").innerHTML='<div class="banner"><span>やよいに取り込むファイル（'+files.map(function(x){return esc(x.name)}).join("、")+'）を、'+esc(place)+'に書き出しました。'+P.rows.length+'件・金額の合計 '+yen(ysum)+'円（やよいで取り込んだあと、仕訳日記帳の件数と合計が同じか見てください）。やよいの「インポート」（オンラインの版は「弥生データのインポート」）で、このファイルを選んでください。手順は「困った時は」にあります。</span><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'})};
+    $("banner").innerHTML='<div class="banner"><span>'+SN(o.ed)+'に取り込むファイル（'+files.map(function(x){return esc(x.name)}).join("、")+'）を、'+esc(place)+'に書き出しました。'+P.rows.length+'件・金額の合計 '+yen(ysum)+'円'+(YED[o.ed].mf?'（マネーフォワードで取り込んだあと、「仕訳帳」の件数と合計が同じか見てください）。マネーフォワードの「会計帳簿」→「仕訳帳」→「インポート」→「仕訳帳」で、このファイルを選んでください。':'（やよいで取り込んだあと、仕訳日記帳の件数と合計が同じか見てください）。やよいの「インポート」（オンラインの版は「弥生データのインポート」）で、このファイルを選んでください。')+'手順は「困った時は」にあります。</span><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'})};
 
 // ── 始まり
 (function(){
