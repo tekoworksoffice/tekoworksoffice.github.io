@@ -22,6 +22,22 @@ a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none
 nav.toc{font-size:14px}nav.toc a{color:var(--ink2);margin-right:12px;white-space:nowrap}
 small,.mute{color:var(--mute);font-size:13px}
 kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff;font-family:inherit;font-size:14px}
+.map{display:flex;gap:4px;list-style:none;padding:0;margin:14px 0 6px}.map li{flex:1;min-width:0;margin:0}
+.map a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink2);font-size:11px;line-height:1.3;text-align:center}
+.map .d{width:44px;height:44px;border-radius:50%;border:2px solid #d8ccae;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--brass)}
+.map a:hover .d{border-color:var(--ink);color:var(--ink)}
+svg.i{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.map svg.i{width:24px;height:24px;stroke-width:3.2}
+.box.step{display:grid;grid-template-columns:72px 1fr;gap:16px;border-left:4px solid var(--brass);padding:16px 18px;scroll-margin-top:12px}
+.box.step:target{box-shadow:0 0 0 3px rgba(168,130,60,.35)}
+.pict{width:72px;height:72px;border-radius:50%;background:var(--brass-soft);display:flex;align-items:center;justify-content:center;color:var(--brass)}
+.pict svg.i{width:40px;height:40px;stroke-width:1.6}
+.box.step h3{margin:0 0 6px;font-size:18px;line-height:1.5}.box.step h3 .n{display:block;font-size:12px;letter-spacing:.08em;color:var(--brass)}
+.box.step h3 .t{display:inline-block;font-size:12px;font-weight:400;background:var(--brass-soft);color:var(--ink2);border-radius:10px;padding:0 9px;margin-left:8px;vertical-align:middle}
+.box.step small{display:flex;gap:6px;align-items:flex-start;margin-top:8px}.box.step small::before{content:"✓";color:#4f7a45;font-weight:700}
+.fix{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:9px 12px;background:#eef4ea;border-radius:5px;font-size:14px;color:#3f5a35;line-height:1.7}
+.fix svg.i{flex:none;width:18px;height:18px;margin-top:4px;stroke-width:1.8}
+@media(max-width:600px){.box.step{grid-template-columns:1fr;gap:8px}.pict{width:56px;height:56px}.pict svg.i{width:30px;height:30px}.map a span.l{display:none}.map .d{width:36px;height:36px}.map svg.i{width:20px;height:20px}}
 </style>
 </head>
 <body><div class="wrap">
@@ -31,11 +47,12 @@ kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff
 
 <h2 id="start">1. 導入（ひとりで、60分ほど）</h2>
 <p>台帳のホームに<b>「導入の手順」</b>が出ます。上から順に済ませると、導入が終わります。済んだ手順には、台帳が自動で印を付けます。ここでは、その8つのやり方を書きます。</p>
+<ul class="map" aria-label="導入の8つの手順"><li><a href="#s1"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M18 24h14M18 32h20M18 40h12"/><circle cx="46" cy="40" r="7"/><path d="M46 36v4l3 2"/></svg></span><span class="l">1. はじめの設定</span></a></li><li><a href="#s2"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M8 18h18l5 6h25v26H8z"/><path d="M24 38l6 6 12-12"/></svg></span><span class="l">2. 置き場のフォルダ</span></a></li><li><a href="#s3"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M8 26L32 12l24 14"/><path d="M12 26v20M22 26v20M32 26v20M42 26v20M52 26v20"/><path d="M8 50h48"/></svg></span><span class="l">3. 銀行の明細</span></a></li><li><a href="#s4"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="4"/><path d="M8 26h48"/><path d="M16 40h10"/></svg></span><span class="l">4. カードの明細</span></a></li><li><a href="#s5"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M34 8H52v18L28 50 10 32z"/><circle cx="43" cy="17" r="3"/></svg></span><span class="l">5. 科目を決める</span></a></li><li><a href="#s6"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10"/><path d="M22 30h20M22 38h20M22 46h12"/></svg></span><span class="l">6. 請求を1件</span></a></li><li><a href="#s7"><span class="d"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="34" width="48" height="18" rx="3"/><path d="M32 8v26M22 24l10 10 10-10"/></svg></span><span class="l">7. やよいに書き出す</span></a></li><li><a href="#s8"><span class="d"><svg class="i" viewBox="0 0 64 64"><path d="M32 10v42M16 52h32"/><path d="M10 22h44"/><path d="M10 22l-6 14h12zM54 22l-6 14h12z"/></svg></span><span class="l">8. やよいと見比べる</span></a></li></ul>
 <div class="note"><b>用意するもの</b>：パソコン（Windows か Mac）の <b>Chrome</b> か <b>Edge</b>／前の年の決算書（青色申告決算書）／ネットバンキングとカード会社のサイトに入るための ID とパスワード（台帳には入れません）／お使いのやよい。<br>途中で分からなくなったら、台帳の「困った時は」の<b>「気づき・困りごとを送る」</b>から、どの手順で止まったかを送ってください。</div>
 
 <div class="note" style="margin-bottom:12px"><b>一度に全部でなくて大丈夫です。</b>台帳のホームの「導入の手順」は、1つずつ絵で案内します。明細がまだ取れない、請求がまだない、などの手順は「この手順は、あとで」にできます。入れたもの（残高、口座、科目、請求、読み込み、書き出し）は、どれもあとから直せます。</div>
-<div class="box" id="s1">
-<h3>手順1　はじめの設定（10分）</h3>
+<div class="box step" id="s1"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M18 24h14M18 32h20M18 40h12"/><circle cx="46" cy="40" r="7"/><path d="M46 36v4l3 2"/></svg></div><div>
+<h3><span class="n">手順 1／8</span>はじめの設定<span class="t">10分</span></h3>
 <p style="margin:0">お知らせした台帳の URL を開くと、はじめの設定の画面になります。</p>
 <ol>
 <li><b>屋号・お名前</b>と、<b>台帳を使い始める日</b>（ふつうは 1月1日）。</li>
@@ -44,20 +61,24 @@ kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff
 <li>「この内容で始める」を押します。</li>
 </ol>
 <small>済んだしるし：ホームが開き、導入の手順の1に印が付きます。</small>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>屋号・口座・カード・残高は、どれも台帳の「設定」からいつでも直せます。残高が分からなければ 0 のまま進めて大丈夫です。口座やカードも、あとから足せます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s2">
-<h3>手順2　置き場のフォルダを決める（3分）</h3>
+<div class="box step" id="s2"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h18l5 6h25v26H8z"/><path d="M24 38l6 6 12-12"/></svg></div><div>
+<h3><span class="n">手順 2／8</span>置き場のフォルダを決める<span class="t">3分</span></h3>
 <ol>
 <li>先に、エクスプローラー（Mac は Finder）で、<b>OneDrive か Google ドライブの中</b>に「台帳」というフォルダをつくっておきます（パソコンが壊れても残るように）。</li>
 <li>台帳の右上の<b>「保存する」</b>を押し、そのフォルダを選びます。ブラウザが「このフォルダを見る・変えてよいか」をたずねたら、許可します。</li>
 <li>以後は、入れるたびに数秒で自動で保存します。日ごとの控えも「控え」のフォルダに残ります。</li>
 </ol>
 <small>次に開く時は、上に出る「置き場の台帳を開く」を押します。<br>済んだしるし：右上に「保存しました」と出て、手順2に印が付きます。</small>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>フォルダは、あとから「設定」で変えられます。変えても記録はそのまま移ります。すぐに決められない時は、台帳の「この手順は、あとで」を押して先へ進めます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s3">
-<h3>手順3　銀行の明細を読み込む（10分）</h3>
+<div class="box step" id="s3"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26L32 12l24 14"/><path d="M12 26v20M22 26v20M32 26v20M42 26v20M52 26v20"/><path d="M8 50h48"/></svg></div><div>
+<h3><span class="n">手順 3／8</span>銀行の明細を読み込む<span class="t">10分</span></h3>
 <ol>
 <li>ネットバンキングに入り、<b>入出金明細</b>（取引明細）の画面で、期間を「使い始める日から今日まで」にして、<b>CSV</b>（「ファイルに保存」「ダウンロード」などの名前のこともあります）で取り出します。</li>
 <li>台帳の<b>「明細を読み込む」</b>（導入の手順のボタン、または「ほか」の中）で、口座を選び、取り出したファイルを選びます。</li>
@@ -65,26 +86,33 @@ kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff
 <li>「読める行」の件数と合計が、ネットバンキングの画面とおおよそ合っているかを見て、取り込みます。</li>
 </ol>
 <div class="note">CSV で取り出せない銀行もあります。その時は「気づき・困りごとを送る」で銀行名を知らせてください。読み込めるように台帳を直します。</div>
-<div class="note"><b>まちがえた時</b>：口座や列をまちがえて読み込んだ時は、読み込んだすぐあとの「まちがえたので取り消す」か、「明細を読み込む」の画面の下の「これまでの読み込み」で、その回だけ取り消せます。同じ明細を2回読み込んでも、重なった行は飛ばします。</div>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>口座や列をまちがえても、読み込んだすぐあとの「まちがえたので取り消す」か、「明細を読み込む」の画面の「これまでの読み込み」から、その回だけ取り消せます。同じ明細を2回読み込んでも、重なった行は飛ばします。</span></div>
+</div>
 </div>
 
-<div class="box" id="s4">
-<h3>手順4　カードの明細を読み込む（5分）</h3>
+<div class="box step" id="s4"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="32" rx="4"/><path d="M8 26h48"/><path d="M16 40h10"/></svg></div><div>
+<h3><span class="n">手順 4／8</span>カードの明細を読み込む<span class="t">5分</span></h3>
 <p style="margin:0">カード会社のサイトの「ご利用明細」から CSV を取り出し、手順3と同じように読み込みます。カードの引き落としは、銀行の明細の側で「移す」（口座 → カード）にします（2章の注意）。</p>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>カードの明細がまだ取れない時は「この手順は、あとで」にできます。読み込みをまちがえた時は、銀行と同じように取り消せます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s5">
-<h3>手順5　科目を決める（10〜20分）</h3>
+<div class="box step" id="s5"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M34 8H52v18L28 50 10 32z"/><circle cx="43" cy="17" r="3"/></svg></div><div>
+<h3><span class="n">手順 5／8</span>科目を決める<span class="t">10〜20分</span></h3>
 <p style="margin:0">「記録」の画面で、科目がまだの行を選んで決めます。同じ相手先は、次から自動で同じ科目が入ります。経費になるかどうか迷うものは、科目を決めずに「確かめる」の印を付けておき、税理士や税務署に確かめてください（台帳は判断しません）。</p>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>科目は「記録」の表で、いつでも直せます。やよいに書き出したあとで直した時は、次の書き出しの時に台帳が知らせます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s6">
-<h3>手順6　請求を1件入れる（5分）</h3>
+<div class="box step" id="s6"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10"/><path d="M22 30h20M22 38h20M22 46h12"/></svg></div><div>
+<h3><span class="n">手順 6／8</span>請求を1件入れる<span class="t">5分</span></h3>
 <p style="margin:0">「案件・請求」の「＋ 入れる」で、相手・額・請求した日・入金の期日を入れます。源泉徴収のある取引先は「10.21％で計算する」を押します。入金の行が銀行の明細にあれば、台帳が見つけて、つなぐかをたずねます（3章）。</p>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>請求は「案件・請求」で、いつでも直せます・消せます。まだ請求がなければ「この手順は、あとで」にできます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s7">
-<h3>手順7　やよいに書き出して、取り込む（10分）</h3>
+<div class="box step" id="s7"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="48" height="18" rx="3"/><path d="M32 8v26M22 24l10 10 10-10"/></svg></div><div>
+<h3><span class="n">手順 7／8</span>やよいに書き出して、取り込む<span class="t">10分</span></h3>
 <ol>
 <li>台帳の「まとめ」の<b>「やよいに取り込むファイルをつくる」</b>を押します。はじめての時だけ、やよいの種類（パソコンに入れる版／オンラインの版）を選び、<b>名前の合わせ方</b>の表で、台帳の科目・口座の名前を、やよいに登録されている名前と1文字も違わないようにします（補助科目を使っていなければ空けておきます）。</li>
 <li>月を選んで「書き出す」。「やよい取込_….csv」ができます（置き場のフォルダの「やよいへ」か、ダウンロードのフォルダ）。<b>書き出した件数と金額の合計が画面に出るので、控えておきます。</b></li>
@@ -93,11 +121,15 @@ kbd{border:1px solid var(--line);border-radius:3px;padding:0 5px;background:#fff
  <li>オンラインの版：メニューの <kbd>弥生データのインポート</kbd> → ファイルを選ぶ。</li></ul></li>
 <li>エラーが出た時は、たいてい科目の名前の違いです。メッセージに出た名前を、台帳の「名前の合わせ方」で直して、もう一度書き出します（まだ取り込んでいないので、二重にはなりません）。</li>
 </ol>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>やよいに取り込む前なら、書き出しの画面の「これまでの書き出し」で、書き出す前に戻せます。取り込んだあとで台帳を直した時は、次の書き出しで直した分を知らせます。</span></div>
+</div>
 </div>
 
-<div class="box" id="s8">
-<h3>手順8　やよいと台帳の数を見比べる（5分）</h3>
+<div class="box step" id="s8"><div class="pict"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v42M16 52h32"/><path d="M10 22h44"/><path d="M10 22l-6 14h12zM54 22l-6 14h12z"/></svg></div><div>
+<h3><span class="n">手順 8／8</span>やよいと台帳の数を見比べる<span class="t">5分</span></h3>
 <p style="margin:0">やよいの<b>仕訳日記帳</b>で、取り込んだ期間に絞り、<b>件数と金額の合計</b>が、台帳が書き出した時の数と同じかを見ます。同じなら、台帳のホームの手順8で<b>「合っていた」</b>を押します。これで導入は終わりです。<br>違っていた時は、そのまま「気づき・困りごとを送る」で知らせてください（どの月で、何件・いくら違ったか）。</p>
+<div class="fix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span><b>あとから直せます。</b>合わない時は、台帳の「合わなかった」を押してください。気づきの窓が開くので、やよいの件数を書いて送ってください。どこが違うかを、てこがいっしょに確かめます。</span></div>
+</div>
 </div>
 
 <h3>アプリとして置く（任意）</h3>
