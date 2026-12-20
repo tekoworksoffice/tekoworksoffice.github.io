@@ -603,6 +603,8 @@ function viewHome(){
   var late=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate&&d.payBy&&d.payBy<t});
   var unpaid=D.deals.filter(function(d){return d.invoiceDate&&!d.paidDate}),unpaidSum=unpaid.reduce(function(s,d){return s+d.amount},0);
   var A=[];
+  if(KCONF&&KCONF.notice)A.push('<li><span class="tag">てこから</span>'+esc(KCONF.notice)+'</li>');
+  if(KCONF&&KCONF.end&&KCONF.end>=t&&(new Date(KCONF.end)-new Date(t))/864e5<=14)A.push('<li><span class="tag warn">お約束</span>'+esc(KCONF.kind||"ご利用")+'の期間は '+esc(md(KCONF.end))+' までです。続けるかどうか、てこ（関）からご相談します。</li>');
   if(checkResult&&checkResult.ng.length)checkResult.ng.forEach(function(x){A.push('<li><span class="tag alert">確かめ</span>'+esc(x)+'</li>')});
   late.forEach(function(d){A.push('<li><span class="tag alert">入金</span>期日を過ぎています：<b>'+esc(d.client)+'</b>　'+yen(d.amount)+'円（期日 '+md(d.payBy)+'）<button class="small" data-go="deal">請求を見る</button></li>')});
   if(undecided)A.push('<li><span class="tag warn">記録</span>科目がまだ決まっていない記録が <b>'+undecided+'件</b> あります<button class="small" data-go="ent" data-only="undecided">決める</button></li>');
@@ -933,7 +935,7 @@ function viewSet(first){
     var seen={};if(accts.some(function(a){var d=seen[a.name];seen[a.name]=1;return d})){$("sErr").textContent="同じ呼び名の口座・カードがあります。";return}
     if(ucode()&&!S.code)S.code=ucode();if($("sPing"))S.pingOff=$("sPing").checked;
     S.name=name;S.start=$("sStart").value;S.year=Math.round(+$("sYear").value)||new Date().getFullYear();S.accts=accts;S.assets=assets;if(!first)S.user=$("sUser").value.trim();
-    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();if(!was)ping("はじめの設定が済んだ",true);
+    var was=S.done;S.done=true;yearSel=S.year;runChecks();if(!was)tab="home";touched();render();if(!was){if(applyK())render();ping("はじめの設定が済んだ",true)}
     if(!was)$("banner").innerHTML=CAN_DIR?'<div class="banner">設定ができました。右上の「保存する」を押して、台帳を置くフォルダを選んでください（例：ドキュメントの中に「台帳」というフォルダをつくって選ぶ）。次からは、そのフォルダに自動で保存します。</div>':'<div class="banner">設定ができました。右上の「保存する」を押して、台帳のファイルを、わかりやすい置き場に保存してください。次からは「開く」でそのファイルを開きます。</div>';
   };
 }
@@ -1336,14 +1338,31 @@ var PING_WHAT="開いた日、はじめの設定が済んだか、記録と案�
 function pingBody(ev){var E=D.entries,ym=today().slice(0,7),lastIn="",lastDate="";
   E.forEach(function(e){var a=String(e.at||"").slice(0,10);if(a>lastIn)lastIn=a;if(e.date>lastDate)lastDate=e.date});
   return[["利用者コード",ucode()],["できごと",ev],["台帳の版",APP_VER],["はじめの設定",D.settings.done?"済":"まだ"],["記録の件数",E.length],["今月入れた記録",E.filter(function(e){return String(e.at||"").slice(0,7)===ym}).length],
-    ["案件の件数",D.deals.length],["最後に記録を入れた日",lastIn||"—"],["記録の最後の日付",lastDate||"—"],["最後に保存した日時",D.savedAt||"—"],["置き場のフォルダ",dirH?"つないでいる":"なし"],["開いた機器",MOBILE?"スマホ":"パソコン"],["送った日時",nowStr()]]}
+    ["案件の件数",D.deals.length],["最後に記録を入れた日",lastIn||"—"],["記録の最後の日付",lastDate||"—"],["最後に保存した日時",D.savedAt||"—"],["置き場のフォルダ",dirH?"つないでいる":"なし"],["開いた機器",MOBILE?"スマホ":"パソコン"],["てこの設定の版",D.settings.kRev||"—"],["送った日時",nowStr()]]}
 function ping(ev,force){if(!pingOn()||!window.fetch)return;var k="teko-daicho-ping-"+ucode(),t=today();try{if(!force&&localStorage.getItem(k)===t)return}catch(e){}
   var rows=pingBody(ev),text="台帳の利用の知らせ（件数と日付だけです。金額・相手先・内容は含みません）\n\n"+rows.map(function(r){return r[0]+"："+r[1]}).join("\n");
   try{localStorage.setItem(k,t)}catch(e){}
   fetch(PING_URL,{method:"POST",body:new URLSearchParams({kind:"台帳の利用の知らせ",name:"利用者コード "+ucode(),org:"",email:"info@teko-works.jp",body:text,page:"/daicho/app/"})}).catch(function(){try{localStorage.removeItem(k)}catch(e){}})}
 function pingHtml(first){if(!ucode())return"";
   return'<div class="guide"><b>試しに使っていただく間の「利用の知らせ」</b><br>この台帳は、使い始めの様子を見守るため、1日1回まで、てこ（関）に<b>件数と日付だけ</b>を知らせます（'+esc(PING_WHAT)+'）。<b>金額・相手先・内容・メモ・写真・ファイルは送りません。</b>'+
-   (first?'':'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink)"><input type="checkbox" id="sPing" style="width:auto;margin:0"'+(D.settings.pingOff?" checked":"")+'>知らせを止める</label>')+'<span class="note">利用者コード：'+esc(ucode())+'</span></div>'}
+   (first?'':'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink)"><input type="checkbox" id="sPing" style="width:auto;margin:0"'+(D.settings.pingOff?" checked":"")+'>知らせを止める</label>')+'<span class="note">利用者コード：'+esc(ucode())+'</span>'+(kLine()?'<br>'+kLine():'')+'</div>'}
+
+// ── てこ からの設定（お客さまごと。利用者コードの付いた台帳だけ）
+// てこ（関）が、関の台帳の画面から k/<利用者コード>.json に置く。中身は お客さまを特定しないものだけ：
+// rev（設定の版）, kind（試験利用・契約など）, end（期間の終わり）, kamoku（足す科目 [{kind,name}]）, yayoiEd（desktop／online）, yayoiMap（{台帳の名前:{k,h}}）, notice（お知らせの文）。
+// 当てるのは、はじめの設定のあと、rev が上がった時だけ。お客さまが自分で直した名前や科目は上書きしない（足すだけ）。
+var KCONF=null;
+function kKey(){return"teko-daicho-k-"+ucode()}
+function loadK(){if(!ucode())return Promise.resolve(null);try{var c=localStorage.getItem(kKey());if(c)KCONF=JSON.parse(c)}catch(e){}
+  if(!window.fetch)return Promise.resolve(KCONF);
+  return fetch(HOSTED_URL("k/"+ucode()+".json")+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&String(j.code||"").toLowerCase()===ucode()){KCONF=j;try{localStorage.setItem(kKey(),JSON.stringify(j))}catch(e){}}return KCONF}).catch(function(){return KCONF})}
+function applyK(){var k=KCONF;if(!k||!D||!D.settings.done)return false;var rev=+k.rev||0;if(!rev||(+D.settings.kRev||0)>=rev)return false;
+  (Array.isArray(k.kamoku)?k.kamoku:[]).forEach(function(x){var n=x&&String(x.name||"").trim().slice(0,20);if(n&&!D.kamoku.some(function(y){return y.name===n}))D.kamoku.push({kind:x.kind==="収入"?"収入":"経費",name:n})});
+  if(k.yayoiEd&&YED[k.yayoiEd]&&!D.settings.kRev)D.yayoi.ed=k.yayoiEd;
+  var M=k.yayoiMap&&typeof k.yayoiMap==="object"?k.yayoiMap:{};Object.keys(M).forEach(function(n){if(!D.yayoi.map[n]&&M[n])D.yayoi.map[n]={k:String(M[n].k||"").slice(0,24),h:String(M[n].h||"").slice(0,24)}});
+  D.settings.kRev=rev;touched();return true}
+function kLine(){var k=KCONF;if(!k)return"";var t=(k.kind?esc(k.kind):"")+(k.end?"（"+esc(md(k.end))+"まで）":"");return t?'<span class="note">てことのお約束：'+t+'</span>':""}
 
 // ── 月ごとの確かめ（ひと月ずつ済ませる。済みにした月を直す時は、ひと言たずねる）
 function isClosed(date){return!!(date&&D.closes[String(date).slice(0,7)])}
@@ -1504,7 +1523,7 @@ $("yForm").onsubmit=function(ev){ev.preventDefault();var o=yOpt(),P=yPlan(o);if(
     render();setDirty(wasDirty);afterStart();return}catch(e){}}
   D=blank();yearSel=D.settings.year;render();setDirty(false);afterStart();
 })();
-function afterStart(){setTimeout(function(){ping(D.settings.done?"開いた":"開いた（はじめの設定はまだ）")},1500);if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
+function afterStart(){loadK().then(function(){if(applyK())render();else if(KCONF&&tab==="home")render()});setTimeout(function(){ping(D.settings.done?"開いた":"開いた（はじめの設定はまだ）")},1500);if(!CAN_DIR)return;idbGet("dir").then(function(h){if(!h)return;dirH=h;setDirty(dirty);dirBanner()})}
 </script>
 </body>
 </html>
