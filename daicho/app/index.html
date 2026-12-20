@@ -408,7 +408,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.8.2（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.8.3（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -937,7 +937,7 @@ function dlCsv(rows,name){var text="﻿"+rows.map(function(r){return r.map(csvCe
 var TYPE={bank:"銀行の口座（事業用）",card:"カード（事業用）",cash:"現金（事業用）",own:"個人のお金（事業用ではない財布・口座・カード）"};
 function viewSet(first){
   var S=D.settings;
-  $("view").innerHTML='<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。手順は<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）</a>にあります。</p>'+doesHtml():'<h2>設定</h2>')+
+  $("view").innerHTML=(first?onbIntro():'')+'<section class="card set">'+(first?'<h2>はじめの設定</h2><p style="margin-top:0">ようこそ。使い始める前に、次のことを入れてください。数字はこの端末の中だけに残ります。あとから、いつでも直せます。手順は<a href="'+TEBIKI+'" target="_blank" rel="noopener">導入と使い方（はじめての方へ）</a>にあります。</p>'+doesHtml():'<h2>設定</h2>')+
    pingHtml(first)+'<div class="two"><label>屋号・お名前<input id="sName" value="'+esc(S.name)+'" placeholder="例：そら工房"></label><label>台帳を使い始める日<input type="date" id="sStart" value="'+esc(S.start)+'"></label><label>年（1月〜12月）<input type="number" id="sYear" value="'+esc(S.year)+'"></label></div>'+
    '<h3>口座とカード</h3><p class="note" style="margin:0 0 8px">仕事のお金が出入りする所を、呼び名で入れます（番号は入れません）。個人の財布やカードで立て替えることがあれば、「個人のお金」を1つ足してください。</p>'+
    '<div id="sAccts"></div><button id="sAddA" class="small">＋ 口座・カードを足す</button>'+
@@ -1463,6 +1463,12 @@ function onbStep(x,i,L){var S=D.settings,later=!x.ok&&S.onbLater&&S.onbLater[x.k
    '<div class="nav"><span>'+(i>0?'<button type="button" class="small" data-onbsee="'+L[i-1].k+'">‹ 前の手順</button>':'')+'</span>'+
    (canLater?(later?'<button type="button" class="link later" data-onblater="0">「あとで」をやめる</button>':'<button type="button" class="link later" data-onblater="1">この手順は、あとで</button>'):'<span></span>')+
    '<span>'+(i<L.length-1?'<button type="button" class="small" data-onbsee="'+L[i+1].k+'">次の手順 ›</button>':'')+'</span></div></div></div>'}
+// はじめの設定の画面の上に、導入の8つの手順の全体を見せる（いまは手順1）
+function onbIntro(){var T=[["s1","はじめの設定"],["s2","置き場のフォルダ"],["s3","銀行の明細"],["s4","カードの明細"],["s5","科目を決める"],["s6","請求を1件"],["s7","やよいに書き出す"],["s8","やよいと見比べる"]];
+  return'<section class="onbx" id="onbBox"><div class="top"><h2>導入の手順</h2><span class="cnt">手順 1／8　全部で60分ほど</span></div>'+
+   '<p class="calm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>8つの手順を、1つずつ進めます。一度に全部でなくて大丈夫です。入れたものは、あとから直せます。</p>'+
+   '<ul class="map">'+T.map(function(x,i){return'<li style="flex:1;min-width:0;display:flex"><button type="button" class="'+(i===0?"cur see":"")+'" tabindex="-1" title="'+x[1]+'" style="cursor:default"><span class="d"><svg viewBox="0 0 64 64" style="stroke-width:3.2">'+ONB_PIC[x[0]]+'</svg></span><span class="t">'+(i+1)+'. '+x[1]+'</span></button></li>'}).join("")+'</ul>'+
+   '<p style="margin:0;font-size:14px"><b>手順1：はじめの設定</b>　下の欄を入れて「この内容で始める」を押すと、ホームに次の手順が出ます。<a href="'+TEBIKI+'#s1" target="_blank" rel="noopener" style="color:var(--brass)">やり方を詳しく見る（手引き）</a></p></section>'}
 function onbCur(L){var lt=D.settings.onbLater||{};return L.filter(function(x){return!x.ok&&!lt[x.k]})[0]||L.filter(function(x){return!x.ok})[0]}
 function onbHtml(){if(!D.settings.done||D.settings.onbHide)return"";var L=onbSteps(),n=L.filter(function(x){return x.ok}).length;if(n===L.length&&D.settings.onbOk)return"";
   var lt=D.settings.onbLater||{},cur=onbCur(L),see=L.filter(function(x){return x.k===onbSee})[0]||cur||L[L.length-1],si=L.indexOf(see),
@@ -1496,6 +1502,7 @@ $("fbForm").onsubmit=function(ev){ev.preventDefault();var f=$("fbForm"),t=f.text
 
 // ── 新しい版で変わったこと（版が上がって最初に開いた時に、ホームに1回だけ出す）
 var CHANGES=[
+  ["0.8.3","はじめの設定の画面にも、導入の8つの手順の全体を出しました。"],
   ["0.8.2","「導入の手順」を、1つずつ絵で案内する形にしました。手順は「あとで」にもでき、入れたものは、あとから直せます。明細の読み込みをまちがえた時は、読み込みの画面の「これまでの読み込み」から取り消せます。"],
   ["0.8.1","ホームに「導入の手順」を出し、ひとりで導入を済ませられるようにしました。はじめての方への手引きを付けました（「困った時は」から開けます）。分かりにくい所や困りごとを、台帳から送れるようにしました（「困った時は」の画面から。スマホは「ほか」からも）。"],
   ["0.8","やよいに取り込むファイルの書き出し、明細の入金と請求のつなぎ、月ごとの確かめ、置き場のフォルダへの自動保存を足しました。"]];
