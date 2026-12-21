@@ -262,6 +262,20 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   .set .line,.set .line.as,.set .two{grid-template-columns:1fr 1fr}
   h1{font-size:22px}.mlabels i{display:none}
 }
+.rulehint{margin:6px 0 0;font-size:12px;color:var(--ink2);background:#eef3ea;border-radius:3px;padding:5px 9px}
+.tag.rule{background:#eef3ea;color:var(--green);margin-left:4px}
+.cpnote{margin:6px 0 0;font-size:13px;background:var(--brass-soft);border-radius:3px;padding:7px 10px;line-height:1.6}
+.banner.soft{background:#eef3ea}
+.cpbtn{margin-right:6px;background:#f6ecd2;border-color:#e3cf9c}
+.cprow{display:grid;grid-template-columns:auto 1fr auto 1fr 1.2fr;gap:10px 14px;align-items:start;border:1px solid #e4ddcc;border-radius:6px;padding:12px;margin:0 0 10px;background:#fff}
+.cprow.ok{border-color:#bcd2b4}
+.dlg label.cpck{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);min-width:44px;cursor:pointer}.cpck input{width:22px;height:22px;margin:0}
+.cpw b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.cpw .cpl{display:block;font-size:11px;color:var(--mute)}.cpw .sub,.cpr .sub{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cpeq{font-size:22px;color:var(--mute);padding-top:14px}
+.cpw details{margin-top:4px;font-size:12px}.cpw details ul{margin:4px 0 0;padding:0;list-style:none;max-height:12em;overflow:auto}.cpw details li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #e4ddcc;padding:2px 0}
+.rlist{list-style:none;margin:0;padding:0;max-height:46vh;overflow:auto;border-top:1px solid #e4ddcc}.rlist li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #e4ddcc;font-size:14px}
+.rlist .rw .sub{display:block;font-size:11px;color:var(--mute)}.rlist .rk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rlist select{width:auto;min-width:9em}
+@media (max-width:720px){.cprow{grid-template-columns:auto 1fr}.cprow .cpeq{display:none}.cprow .cpw,.cprow .cpr{grid-column:2}.cprow .cpck{grid-row:span 3}}
 </style>
 </head>
 <body>
@@ -297,7 +311,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
     <div class="grid"><label>登録番号（T＋13けた）<input name="regNo" autocomplete="off" placeholder="例：T1234567890123"></label><label>税率<select name="taxRate"><option value="">（まだ決めない）</option><option>10%</option><option>8%</option><option>10%と8%</option><option>対象外</option></select></label></div></div></div>
   <div class="grid">
     <div class="full"><div class="seg" id="kindSeg"><button type="button" data-k="out">支払い</button><button type="button" data-k="in">入金</button><button type="button" data-k="move">移す</button><button type="button" data-k="ref">数えない</button></div>
-      <p class="note" id="kindHint" style="margin:4px 0 0"></p>
+      <p class="note" id="kindHint" style="margin:4px 0 0"></p><div class="cpnote" id="entCard" hidden></div>
       <select name="kind" hidden><option value="out">支払い（経費）</option><option value="in">入金（収入）</option><option value="move">移す（口座からカードの引き落とし など）</option><option value="ref">数えない（請求の入金など、ほかで記録したもの）</option></select></div>
     <div class="full"><div class="lrow"><span>金額（円）</span><button type="button" class="pick" data-pick="amount" hidden>写真で選ぶ</button></div><input type="number" name="amount" class="big" min="0" step="1" inputmode="numeric" required placeholder="0"></div>
     <div class="full" id="entWarn" style="margin-top:-6px"></div>
@@ -307,7 +321,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
     <label id="lblAcct2" hidden>移した先<select name="acct2"></select></label>
     <div class="full"><div class="lrow"><span>相手先</span><button type="button" class="pick" data-pick="party" hidden>写真で選ぶ</button></div><input name="party" list="partyList" autocomplete="off" placeholder="例：文具のまるや"></div>
     <div class="full kchips" id="ptyChips" hidden></div>
-    <div class="full" id="lblKamoku"><label>科目<select name="kamoku"></select></label><div class="kchips" id="kChips"></div></div>
+    <div class="full" id="lblKamoku"><label>科目<select name="kamoku"></select></label><div class="kchips" id="kChips"></div><p class="rulehint" id="kRule" hidden></p></div>
     <div class="full"><div class="lrow"><span>内容（但し書き・品名など）</span><button type="button" class="pick" data-pick="desc" hidden>写真で選ぶ</button></div><input name="desc" autocomplete="off" placeholder="例：ホームページ制作費、文具"></div>
     <label class="full">メモ（自由に。だれと・何のため など）<textarea name="memo" rows="2" placeholder="例：A社との打ち合わせ。3人分"></textarea></label>
     <details class="full more" id="entMore"><summary>印を付ける・よく使う記録にする</summary><div class="grid">
@@ -401,6 +415,27 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
   <div id="mBody"></div>
   <div class="row"><button type="button" id="mCancel">いまはつながない</button><button class="on" id="mOk">印を付けたものをつなぐ</button></div>
 </form></dialog>
+<dialog class="dlg wide" id="cpDlg"><form method="dialog" id="cpForm">
+  <h2>カードの引き落としの確かめ</h2>
+  <p class="note" style="margin-top:0">銀行の明細の引き落としと、台帳に入っているカードの利用（まだ引き落としとつないでいないもの）を、古い順に足して見比べました。合っているものに印を付けて「つなぐ」を押すと、引き落としの行を「移す」（口座 → カード）にします。買い物はカードの利用の側で経費に数えているので、二重になりません。</p>
+  <div id="cpBody"></div>
+  <div class="row"><button type="button" id="cpCancel">いまはつながない</button><button class="on" id="cpOk">印を付けたものをつなぐ</button></div>
+</form></dialog>
+<dialog class="dlg wide" id="ruleDlg"><form method="dialog" id="ruleForm" onsubmit="return false">
+  <h2>相手先と科目の規則</h2>
+  <p class="note" style="margin-top:0">相手先の名前から、科目を自動で入れるための、ご自分の規則です。明細の読み込み・領収書の読み取り・手で入れる時に当てます。記録で科目を選ぶと「と同じ」の規則を覚えます。「を含む」「で始まる」の規則を足すと、支店名や明細の書き方が違っても当たります。台帳は、ここにある規則を当てるだけで、経費になるか・どの科目にするかは決めません。</p>
+  <div id="ruleBody"></div>
+  <h3 style="margin:16px 0 6px;font-size:15px">規則を足す</h3>
+  <div class="grid ruleadd">
+    <label>種類<select name="kind"><option value="out">支払い</option><option value="in">入金</option></select></label>
+    <label>相手先の言葉<input name="word" autocomplete="off" placeholder="例：アマゾン、ENEOS"></label>
+    <label>当て方<select name="how"><option value="has">を含む</option><option value="pre">で始まる</option><option value="eq">と同じ</option></select></label>
+    <label>科目<select name="kamoku"></select></label>
+  </div>
+  <p class="note" id="ruleHit" style="min-height:1.4em"></p>
+  <div class="err" id="ruleErr"></div>
+  <div class="row"><button type="button" id="ruleClose">閉じる</button><button type="button" class="on" id="ruleAdd">この規則を足す</button></div>
+</form></dialog>
 <input type="file" id="openFile" accept=".json,application/json" hidden>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
 <input type="file" id="galFile" accept="image/*" multiple hidden>
@@ -411,7 +446,7 @@ footer{font-size:11px;color:var(--mute);margin-top:30px;border-top:1px solid var
 
 <script>
 "use strict";
-var APP_VER="てこ台帳 0.9.1（2026-12）", FORMAT="teko-daicho", DATA_VER=2, DRAFT="teko-daicho-draft";
+var APP_VER="てこ台帳 0.10（2026-12）", FORMAT="teko-daicho", DATA_VER=3, DRAFT="teko-daicho-draft";
 var D=null, dirty=false, fileHandle=null, tab="home", checkResult=null;
 var flt={month:"",acct:"",only:""}, yearSel=null;
 function $(id){return document.getElementById(id)}
@@ -429,7 +464,7 @@ function blank(){
   return {format:FORMAT,version:DATA_VER,savedAt:"",
     settings:{done:false,name:"",start:"",year:new Date().getFullYear(),user:"",accts:[],assets:[],onbLater:{}},
     kamoku:KAMOKU0.map(function(k){return{kind:k[0],name:k[1]}}),
-    entries:[],deals:[],slips:[],maps:{},vendors:{},tpls:[],counts:{},
+    entries:[],deals:[],slips:[],maps:{},vendors:{},rules:[],cardPays:{},tpls:[],counts:{},
     yayoi:{ed:"desktop",map:{}},exported:{},exportLog:[],closes:{},imports:[]};
 }
 // 古い形のデータに、足りない項目を補う（項目を足した時は、ここに書く）
@@ -441,6 +476,8 @@ function migrate(o){
   o.entries.forEach(function(e){if(!e.kind)e.kind="out";if(e.flag===undefined)e.flag=false});
   o.deals.forEach(function(d){if(d.withheld===undefined)d.withheld=0;if(d.fee===undefined)d.fee=0;if(!d.stage)d.stage=d.invoiceDate?"納品":"相談"});
   if(!o.yayoi.map)o.yayoi.map={};
+  // 0.10：相手先の名前の比べ方を、全角・半角、長音とハイフンの違いを同じに見る形にした。覚えた相手先の鍵を、同じ形に直す（何度通しても同じ）
+  var V={};Object.keys(o.vendors||{}).forEach(function(k){var i=k.indexOf(":"),nk2=i<0?k:k.slice(0,i+1)+nk(k.slice(i+1)).slice(0,24);if(V[nk2]===undefined||nk2===k)V[nk2]=o.vendors[k]});o.vendors=V;
   o.version=DATA_VER;return o;
 }
 
@@ -659,7 +696,10 @@ function viewHome(){
   if(KCONF&&KCONF.end&&KCONF.end>=t&&(new Date(KCONF.end)-new Date(t))/864e5<=14)A.push('<li><span class="tag warn">お約束</span>'+esc(KCONF.kind||"ご利用")+'の期間は '+esc(md(KCONF.end))+' までです。続けるかどうか、てこ（関）からご相談します。</li>');
   if(checkResult&&checkResult.ng.length)checkResult.ng.forEach(function(x){A.push('<li><span class="tag alert">確かめ</span>'+esc(x)+'</li>')});
   late.forEach(function(d){A.push('<li><span class="tag alert">入金</span>期日を過ぎています：<b>'+esc(d.client)+'</b>　'+yen(d.amount)+'円（期日 '+md(d.payBy)+'）<button class="small" data-go="deal">請求を見る</button></li>')});
-  if(undecided)A.push('<li><span class="tag warn">記録</span>科目がまだ決まっていない記録が <b>'+undecided+'件</b> あります<button class="small" data-go="ent" data-only="undecided">決める</button></li>');
+  var rt=undecided?ruleTargets().length:0;
+  if(undecided)A.push('<li><span class="tag warn">記録</span>科目がまだ決まっていない記録が <b>'+undecided+'件</b> あります'+(rt?'（うち '+rt+'件は、ご自分の規則で入れられます）<button class="small on" id="qRule">規則で入れる</button>':'')+'<button class="small" data-go="ent" data-only="undecided">決める</button></li>');
+  var cp=findCardPays(),cpx=cp.filter(function(m){return m.diff===0}).length,cpn=cp.length-cpx;
+  if(cp.length)A.push('<li><span class="tag warn">カード</span>'+(cpx?'銀行の引き落としと、台帳のカードの利用の合計が合うものが <b>'+cpx+'件</b> あります':'')+(cpx&&cpn?'。':'')+(cpn?'カードの引き落としらしい行で、利用の合計と合わないものが <b>'+cpn+'件</b> あります':'')+'<button class="small" id="qCard">確かめる</button></li>');
   var pym=prevYm();
   D.settings.accts.filter(function(a){return a.type==="cash"}).forEach(function(a){if(pym<String(D.settings.start||"").slice(0,7))return;var c=(D.counts[a.id]||{})[pym];if(c===undefined||c==="")A.push('<li><span class="tag warn">現金</span>「'+esc(a.name)+'」の'+(+pym.slice(5))+'月末に手元にあった額を、まだ入れていません<button class="small" data-go="sum">入れる</button></li>');
     else if(+c!==balanceAt(a.id,monthEnd(pym)))A.push('<li><span class="tag warn">現金</span>「'+esc(a.name)+'」の'+(+pym.slice(5))+'月末：手元 '+yen(c)+'円、台帳 '+yen(balanceAt(a.id,monthEnd(pym)))+'円。記録の漏れがないか見てください<button class="small" data-go="sum">見る</button></li>')});
@@ -685,7 +725,7 @@ function viewHome(){
    '<p class="note" style="margin:0">'+(checkResult?('開いた時の確かめ（'+esc(checkResult.at)+'）：'+(checkResult.ng.length?'<b style="color:var(--red)">'+checkResult.ng.length+'件、見てほしい所があります</b>':'問題ありません')+'。記録 '+D.entries.length+'件、請求 '+D.deals.length+'件。'):'')+'</p>';
   bindYear();bindMonths();
   Array.prototype.forEach.call($("view").querySelectorAll("[data-go]"),function(b){b.onclick=function(){tab=b.getAttribute("data-go");flt.only=b.getAttribute("data-only")||"";flt.month="";flt.acct="";render()}});
-  bindOnb();if($("qSeen"))$("qSeen").onclick=function(){seenChanges();render()};if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
+  bindOnb();if($("qSeen"))$("qSeen").onclick=function(){seenChanges();render()};if($("qMatch"))$("qMatch").onclick=function(){showMatches(findMatches(looseDeposits()))};if($("qCard"))$("qCard").onclick=function(){showCards(findCardPays())};if($("qRule"))$("qRule").onclick=function(){applyRules(ruleTargets())};$("qAdd").onclick=function(){openEnt(null)};$("qCam").onclick=startCam;$("qGal").onclick=startGal;$("qImp").onclick=openImp;$("qDeal").onclick=function(){openDeal(null)};bindTpl();
 }
 
 function kamokuOptions(kind,cur){
@@ -702,25 +742,28 @@ function viewEnt(){
     if(flt.only==="undecided"&&!((e.kind==="in"||e.kind==="out")&&!e.kamoku))return false;
     if(flt.only==="flag"&&!e.flag)return false;
     return true}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.at<b.at?1:-1)});
-  var sum=L.reduce(function(s,e){return s+(e.kind==="out"?e.amount:0)},0);
-  $("view").innerHTML='<section class="card"><div class="cardhead"><h2>記録（お金の出入り）</h2><div><button id="eCam">領収書を撮る・選ぶ</button> <button id="eImp">明細を読み込む</button> <button class="on" id="eAdd">＋ 1件入れる</button></div></div>'+
-   '<div class="minor narrow"><button class="pill" id="eAdd2">＋ 手で入れる</button>'+D.tpls.map(function(t){return'<button class="pill tpl" data-tpl="'+t.id+'">'+esc(t.name)+'</button>'}).join("")+'</div><div class="wide">'+tplButtons()+'</div>'+
+  var sum=L.reduce(function(s,e){return s+(e.kind==="out"?e.amount:0)},0),CP={};findCardPays().forEach(function(m){CP[m.w.id]=m});
+  var cpb=function(e){return CP[e.id]?'<button class="small cpbtn" data-cp="'+e.id+'">カードの引き落とし？</button>':""},rtag=function(e){return e.kby==="rule"&&e.kamoku?'<span class="tag rule" title="ご自分の規則で入れた科目">規則</span>':""};
+  $("view").innerHTML='<section class="card"><div class="cardhead"><h2>記録（お金の出入り）</h2><div><button id="eRules">相手先と科目の規則</button> <button id="eCam">領収書を撮る・選ぶ</button> <button id="eImp">明細を読み込む</button> <button class="on" id="eAdd">＋ 1件入れる</button></div></div>'+
+   '<div class="minor narrow"><button class="pill" id="eAdd2">＋ 手で入れる</button><button class="pill" id="eRules2">科目の規則</button>'+D.tpls.map(function(t){return'<button class="pill tpl" data-tpl="'+t.id+'">'+esc(t.name)+'</button>'}).join("")+'</div><div class="wide">'+tplButtons()+'</div>'+
    '<div class="filters"><select id="fMonth"><option value="">すべての月</option>'+Object.keys(months).sort().reverse().map(function(m){return'<option value="'+m+'"'+(flt.month===m?" selected":"")+'>'+m.slice(0,4)+'年'+(+m.slice(5))+'月</option>'}).join("")+'</select>'+
    '<select id="fAcct"><option value="">すべての口座・カード</option>'+acctOptions(flt.acct)+'</select>'+
    '<select id="fOnly"><option value="">すべて</option><option value="undecided"'+(flt.only==="undecided"?" selected":"")+'>科目が未定のものだけ</option><option value="flag"'+(flt.only==="flag"?" selected":"")+'>確かめたい印のものだけ</option></select>'+
    '<span class="note">'+L.length+'件　支払いの合計 '+yen(sum)+'円</span></div>'+
+   (function(){var t=ruleTargets().length;return t?'<div class="banner soft">科目が未定の記録のうち <b>'+t+'件</b> は、ご自分の規則で科目を入れられます。<button class="small on" id="eApply">規則で入れる</button></div>':""})()+
    (L.length?'<ul class="list narrow">'+L.slice(0,400).map(function(e){
       var a=acct(e.acct),io=e.kind==="in"||e.kind==="out";
-      var kk=io?(e.kamoku?'<span class="tag">'+esc(e.kamoku)+'</span>':'<select data-k="'+e.id+'" aria-label="科目">'+kamokuOptions(e.kind,"").replace("（まだ決めない）","科目を選ぶ")+'</select>'):'<span class="tag">'+(e.deal?esc(dealName(e.deal))+" の入金":KIND[e.kind])+'</span>';
+      var kk=io?(e.kamoku?'<span class="tag">'+esc(e.kamoku)+'</span>'+rtag(e):cpb(e)+'<select data-k="'+e.id+'" aria-label="科目">'+kamokuOptions(e.kind,"").replace("（まだ決めない）","科目を選ぶ")+'</select>'):'<span class="tag">'+(e.deal?esc(dealName(e.deal))+" の入金":e.cover?"カードの引き落とし":KIND[e.kind])+'</span>';
       return'<li class="click" data-id="'+e.id+'"><span class="d">'+md(e.date)+'</span><span class="m"><b>'+esc(e.party||e.desc||KIND[e.kind])+'</b><span class="sub">'+kk+(e.flag?'<span class="tag warn">確かめる</span>':'')+(e.rcpt?'<span class="tag">写し</span>':'')+esc(a?a.name:"")+'</span></span><span class="a'+(e.kind==="in"?" in":"")+'">'+(e.kind==="in"?"＋":"")+yen(e.amount)+'</span></li>'}).join("")+'</ul>':'')+
    (L.length?'<div class="scroll wide"><table><thead><tr><th>日付</th><th>相手先・内容</th><th>種類</th><th>科目</th><th>口座・カード</th><th class="num">金額</th></tr></thead><tbody>'+L.slice(0,400).map(function(e){
-      var a=acct(e.acct),k=(e.kind==="in"||e.kind==="out")?'<select data-k="'+e.id+'">'+kamokuOptions(e.kind,e.kamoku)+'</select>':'<span class="note">—</span>';
-      return'<tr class="click" data-id="'+e.id+'"><td class="date">'+esc(e.date)+'</td><td>'+esc(e.party||"")+(e.flag?' <span class="tag warn">確かめる</span>':'')+(e.rcpt?' <span class="tag" title="'+esc(e.rcpt)+'">写し</span>':'')+'<span class="sub">'+esc(e.desc||"")+(e.memo?"　"+esc(e.memo):"")+'</span></td><td><span class="tag'+(e.kind==="in"?" ok":"")+'">'+KIND[e.kind]+'</span>'+(e.deal?'<span class="sub">'+esc(dealName(e.deal))+' の入金</span>':'')+'</td><td>'+k+'</td><td>'+esc(a?a.name:"")+(e.kind==="move"&&acct(e.acct2)?' → '+esc(acct(e.acct2).name):'')+'</td><td class="num">'+(e.kind==="in"?"＋":"")+yen(e.amount)+'</td></tr>'}).join("")+'</tbody></table></div>'+(L.length>400?'<p class="note">はじめの400件を表示しています。月で絞ってください。</p>':'')
+      var a=acct(e.acct),k=(e.kind==="in"||e.kind==="out")?cpb(e)+'<select data-k="'+e.id+'">'+kamokuOptions(e.kind,e.kamoku)+'</select>'+rtag(e):'<span class="note">—</span>';
+      return'<tr class="click" data-id="'+e.id+'"><td class="date">'+esc(e.date)+'</td><td>'+esc(e.party||"")+(e.flag?' <span class="tag warn">確かめる</span>':'')+(e.rcpt?' <span class="tag" title="'+esc(e.rcpt)+'">写し</span>':'')+'<span class="sub">'+esc(e.desc||"")+(e.memo?"　"+esc(e.memo):"")+'</span></td><td><span class="tag'+(e.kind==="in"?" ok":"")+'">'+KIND[e.kind]+'</span>'+(e.deal?'<span class="sub">'+esc(dealName(e.deal))+' の入金</span>':'')+(e.cover?'<span class="sub">カードの引き落とし</span>':'')+'</td><td>'+k+'</td><td>'+esc(a?a.name:"")+(e.kind==="move"&&acct(e.acct2)?' → '+esc(acct(e.acct2).name):'')+'</td><td class="num">'+(e.kind==="in"?"＋":"")+yen(e.amount)+'</td></tr>'}).join("")+'</tbody></table></div>'+(L.length>400?'<p class="note">はじめの400件を表示しています。月で絞ってください。</p>':'')
      :'<p class="empty">まだ記録がありません。「＋ 1件入れる」か「明細を読み込む」から始めてください。</p>')+'</section>';
-  $("eAdd").onclick=$("eAdd2").onclick=function(){openEnt(null)};$("eCam").onclick=startCam;$("eImp").onclick=openImp;bindTpl();
+  $("eAdd").onclick=$("eAdd2").onclick=function(){openEnt(null)};$("eCam").onclick=startCam;$("eImp").onclick=openImp;bindTpl();$("eRules").onclick=$("eRules2").onclick=function(){openRules()};if($("eApply"))$("eApply").onclick=function(){applyRules(ruleTargets())};
+  Array.prototype.forEach.call($("view").querySelectorAll("[data-cp]"),function(b){b.onclick=function(ev){ev.stopPropagation();var m=CP[b.getAttribute("data-cp")];if(m)showCards([m])}});
   $("fMonth").onchange=function(){flt.month=this.value;render()};$("fAcct").onchange=function(){flt.acct=this.value;render()};$("fOnly").onchange=function(){flt.only=this.value;render()};
   Array.prototype.forEach.call($("view").querySelectorAll(".click[data-id]"),function(tr){tr.onclick=function(ev){if(ev.target.tagName==="SELECT"||ev.target.tagName==="OPTION")return;openEnt(tr.getAttribute("data-id"))}});
-  Array.prototype.forEach.call($("view").querySelectorAll("select[data-k]"),function(s){s.onchange=function(){var e=D.entries.filter(function(x){return x.id===s.getAttribute("data-k")})[0];if(closedWarn([e.date])){s.value=e.kamoku||"";return}e.kamoku=s.value;stamp(e);learn(e);
+  Array.prototype.forEach.call($("view").querySelectorAll("select[data-k]"),function(s){s.onchange=function(){var e=D.entries.filter(function(x){return x.id===s.getAttribute("data-k")})[0];if(closedWarn([e.date])){s.value=e.kamoku||"";return}e.kamoku=s.value;delete e.kby;stamp(e);learn(e);
     var same=e.kamoku?D.entries.filter(function(x){return x!==e&&x.kind===e.kind&&!x.kamoku&&vkey(x.party)===vkey(e.party)&&x.party}):[];
     same.forEach(function(x){x.kamoku=e.kamoku;stamp(x)});
     if(same.length)$("banner").innerHTML='<div class="banner">同じ相手先（'+esc(e.party)+'）で、科目が未定だった '+same.length+'件にも「'+esc(e.kamoku)+'」を入れました。違うものは、表の中で直せます。<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';
@@ -730,14 +773,37 @@ function tplButtons(){if(!D.tpls.length)return"";return'<div class="filters"><sp
 function bindTpl(){Array.prototype.forEach.call($("view").querySelectorAll("[data-tpl]"),function(b){b.onclick=function(){var t=D.tpls.filter(function(x){return x.id===b.getAttribute("data-tpl")})[0];if(!t)return;var pre=JSON.parse(JSON.stringify(t));delete pre.id;delete pre.name;openEnt(null,pre)}})}
 function dealName(id){var d=D.deals.filter(function(x){return x.id===id})[0];return d?d.client:"請求"}
 function stamp(o){o.by=D.settings.user||"";o.at=nowStr()}
-function vkey(p){return String(p||"").replace(/[\s　]/g,"").toLowerCase().slice(0,24)}
-function learn(e){if(e.kamoku&&e.party&&(e.kind==="in"||e.kind==="out"))D.vendors[e.kind+":"+vkey(e.party)]=e.kamoku}
-function guess(kind,party){var k=vkey(party);if(!k)return"";if(D.vendors[kind+":"+k])return D.vendors[kind+":"+k];
-  // 読み取った名前は「店の名前＋支店名」のように長いことがある。前の部分が同じ相手先の規則を当てる（4文字以上が重なる時だけ）
-  var best="",bl=0;Object.keys(D.vendors).forEach(function(v){if(v.indexOf(kind+":")!==0)return;var x=v.slice(kind.length+1);if(x.length<4)return;
-    if((k.indexOf(x)===0||x.indexOf(k)===0)&&Math.min(x.length,k.length)>bl){bl=Math.min(x.length,k.length);best=D.vendors[v]}});return best}
+// ── 相手先と科目の規則（ご自分で決めた規則を当てるだけ。経費になるか・どの科目かの判断はしない）
+// 3つの形：①同じ名前（記録で科目を選ぶと覚える。D.vendors の「種類:名前」）②「〜を含む」「〜で始まる」（規則の画面で足す。D.rules）③似た名前（前の4文字以上が同じ。①から引く）
+// 当てる順：①→②（長い言葉を先に）→③。明細の読み込み・領収書の読み取り・手で入れる時・科目が未定の記録にまとめて当てる時の、すべてで同じ順。
+// 比べる時の形：全角・半角をそろえ、空き・長音とハイフンの違い・小さい仮名（銀行の明細は「ｼﾞｴｰ」のように大きい仮名で出る）を同じに見る
+var SMALL_KANA={"ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ","ッ":"ツ","ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ヮ":"ワ","ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ"};
+function nk(s){s=String(s==null?"":s);try{s=s.normalize("NFKC")}catch(e){}return s.replace(/[\s　]/g,"").replace(/[‐‑‒–—―−-]/g,"ー").replace(/[ァィゥェォッャュョヮぁぃぅぇぉっゃゅょ]/g,function(c){return SMALL_KANA[c]}).toLowerCase()}
+function vkey(p){return nk(p).slice(0,24)}
+function hasKamoku(kind,name){return D.kamoku.some(function(k){return k.name===name&&k.kind===(kind==="in"?"収入":"経費")})}
+function learn(e){if(e.kamoku&&e.party&&(e.kind==="in"||e.kind==="out")&&e.kby!=="rule")D.vendors[e.kind+":"+vkey(e.party)]=e.kamoku}
+function ruleFor(kind,party){var k=vkey(party),n=nk(party);if(!k||!(kind==="in"||kind==="out"))return null;
+  var v=D.vendors[kind+":"+k];if(v&&hasKamoku(kind,v))return{k:v,how:"eq",word:k,key:kind+":"+k};
+  var best=null,bw=0;(D.rules||[]).forEach(function(r){if(r.kind!==kind||!hasKamoku(kind,r.kamoku))return;var w=nk(r.word);if(!w)return;
+    if(!(r.how==="pre"?n.indexOf(w)===0:n.indexOf(w)>=0))return;
+    if(!best||w.length>bw||(w.length===bw&&r.how==="pre"&&best.how!=="pre")){best=r;bw=w.length}});
+  if(best)return{k:best.kamoku,how:best.how,word:best.word,id:best.id};
+  // 読み取った名前や明細の名前は「店の名前＋支店名」のように長いことがある。前の部分が同じ相手先の規則を当てる（4文字以上が重なる時だけ）
+  var bk="",bl=0;Object.keys(D.vendors).forEach(function(x){if(x.indexOf(kind+":")!==0)return;var y=x.slice(kind.length+1);if(y.length<4||!hasKamoku(kind,D.vendors[x]))return;
+    if((k.indexOf(y)===0||y.indexOf(k)===0)&&Math.min(y.length,k.length)>bl){bl=Math.min(y.length,k.length);bk=x}});
+  return bk?{k:D.vendors[bk],how:"near",word:bk.slice(kind.length+1),key:bk}:null}
+function guess(kind,party){var r=ruleFor(kind,party);return r?r.k:""}
+var HOW={eq:"と同じ",pre:"で始まる",has:"を含む",near:"と前が同じ"};
+function ruleText(r){return"相手先が「"+r.word+"」"+HOW[r.how]+" → "+r.k}
+// 科目が未定の記録のうち、規則で当てられるもの（済みにした月と、請求につないだ行は外す）
+function ruleTargets(){return D.entries.filter(function(e){return(e.kind==="in"||e.kind==="out")&&!e.kamoku&&e.party&&!e.deal&&!isClosed(e.date)&&ruleFor(e.kind,e.party)})}
+function applyRules(list){var ids=[];list.forEach(function(e){var r=ruleFor(e.kind,e.party);if(!r||e.kamoku)return;e.kamoku=r.k;e.kby="rule";stamp(e);ids.push(e.id)});
+  if(!ids.length)return 0;runChecks();changed();
+  $("banner").innerHTML='<div class="banner">科目が未定だった '+ids.length+'件に、ご自分の規則で科目を入れました。「記録」の表で「規則」の印が付いています。違うものは、表の中で選び直せます。<button class="small" id="bUndoRule">元に戻す</button><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';
+  $("bUndoRule").onclick=function(){var m={};ids.forEach(function(i){m[i]=1});D.entries.forEach(function(e){if(m[e.id]&&e.kby==="rule"){e.kamoku="";delete e.kby;stamp(e)}});runChecks();changed();$("banner").innerHTML=""};
+  return ids.length}
 
-var entId=null,entPhoto=null,entOcrParty="",entNext=false,PH=[];
+var entId=null,entPhoto=null,entOcrParty="",entNext=false,PH=[],entAuto=false,entRF=null;
 function openEnt(id,pre){
   var f=$("entForm"),e=id?D.entries.filter(function(x){return x.id===id})[0]:(pre?Object.assign({date:today()},pre):{date:today(),kind:"out",amount:"",acct:(D.settings.accts[0]||{}).id,kamoku:""});f.tpl.checked=false;
   entId=id;$("entTitle").textContent=id?"記録を直す":"記録を入れる";$("entDel").hidden=!id;$("entErr").textContent="";$("entNext").hidden=!(!id&&pre&&pre._photo&&MOBILE);entNext=false;
@@ -755,14 +821,21 @@ function openEnt(id,pre){
     var names=D.kamoku.filter(function(q){return k==="in"?q.kind==="収入":q.kind==="経費"}).map(function(q){return q.name});
     var top=names.slice().sort(function(a,b){return(cnt[b]||0)-(cnt[a]||0)}).slice(0,k==="in"?2:6);
     $("kChips").innerHTML=top.map(function(n){return'<button type="button" data-kc="'+esc(n)+'" class="'+(f.kamoku.value===n?"on":"")+'">'+esc(n)+'</button>'}).join("");
-    Array.prototype.forEach.call($("kChips").children,function(b){b.onclick=function(){f.kamoku.value=f.kamoku.value===b.getAttribute("data-kc")?"":b.getAttribute("data-kc");chips()}})}
+    Array.prototype.forEach.call($("kChips").children,function(b){b.onclick=function(){f.kamoku.value=f.kamoku.value===b.getAttribute("data-kc")?"":b.getAttribute("data-kc");entAuto=false;rhint(null);chips()}})}
+  // 相手先から、ご自分の規則で科目を入れる。入れたのが規則だと分かるように、下に一言出す。ご自分で選んだ科目は上書きしない
+  function rhint(r){var el=$("kRule");el.hidden=!r;el.innerHTML=r?'ご自分の規則（'+esc(ruleText(r))+'）で入れました。違う時は、選び直してください。<button type="button" class="link" id="kRuleOpen">規則を見る</button>':"";if(r)$("kRuleOpen").onclick=function(){openRules()}}
+  entRF=function(){var k=f.kind.value;if(!(k==="in"||k==="out"))return;if(f.kamoku.value&&!entAuto)return;var r=ruleFor(k,f.party.value);
+    if(r){f.kamoku.value=r.k;entAuto=true;rhint(r)}else if(entAuto){f.kamoku.value="";entAuto=false;rhint(null)}chips()};
   function sync(keep){var k=f.kind.value;$("lblAcct2").hidden=k!=="move";$("lblKamoku").hidden=!(k==="in"||k==="out");
     $("lblAcct").firstChild.textContent=k==="in"?"受け取った所":k==="move"?"移したもと":"払った所";
     Array.prototype.forEach.call($("kindSeg").children,function(b){b.classList.toggle("on",b.getAttribute("data-k")===k)});$("kindHint").textContent=KH[k];
     f.kamoku.innerHTML=kamokuOptions(k,keep);chips()}
-  sync(e.kamoku);f.kind.onchange=function(){sync(f.kamoku.value)};
-  Array.prototype.forEach.call($("kindSeg").children,function(b){b.onclick=function(){f.kind.value=b.getAttribute("data-k");sync(f.kamoku.value)}});
-  f.kamoku.onchange=chips;
+  entAuto=id?e.kby==="rule":!!(pre&&pre._auto&&pre.kamoku);
+  sync(e.kamoku);f.kind.onchange=function(){var was=entAuto;sync(was?"":f.kamoku.value);if(was){entAuto=false;rhint(null)}if(!f.kamoku.value)entRF()};
+  Array.prototype.forEach.call($("kindSeg").children,function(b){b.onclick=function(){f.kind.value=b.getAttribute("data-k");f.kind.onchange()}});
+  f.kamoku.onchange=function(){entAuto=false;rhint(null);chips()};
+  rhint(entAuto&&e.kamoku?(ruleFor(e.kind,e.party)||null):null);
+  cardNote(id?e:null);
   $("entMore").open=!!e.flag;
   var rd=(!id&&pre&&pre._read)||{};var ms=(!id&&pre&&pre._photo&&pre._read&&pre._miss)?pre._miss:[],MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};entOcrParty=(!id&&pre&&pre._ocrParty)||"";
   Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){b.hidden=!entPhoto;b.classList.toggle("hot",ms.some(function(x){return MK[x]===b.getAttribute("data-pick")}))});
@@ -772,7 +845,7 @@ function openEnt(id,pre){
     Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.onclick=function(){set(list[+b.getAttribute("data-i")]);Array.prototype.forEach.call(el.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)})}})}
   var ca=(!id&&pre&&pre._cands)||[],cp=(!id&&pre&&pre._parties)||[];
   cchips("amtChips",ca.length>1||(ca.length&&String(ca[0])!==String(f.amount.value))?ca:[],function(v){return yen(v)+"円"},function(v){f.amount.value=v;f.amount.classList.remove("ocr");f.amount.classList.remove("miss");warn()});
-  cchips("ptyChips",cp.length>1||(cp.length&&cp[0]!==f.party.value)?cp:[],function(v){return v},function(v){f.party.value=v;f.party.classList.remove("ocr");f.party.classList.remove("miss");if(!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;chips()}}});
+  cchips("ptyChips",cp.length>1||(cp.length&&cp[0]!==f.party.value)?cp:[],function(v){return v},function(v){f.party.value=v;f.party.classList.remove("ocr");f.party.classList.remove("miss");entRF()});
   var tx=(!id&&pre&&pre._text)||"";$("rcptText").hidden=!tx;$("rcptText").open=false;$("rcptText").querySelector("pre").textContent=tx;
   function warn(){var w=[],a=Math.round(+f.amount.value)||0;
     if(entPhoto&&a>=50000)w.push("領収書としては大きな額です。写真の合計と、けたが合っているか見てください。");
@@ -780,7 +853,7 @@ function openEnt(id,pre){
     if(D.settings.start&&f.date.value&&f.date.value<D.settings.start)w.push("台帳を使い始める日（"+md(D.settings.start)+"）より前の日付です。");
     $("entWarn").innerHTML=(a?'<p class="note" style="margin:0">'+yen(a)+'円</p>':'')+w.map(function(x){return'<p class="warnline">'+esc(x)+'</p>'}).join("")}
   warn();
-  f.party.onchange=function(){if(!f.kamoku.value){var g=guess(f.kind.value,f.party.value);if(g){f.kamoku.value=g;chips()}}};
+  var rT=null;f.party.oninput=function(){f.party.dataset.u="1";f.party.classList.remove("ocr");f.party.classList.remove("miss");clearTimeout(rT);rT=setTimeout(entRF,250)};f.party.onchange=function(){clearTimeout(rT);entRF()};
   $("entDlg").showModal();
 }
 $("entCancel").onclick=function(){$("entDlg").close()};
@@ -796,6 +869,7 @@ $("entForm").onsubmit=function(ev){ev.preventDefault();var f=$("entForm"),amt=Ma
   if(entPhoto&&!entId&&f.party.value.trim().length<2){$("entErr").textContent="相手先（お店の名前）を入れてください。あとで探す時と、科目を自動で当てる時に使います。";f.party.focus();return}
   var e=entId?D.entries.filter(function(x){return x.id===entId})[0]:{id:uid("e")};
   e.date=f.date.value;e.kind=f.kind.value;e.amount=amt;e.acct=f.acct.value;e.acct2=e.kind==="move"?f.acct2.value:"";e.kamoku=(e.kind==="in"||e.kind==="out")?f.kamoku.value:"";
+  if(entAuto&&e.kamoku)e.kby="rule";else delete e.kby;
   e.party=f.party.value.trim();e.desc=f.desc.value.trim();e.memo=f.memo.value.trim();e.flag=f.flag.checked;
   var rn=f.regNo.value.replace(/[\s　-]/g,"").toUpperCase().replace(/^Ｔ/,"T");if(rn&&/^\d{13}$/.test(rn))rn="T"+rn;
   if(rn&&!/^T\d{13}$/.test(rn)){$("entErr").textContent="登録番号は、T と13けたの数字です（例：T1234567890123）。わからない時は空けてください。";return}
@@ -803,7 +877,7 @@ $("entForm").onsubmit=function(ev){ev.preventDefault();var f=$("entForm"),amt=Ma
   var photo=entPhoto;if(photo&&!entId){e.rcpt="receipt-"+e.date.replace(/-/g,"")+"-"+e.amount+"-"+e.id.slice(-4)+".jpg";if(e.kind==="out")D.settings.rcptAcct=e.acct}
   stamp(e);learn(e);
   if(f.tpl.checked){var nm=window.prompt("ボタンに出す名前（例：家賃、事務所の電気）",e.party||e.desc||"");if(nm)D.tpls.push({id:uid("t"),name:nm.trim().slice(0,16),kind:e.kind,amount:e.amount,acct:e.acct,acct2:e.acct2,kamoku:e.kamoku,party:e.party,desc:e.desc})}
-  if(!entId)D.entries.push(e);$("entDlg").close();runChecks();changed();
+  if(!entId)D.entries.push(e);coverMove(e);$("entDlg").close();runChecks();changed();
   if(photo&&e.rcpt)savePhoto(photo.blob,e.rcpt);
   if(photo&&entOcrParty&&e.party&&vkey(entOcrParty)!==vkey(e.party))D.vendors["alias:"+vkey(entOcrParty)]=e.party;
   if(entNext&&!RQ.length){entNext=false;$("camFile").click()}};
@@ -955,6 +1029,7 @@ function viewSet(first){
    '<div id="sAssets"></div><button id="sAddS" class="small">＋ 資産を足す</button>'+
    '<div class="guide"><b>入れ方</b><br>前の年の決算書（青色申告決算書なら「減価償却費の計算」の表）を見て、名前、取得した年月、取得価額、「未償却残高（期末残高）」を写します。今年いくら経費にするか（償却費）の計算と判断は、この道具では行いません。</div>'+
    (first?'':'<h3>科目</h3><div class="chips" id="sKamoku"></div><div class="filters" style="margin-top:8px"><select id="kKind"><option>経費</option><option>収入</option></select><input id="kName" placeholder="足す科目の名前" style="padding:6px 9px;border:1px solid #cfc8b8;border-radius:3px"><button id="kAdd" class="small">足す</button></div>'+
+    '<h3>相手先と科目の規則</h3><p class="note" style="margin:0 0 8px">相手先の名前から科目を自動で入れる、ご自分の規則です（いま '+ruleRows().length+'つ）。</p><button class="small" id="sRules">規則を見る・足す</button>'+
     '<h3>よく使う記録</h3>'+(D.tpls.length?'<div class="chips" id="sTpl">'+D.tpls.map(function(t,i){return'<span>'+esc(t.name)+'<small class="note">　'+esc(t.kamoku||KIND[t.kind])+(t.amount?"・"+yen(t.amount)+"円":"")+'</small><button data-rt="'+i+'" title="外す">×</button></span>'}).join("")+'</div>':'<p class="note" style="margin:0">記録を入れる時に「よく使う記録として残す」を選ぶと、ここに並びます。</p>')+
     (D.settings.onbHide?'<p class="note"><button type="button" class="small" id="sOnb">導入の手順を、ホームにまた出す</button></p>':'')+'<h3>だれが直したかの名前（任意）</h3><input id="sUser" value="'+esc(S.user)+'" placeholder="例：空" style="max-width:16em">'+
     (CAN_DIR?'<h3>保存の置き場のフォルダ</h3><p class="note" style="margin:0 0 8px">'+(dirH?'いまは「<b>'+esc(dirH.name)+'</b>」につないでいます。変えると数秒で自動で保存し、日ごとの控えを「控え」のフォルダに60日分残します。領収書の写しは「領収書/年-月」に入ります。':'フォルダを選ぶと、保存のたびに同じフォルダへ書き、変えた時は自動で保存します。日ごとの控えも残ります。')+'</p><button class="small" id="sDir">'+(dirH?'別のフォルダにする':'置き場のフォルダを選ぶ')+'</button>'+(dirH?' <button class="small" id="sDirOff">つなぐのをやめる</button>':''):''))+
@@ -977,11 +1052,11 @@ function viewSet(first){
   $("sAddS").onclick=function(){assets.push({id:uid("s"),name:"",acquired:"",cost:0,book:0});drawS()};
   if(!first){
     var drawK=function(){$("sKamoku").innerHTML=D.kamoku.map(function(k,i){return'<span>'+esc(k.name)+'<small class="note">　'+k.kind+'</small><button data-rk="'+i+'" title="外す">×</button></span>'}).join("");
-      Array.prototype.forEach.call($("sKamoku").querySelectorAll("[data-rk]"),function(b){b.onclick=function(){var k=D.kamoku[+b.getAttribute("data-rk")];if(k.name==="売上高"||D.entries.some(function(e){return e.kamoku===k.name})){window.alert("この科目は使われているので、外せません。");return}D.kamoku.splice(+b.getAttribute("data-rk"),1);touched();drawK()}})};
+      Array.prototype.forEach.call($("sKamoku").querySelectorAll("[data-rk]"),function(b){b.onclick=function(){var k=D.kamoku[+b.getAttribute("data-rk")];if(k.name==="売上高"||D.entries.some(function(e){return e.kamoku===k.name})){window.alert("この科目は使われているので、外せません。");return}if(ruleRows().some(function(r){return r.k===k.name})&&!window.confirm("この科目を使う「相手先と科目の規則」があります。科目を外すと、その規則は当たらなくなります。外しますか。"))return;D.kamoku.splice(+b.getAttribute("data-rk"),1);touched();drawK()}})};
     Array.prototype.forEach.call($("view").querySelectorAll("[data-rt]"),function(b){b.onclick=function(){D.tpls.splice(+b.getAttribute("data-rt"),1);touched();render()}});
     drawK();$("kAdd").onclick=function(){var n=$("kName").value.trim();if(!n)return;if(D.kamoku.some(function(k){return k.name===n})){window.alert("同じ名前の科目があります。");return}D.kamoku.push({kind:$("kKind").value,name:n});$("kName").value="";touched();drawK()};
   }
-  if($("sOnb"))$("sOnb").onclick=function(){D.settings.onbHide=false;touched();tab="home";render()};
+  if($("sOnb"))$("sOnb").onclick=function(){D.settings.onbHide=false;touched();tab="home";render()};if($("sRules"))$("sRules").onclick=function(){openRules()};
   $("sOk").onclick=function(){
     var name=$("sName").value.trim();accts=accts.filter(function(a){return a.name.trim()});assets=assets.filter(function(a){return a.name.trim()});
     if(!name){$("sErr").textContent="屋号・お名前を入れてください。";return}
@@ -998,7 +1073,7 @@ function viewSet(first){
 // ── すること・しないこと（設定の最初の画面と、困った時は、の両方に出す。文はここ1か所）
 var TEBIKI=HOSTED_URL("tebiki/"),RIYOU=HOSTED_URL("riyou/");
 function HOSTED_URL(p){return(location.protocol==="https:"&&/\/daicho\/app\//.test(location.pathname))?p:"https://teko-works.jp/daicho/app/"+p}
-var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、科目ごとに整理する","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい・マネーフォワード クラウド確定申告）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
+var DOES=["日々の入金・支払い・現金の出し入れを、ひとつの画面に記録する","相談から見積・受注・納品・請求・入金までを、案件ごとに追う","カードや銀行の明細のファイルを読み込み、ご自分で決めた規則で科目を当てる。カードの引き落としは、カードの利用の合計と見比べてつなぐ","スマホで撮った領収書を、その端末の中で読み取り、ご自分で決めた規則で科目を当てる（写しは、ご自分の置き場に保存）","請求と入金、源泉徴収された額を控え、支払調書と見比べる。読み込んだ明細の入金と、まだ入金されていない請求をつなぐ","記録から複式簿記の仕訳をつくり、科目ごとの合計、口座・カードの残高、年末の見込みを出す","仕訳を、お使いの会計ソフト（やよい・マネーフォワード クラウド確定申告）に取り込める形で書き出す。まだ書き出していないものだけを出し、二重に入るのを防ぐ"];
 var DOESNT=["経費になるかどうか、どの科目・区分にするか、の判断","減価償却費の計算、消費税の計算、申告書・決算書の作成（申告は、これまでどおり会計ソフトで）","記録や数字、領収書の写しをお預かりすること（すべて、ご自分の端末と置き場の中に残ります）","記録の写し（バックアップ）を、こちらで持つこと（記録のファイルは、ご自分の端末と置き場にだけあります。消えると戻せないので、ときどきコピーを別の場所にも置いてください）","入力の誤りを見つけること（開いた時に確かめるのは、形の整い方だけです）"];
 function doesHtml(){return'<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0"><div class="guide" style="margin:0"><b>この台帳がすること</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOES.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div><div class="guide" style="margin:0;background:var(--red-soft)"><b>しないこと</b><ul style="margin:6px 0 0;padding-left:1.2em">'+DOESNT.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div></div><p class="note" style="margin:0 0 6px">迷う所は「確かめたい」の印を付け、税務署か税理士に確かめてください。申告の内容は、ご本人の責任で確かめてください。</p>'}
 
@@ -1017,7 +1092,9 @@ function viewHelp(){
    ["カードの明細は、どう読み込みますか","カード会社のサイトで、明細を「CSV」で取り出します。「記録」の「明細を読み込む」でそのファイルを選び、どの列が日付・金額・お店の名前かを一度だけ選びます。次からは、同じカードなら選び直しは要りません。"],
    ["同じ明細を2回読み込んでしまいました","同じ日付・金額・相手先の行は、2回目は飛ばします。月の途中の明細と月末の明細を続けて読み込んでも、重なりません。"],
    ["科目がわかりません","「（まだ決めない）」のままで構いません。「いま」の画面に件数が出るので、あとでまとめて決められます。どの科目にするか迷うものは、「確かめたい」の印を付けておくと、一覧で書き出せます。どの科目が正しいかの判断は、この道具とてこでは行いません。"],
-   ["カードの引き落としは、どう入れますか","種類を「移す」にして、移したもとを口座、移した先をカードにします。カードで払った買い物は、買った日に「支払い」で入っているので、引き落としを「支払い」にすると二重になります。"],
+   ["カードの引き落としは、どう入れますか","銀行とカードの明細を読み込むと、台帳が、引き落としの額とカードの利用（まだ引き落としとつないでいないもの）の合計を見比べ、合うものを「確かめる」で出します。印を付けてつなぐと、引き落としの行が「移す」（口座 → カード）になります。カードで払った買い物は、使った日に「支払い」で入っているので、引き落としを「支払い」にすると二重になります。手で入れる時も、種類を「移す」にして、移したもとを口座、移した先をカードにします。"],
+   ["カードの引き落としと、利用の合計が合いません","よくあるのは、カードの明細をまだ読み込んでいない月がある、現金で入れた買い物をカードで入れた、締め日のあとの利用が混じっている、の3つです。確かめの画面で「利用を見る」を開き、カード会社の明細の「請求額」と見比べてください。わけが分かれば、差のまま記録することもできます（差はカードの残高に残ります）。"],
+   ["相手先の科目が、自動で入るのはなぜですか","ご自分で決めた規則を当てています。記録で科目を選ぶと、その相手先を覚え、次から同じ科目を入れます（入れた時は「規則」の印と、入力の窓に一言を出します）。「アマゾンを含むものは消耗品費」のような規則は、「記録」の画面の「相手先と科目の規則」から足せます。規則を外しても、これまでの記録の科目は変わりません。"],
    ["銀行の明細に、請求の入金が出てきました","「請求と入金」に入れた請求の入金なら、明細の行は種類を「数えない」にします。売上は、請求のほうで数えています。"],
    ["源泉徴収された額は、どこに入れますか","「請求と入金」の請求に、「引かれた源泉徴収の額」を入れます。年ごとに相手別の合計が出て、届いた支払調書と見比べられます。"],
    ["現金は、どう扱いますか","仕事用の現金があれば、設定で「現金（事業用）」を1つ足します。現金で払った・受け取ったものは、払った所を現金にして記録します。口座へ預けた時、口座から引き出した時は「移す」です。月末に手元の現金を数えて、「まとめ」の現金出納に入れると、台帳と合っているかが分かります。"],
@@ -1098,15 +1175,15 @@ function openFromRead(p,shot){
     var kam=party?guess("out",party):"";
     var rest=RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。「入れる」を押すと、次の領収書が出ます。':'';
     var note=p.pending?'<b>写真の文字を読み取っています。</b>'+rest:p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>（インターネットにつながっていない時など）。写真を見ながら、手で入れてください。'
-      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、前に決めた規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
-    openEnt(null,{date:p.date||(p.pending?"":today()),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)});
+      :'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(p.miss.length?'<br>読めなかった所：<b>'+p.miss.join("、")+'</b>':'')+(party&&!kam?'<br>この相手先の科目は、まだ決まっていません。選ぶと、次からは自動で入ります。':'')+(kam?'<br>科目は、ご自分の規則から「'+esc(kam)+'」を入れました。':'')+(!p.fail?'<br><span style="background:#fbf5e3;padding:0 4px">黄色の欄</span>が読み取って入れた所、<span style="background:#fdf1ee;padding:0 4px">赤い欄</span>が読めなかった所です。':'')+rest;
+    openEnt(null,{date:p.date||(p.pending?"":today()),kind:"out",amount:p.amount==null?"":p.amount,acct:acc,party:party,kamoku:kam,_auto:!!kam,regNo:p.regNo||"",taxRate:p.rate||"",flag:false,_photo:{blob:shot.blob,url:shot.url},_note:note,_read:p.fail?{}:{date:!!p.date,amount:p.amount!=null,party:!!party,desc:!!p.desc},_cands:p.cands||[],_parties:p.parties||[],_text:p.text||"",desc:p.desc||"",_ocrParty:p.ocrParty||"",_miss:p.fail?[]:(p.amount!=null&&!p.amtSure?p.miss.concat(["金額"]):p.miss)});
     if(!p.fail){gStart(["amount","date","party","desc"]);G.pending=!!p.pending;gShow()}}
 function applyRead(p){G.pending=false;var f=$("entForm"),party=p.party||"",vals={amount:p.amount,date:p.date,party:party,desc:p.desc},MK={"日付":"date","金額":"amount","相手先":"party","内容":"desc"};
   ["amount","date","party","desc"].forEach(function(k){var el=f[k];if(el.dataset.u)return;var v=vals[k];
     if(p.fail||v==null||v===""){if(k==="date"&&!el.value)el.value=today();if(!p.fail)el.classList.add("miss");return}
     el.value=v;el.classList.add("ocr");el.classList.toggle("miss",k==="amount"&&!p.amtSure||p.miss.some(function(x){return MK[x]===k}))});
   if(!f.regNo.value&&p.regNo)f.regNo.value=p.regNo;if(!f.taxRate.value&&p.rate)f.taxRate.value=p.rate;
-  if(party&&!f.kamoku.value){var g=guess("out",party);if(g){f.kamoku.value=g;f.kamoku.dispatchEvent(new Event("change"))}}
+  if(party&&entRF)entRF();
   if(!f.party.dataset.u)entOcrParty=p.ocrParty||"";
   $("rcptNote").innerHTML=p.fail?'<b>読み取りの部品を取り寄せられませんでした</b>。写真を見ながら、手で入れてください。':'読み取った結果です。<b>写真と見比べて、違う所を直してから</b>「入れる」を押してください。'+(RQ.length?'<br><b>このあと '+RQ.length+' 枚</b>あります。':'');
   var tx=p.text||"";$("rcptText").hidden=!tx;$("rcptText").querySelector("pre").textContent=tx;
@@ -1129,7 +1206,7 @@ function gShow(msg,keepBand){var k=G.keys[G.i];pickKey=k;var wait=!!G.pending;$(
   $("pickClose").textContent=G.keys.length===1?"入力画面に戻る":"質問をやめて、入力画面で入れる";if(!keepBand)$("pickBand").hidden=true}
 $("gIn").oninput=function(){var k=pickKey,el=$("entForm")[k],v=this.value;if(k==="amount"){v=normT(v).replace(/[^\d]/g,"");}
   el.value=v;el.classList.remove("ocr");el.classList.remove("miss");this.classList.toggle("miss",!v);if(el.oninput)el.oninput.call(el);
-  if(k==="party"&&v&&!$("entForm").kamoku.value){var g=guess($("entForm").kind.value,v);if(g){$("entForm").kamoku.value=g;$("entForm").kamoku.dispatchEvent(new Event("change"))}}};
+  if(k==="party"&&v&&entRF)entRF()};
 $("gIn").onblur=function(){if(pickKey==="amount"&&this.value)this.value=yen(normT(this.value).replace(/[^\d]/g,""))};
 $("gIn").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();this.blur();gNext()}};
 // 写真だけを拡大する（入力の部分は大きくしない）。2本の指で広げる・動かす、＋－の丸、「全体」
@@ -1201,7 +1278,7 @@ function pickRead(fx,fy,box){if(G.pending)return;var im=$("pickImg"),W=im.natura
     else{c=c.replace(/^(但し?書?き?|ただし)[、,:：.]?/,"").replace(/(上記|として).*$/,"").replace(/[ー\-—‐~.。・、_|:;'"’`印]+$/,"").replace(/^[^\u3040-\u30fa\u30fc\u4e00-\u9fffA-Za-z0-9㈱㈲(]+/,"").replace(/^ー+/,"");if(c.length>=2)v=c.slice(0,40)}
     if(v==null||v===""){gShow("読めませんでした。<b>"+GT[key]+"</b>の文字の真ん中を、もう一度押してください。写真を指2本で広げると押しやすくなります。");return}
     f[key].value=v;f[key].classList.remove("miss");f[key].classList.add("ocr");var pb=document.querySelector('[data-pick="'+key+'"]');if(pb)pb.classList.remove("hot");
-    if(key==="party"&&!f.kamoku.value){var g=guess(f.kind.value,v);if(g){f.kamoku.value=g;f.kamoku.dispatchEvent(new Event("change"))}}
+    if(key==="party"&&entRF)entRF();
     if(f[key].oninput)f[key].oninput.call(f[key]);f[key].classList.add("ocr");if(pickKey===key)gShow('<b>読み直しました。</b>違う所は、上の欄で直せます。余計な字が付いた時は、指でなぞって狭く囲んでください。',true)})
   .catch(function(){gShow("読み取りの部品が使えません。「手で入れる」を押してください。")})};
 var CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
@@ -1389,12 +1466,15 @@ $("impForm").onsubmit=function(ev){ev.preventDefault();var f=$("impForm"),m=mapN
   var cnt={},add=0,skipN=0,fresh=[],bid=uid("i");
   got.forEach(function(g){var base=[aid,g.date,g.kind,g.amount,vkey(g.party)].join("|");cnt[base]=(cnt[base]||0)+1;var key=base+"|"+cnt[base];
     if(have[key]){skipN++;return}
-    var e={id:uid("e"),date:g.date,kind:g.kind,amount:g.amount,acct:aid,acct2:"",kamoku:guess(g.kind,g.party),party:g.party,desc:g.desc,memo:"",flag:false,key:key,src:imp.name,imp:bid};stamp(e);D.entries.push(e);fresh.push(e);add++});
+    var e={id:uid("e"),date:g.date,kind:g.kind,amount:g.amount,acct:aid,acct2:"",kamoku:guess(g.kind,g.party),party:g.party,desc:g.desc,memo:"",flag:false,key:key,src:imp.name,imp:bid};if(e.kamoku)e.kby="rule";stamp(e);D.entries.push(e);fresh.push(e);add++});
   if(add){if(!D.imports)D.imports=[];D.imports.push({id:bid,at:nowStr(),acct:aid,name:imp.name,n:add});if(D.imports.length>30)D.imports.shift()}
   $("impDlg").close();runChecks();tab="ent";flt={month:"",acct:aid,only:""};changed();
   $("banner").innerHTML='<div class="banner">'+add+'件を読み込みました。'+(skipN?skipN+'件は、前に読み込んだものと同じなので飛ばしました。':'')+'科目は、表の中でそのまま選べます。'+(add?'<button class="small" id="bUndoImp">まちがえたので取り消す</button>':'')+'<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';
   if($("bUndoImp"))$("bUndoImp").onclick=function(){undoImp(bid)};
-  var ms=findMatches(fresh.filter(function(e){return e.kind==="in"}));if(ms.length)showMatches(ms);
+  var ms=findMatches(fresh.filter(function(e){return e.kind==="in"}));
+  // カードの引き落とし：読み込んだ明細（銀行の引き落とし、またはカードの利用）に関わるものだけを出す
+  var fr={};fresh.forEach(function(e){fr[e.id]=1});var cp=findCardPays().filter(function(m){return fr[m.w.id]||m.items.some(function(u){return fr[u.id]})});
+  if(ms.length){cpAfter=cp;showMatches(ms)}else if(cp.length)showCards(cp);
 };
 
 // ── 利用の知らせ（利用者コードの付いた台帳だけ。1日1回まで、件数と日付だけを、てこ（関）に知らせる）
@@ -1516,6 +1596,7 @@ $("fbForm").onsubmit=function(ev){ev.preventDefault();var f=$("fbForm"),t=f.text
 
 // ── 新しい版で変わったこと（版が上がって最初に開いた時に、ホームに1回だけ出す）
 var CHANGES=[
+  ["0.10","銀行の明細のカードの引き落としを、台帳のカードの利用の合計と見比べて、つなげるようにしました（ホームの「気にかけること」に出ます）。手で入れる時も、相手先を入れると、ご自分の規則で科目が入ります。「〜を含む」の規則も、「記録」の画面の「相手先と科目の規則」から足せます。"],
   ["0.9.1","下のメニュー（パソコンでは上の切り替え）に、対応が要る数を赤い丸で出すようにしました（記録＝科目がまだのもの、案件＝入金の期日や納期を過ぎたもの・納品から7日で請求がまだのもの）。"],
   ["0.9","やよいに加えて、マネーフォワード クラウド確定申告に取り込むファイルも書き出せるようにしました。書き出しの画面の「お使いの会計ソフト」で選びます。「ご利用にあたって」（データの扱い・期間と料金）を、困った時は と 設定 から読めるようにしました。"],
   ["0.8.3","はじめの設定の画面にも、導入の8つの手順の全体を出しました。"],
@@ -1600,6 +1681,7 @@ function showMatches(list){mList=list;if(!list.length)return;
     return'<tr><td><input type="checkbox" data-mi="'+i+'"'+(m.fee===0?" checked":"")+' style="width:auto"></td><td>'+esc(m.e.date)+'　'+esc(m.e.party||"")+'<span class="sub">'+esc((acct(m.e.acct)||{}).name||"")+'　'+yen(m.e.amount)+'円</span></td><td>'+esc(m.d.client)+'　'+esc(m.d.title||"")+'<span class="sub">請求 '+esc(m.d.invoiceDate)+'　'+yen(m.d.amount)+'円'+(m.d.withheld?'（源泉 '+yen(m.d.withheld)+'円を引くと '+yen(netOf(m.d))+'円）':'')+'</span></td><td class="num">'+(m.fee?'<span class="tag warn">'+yen(m.fee)+'円 少ない</span><span class="sub">振込手数料が引かれた時は、印を付けてください。手数料として記録します</span>':'<span class="tag ok">ぴったり</span>')+'</td></tr>'}).join("")+'</tbody></table></div>';
   $("mDlg").showModal()}
 $("mCancel").onclick=function(){$("mDlg").close()};
+$("mDlg").addEventListener("close",function(){var c=cpAfter;cpAfter=null;if(c&&c.length)setTimeout(function(){c=c.filter(function(m){return m.w.kind==="out"});if(c.length)showCards(c)},50)});
 $("mForm").onsubmit=function(ev){ev.preventDefault();var n=0;Array.prototype.forEach.call($("mBody").querySelectorAll("[data-mi]"),function(c){if(c.checked&&linkPay(mList[+c.getAttribute("data-mi")].e,mList[+c.getAttribute("data-mi")].d))n++});
   $("mDlg").close();runChecks();changed();if(n)$("banner").innerHTML='<div class="banner">'+n+'件の請求を、入金済にしました。<button class="small" onclick="this.parentNode.remove()">閉じる</button></div>'};
 function payHtml(){var U=unpaidDeals(),t=today();if(!U.length)return"";var L=looseDeposits();
@@ -1613,6 +1695,109 @@ function bindPay(){
     if(fee>0&&!window.confirm("入金は "+yen(e.amount)+"円 で、請求から源泉徴収を引いた額より "+yen(fee)+"円 少ないです。差は振込手数料として記録します。よろしいですか。")){s.value="";return}
     if(closedWarn([e.date])){s.value="";return}
     linkPay(e,d);runChecks();changed()}})}
+
+// ── カードの引き落としと、カードの利用分の照らし合わせ
+// 考え方：カードの引き落としは、締め日までの利用の合計。台帳のカードの利用（支払いは＋、返品などの入金は−、年初の残高）のうち、
+// まだ引き落としとつないでいないものを古い順に足し、銀行の明細の引き落とし（支払いで、科目が未定のもの）と合う所を探す。
+// 合えば、引き落としの行を「移す」（口座 → カード）にし、どの利用を払ったかを cover に控える（経費はカードの利用の側で数えるので、二重にならない）。
+// 合わない時は差を見せ、本人が決める（差のまま記録することもできる）。どれが経費かの判断はしない。
+var CARD_W=["カード","card","クレジット","jcb","visa","amex","アメックス","アメリカンエキスプレス","ダイナース","セゾン","ラクテン","楽天","ミツイスミトモ","三井住友","smbc","イオン","エポス","オリコ","ニコス","nicos","ジャックス","アプラス","セディナ","ビューカード","paypay","ペイペイ","ジェーシービー","ジェイシービー","ディーシーカード","ユーシーカード","クレディセゾン","トヨタファイナンス","ポケットカード"],cpAfter=null,cpList=[];
+function cards(){return D.settings.accts.filter(function(a){return a.type==="card"})}
+function byDate(a,b){return a.date<b.date?-1:a.date>b.date?1:(String(a.at||"")<String(b.at||"")?-1:1)}
+// まだ引き落としとつないでいない、カードの利用（古い順）。used は、この照らし合わせの中で先の引き落としに当てたもの
+function cardOpen(c,used,excl){var cov={},legacy=0;used=used||{};
+  D.entries.forEach(function(m){if(m.kind!=="move"||m.acct2!==c.id||m===excl)return;if(m.cover)m.cover.forEach(function(id){cov[id]=1});else legacy+=m.amount});
+  var U=[];if(+c.opening>0)U.push({id:"open:"+c.id,date:"",amount:+c.opening,open:true});
+  D.entries.filter(function(e){return e.acct===c.id&&(e.kind==="out"||e.kind==="in")&&e.amount}).sort(byDate).forEach(function(e){U.push({id:e.id,date:e.date,amount:e.kind==="out"?e.amount:-e.amount,e:e})});
+  U=U.filter(function(u){return!cov[u.id]&&!used[u.id]});
+  // 前の版で手で「移す」にした引き落とし（どの利用かの控えがないもの）は、古い利用から順に払ったものとみなす
+  while(legacy>0&&U.length&&U[0].amount<=legacy){legacy-=U[0].amount;U.shift()}
+  return U}
+function cardTry(c,w,used,excl){var U=cardOpen(c,used,excl).filter(function(u){return!u.date||u.date<w.date}),s=0,best=null,near=null;
+  for(var i=0;i<U.length;i++){s+=U[i].amount;if(s===w.amount)best={k:i+1,sum:s};var d=Math.abs(w.amount-s);if(!near||d<near.d)near={k:i+1,sum:s,d:d}}
+  var r=best||near||{k:0,sum:0};return{c:c,items:U.slice(0,r.k),sum:r.sum,diff:w.amount-r.sum}}
+// 銀行の明細の行が、カードの引き落としらしいか（前につないだ相手先・カードの呼び名・カード会社の言葉）
+function cardLikely(w){var n=nk((w.party||"")+(w.desc||"")),cs=cards();if(!n||!cs.length)return null;
+  var m=D.cardPays&&D.cardPays[vkey(w.party)];if(m&&acct(m)&&acct(m).type==="card")return acct(m);
+  var byName=cs.filter(function(c){var x=nk(c.name).replace(/(カード|card)$/,"");return x.length>=2&&n.indexOf(x)>=0})[0];if(byName)return byName;
+  if(CARD_W.some(function(x){return n.indexOf(nk(x))>=0}))return cs.length===1?cs[0]:"?";return null}
+function cardWds(){return D.entries.filter(function(e){var a=acct(e.acct);return e.kind==="out"&&!e.kamoku&&!e.deal&&a&&a.type==="bank"}).sort(byDate)}
+function findCardPays(){var cs=cards();if(!cs.length)return[];var used={},out=[];
+  cardWds().forEach(function(w){var lk=cardLikely(w),pool=lk&&lk!=="?"?[lk]:cs,best=null;
+    pool.forEach(function(c){var r=cardTry(c,w,used);if(!best||(r.diff===0&&r.items.length&&best.diff!==0)||(best.diff!==0&&Math.abs(r.diff)<Math.abs(best.diff)))best=r});
+    if(!best)return;var ok=best.diff===0&&best.items.length>0;if(!ok&&!lk)return;
+    best.items.forEach(function(u){used[u.id]=1});out.push({w:w,c:best.c,items:best.items,sum:best.sum,diff:ok?0:best.diff,likely:!!lk})});
+  return out}
+function linkCard(m){var w=m.w;w.kind="move";w.acct2=m.c.id;w.kamoku="";delete w.kby;w.cover=m.items.map(function(u){return u.id});if(m.diff)w.cardDiff=m.diff;else delete w.cardDiff;stamp(w);if(w.party)D.cardPays[vkey(w.party)]=m.c.id}
+function unlinkCard(w){w.kind="out";w.acct2="";delete w.cover;delete w.cardDiff;stamp(w);if(w.party)delete D.cardPays[vkey(w.party)]}
+// 手で「移す」（口座 → カード）にした時も、利用の合計とぴったり合えば、どの利用を払ったかを控える
+function coverMove(e){var c=acct(e.acct2),b=acct(e.acct);if(e.kind!=="move"||!c||c.type!=="card"||!b||b.type==="card"){delete e.cover;delete e.cardDiff;return}if(e.cover)return;
+  var r=cardTry(c,e,{},e);if(r.diff===0&&r.items.length)e.cover=r.items.map(function(u){return u.id})}
+function itemsOf(ids){var m={};D.entries.forEach(function(e){m[e.id]=e});return(ids||[]).map(function(id){if(id.indexOf("open:")===0){var c=acct(id.slice(5));return{id:id,open:true,date:"",amount:c?+c.opening||0:0}}var e=m[id];return e?{id:id,date:e.date,amount:e.kind==="in"?-e.amount:e.amount,e:e}:null}).filter(Boolean)}
+function rangeText(items){var it=items.filter(function(u){return!u.open}),op=items.length>it.length;
+  return(op?"年初の残高"+(it.length?"と、":""):"")+(it.length?md(it[0].date)+"〜"+md(it[it.length-1].date)+" の利用 "+it.length+"件":"")}
+function cardNote(e){var el=$("entCard");if(!e||e.kind!=="move"||!e.cover){el.hidden=true;el.innerHTML="";return}
+  var it=itemsOf(e.cover),sum=it.reduce(function(s,u){return s+u.amount},0),c=acct(e.acct2);
+  el.hidden=false;el.innerHTML='<b>カードの引き落とし</b>：「'+esc(c?c.name:"")+'」の'+esc(rangeText(it)||"利用")+'（合計 '+yen(sum)+'円）とつないでいます。'+(e.cardDiff?'<br>引き落としとの差 <b>'+yen(e.cardDiff)+'円</b> が残っています。カードの明細と見比べてください。':'')+' <button type="button" class="link" id="entUnCard">つなぎを外して、支払いに戻す</button>';
+  $("entUnCard").onclick=function(){if(closedWarn([e.date]))return;if(!window.confirm("この引き落としとカードの利用のつなぎを外し、科目が未定の「支払い」に戻します。よろしいですか。"))return;unlinkCard(e);$("entDlg").close();runChecks();changed()}}
+function showCards(list){cpList=list;if(!list.length)return;
+  $("cpBody").innerHTML=list.map(function(m,i){var b=acct(m.w.acct)||{},ok=m.diff===0;
+    return'<div class="cprow'+(ok?" ok":"")+'"><label class="cpck"><input type="checkbox" data-ci="'+i+'"'+(ok&&m.likely?" checked":"")+'><span>つなぐ</span></label>'+
+     '<div class="cpw"><span class="cpl">銀行の引き落とし</span><b>'+yen(m.w.amount)+'円</b><span class="sub">'+esc(md(m.w.date))+'　'+esc(m.w.party||"")+'　'+esc(b.name||"")+'</span></div>'+
+     '<div class="cpeq" aria-hidden="true">'+(ok?"＝":"≠")+'</div>'+
+     '<div class="cpw"><span class="cpl">台帳のカードの利用</span><b>'+yen(m.sum)+'円</b><span class="sub">'+esc(m.c.name)+'　'+esc(rangeText(m.items)||"つないでいない利用がありません")+'</span>'+
+      (m.items.length?'<details><summary>利用を見る</summary><ul>'+m.items.map(function(u){return'<li>'+(u.open?'年初の残高':esc(md(u.date))+'　'+esc((u.e&&(u.e.party||u.e.desc))||""))+'<span>'+yen(u.amount)+'円</span></li>'}).join("")+'</ul></details>':'')+'</div>'+
+     '<div class="cpr">'+(ok?(m.likely?'<span class="tag ok">ぴったり</span>':'<span class="tag warn">額だけ合う</span><span class="sub">明細の名前を見て、カードの引き落としなら印を付けてください。</span>')
+       :'<span class="tag warn">'+yen(Math.abs(m.diff))+'円 '+(m.diff>0?'引き落としが多い':'引き落としが少ない')+'</span><span class="sub">'+(!m.items.length?'カードの明細をまだ読み込んでいないかもしれません。先に読み込むと、ここで合わせられます。':m.diff>0?'台帳に入っていない利用があるかもしれません。カードの明細を読み込んだか、入れ忘れた支払いがないかを見てください。':'締め日のあとの利用や、返品が混じっているかもしれません。カードの明細の「請求額」と見比べてください。')+'印を付けると、差のまま引き落としとして記録します（差はカードの残高に残ります）。</span>')+'</div></div>'}).join("");
+  $("cpDlg").showModal()}
+$("cpCancel").onclick=function(){$("cpDlg").close()};
+$("cpForm").onsubmit=function(ev){ev.preventDefault();var pick=[];Array.prototype.forEach.call($("cpBody").querySelectorAll("[data-ci]"),function(c){if(c.checked)pick.push(cpList[+c.getAttribute("data-ci")])});
+  if(!pick.length){$("cpDlg").close();return}
+  var off=pick.filter(function(m){return m.diff!==0});
+  if(off.length&&!window.confirm("額が合わないものが "+off.length+"件 あります。差のまま、カードの引き落としとして記録しますか。"))return;
+  if(closedWarn(pick.map(function(m){return m.w.date})))return;
+  pick.forEach(linkCard);$("cpDlg").close();runChecks();changed();
+  var ids=pick.map(function(m){return m.w.id});
+  $("banner").innerHTML='<div class="banner">'+pick.length+'件の引き落としを、カードの支払い（移す：口座 → カード）にしました。経費はカードの利用の側で数えています。<button class="small" id="bUndoCard">元に戻す</button><button class="small" onclick="this.parentNode.remove()">閉じる</button></div>';
+  $("bUndoCard").onclick=function(){var m={};ids.forEach(function(i){m[i]=1});D.entries.forEach(function(e){if(m[e.id]&&e.cover)unlinkCard(e)});runChecks();changed();$("banner").innerHTML=""}};
+
+// ── 相手先と科目の規則の画面（見る・直す・外す・足す）
+function ruleRows(){var R=[];Object.keys(D.vendors).forEach(function(k){var i=k.indexOf(":"),kind=k.slice(0,i);if(kind!=="in"&&kind!=="out")return;R.push({src:"v",key:k,kind:kind,how:"eq",word:k.slice(i+1),k:D.vendors[k]})});
+  (D.rules||[]).forEach(function(r){R.push({src:"r",id:r.id,kind:r.kind,how:r.how,word:r.word,k:r.kamoku,r:r})});
+  return R.sort(function(a,b){return a.kind!==b.kind?(a.kind==="out"?-1:1):(nk(a.word)<nk(b.word)?-1:1)})}
+function rHits(){var h={};D.entries.forEach(function(e){if(!(e.kind==="in"||e.kind==="out")||!e.party)return;var r=ruleFor(e.kind,e.party);if(!r)return;var k=r.id||r.key;h[k]=(h[k]||0)+1});return h}
+function openRules(){drawRules();var f=$("ruleForm");f.word.value="";f.how.value="has";f.kind.value="out";f.kamoku.innerHTML=kamokuOptions("out","").replace("（まだ決めない）","（科目を選ぶ）");$("ruleErr").textContent="";ruleHit();if(!$("ruleDlg").open)$("ruleDlg").showModal()}
+function drawRules(){var R=ruleRows(),h=rHits(),t=ruleTargets().length;
+  $("ruleBody").innerHTML=(t?'<div class="banner soft">科目が未定の記録のうち <b>'+t+'件</b> に、この規則で科目を入れられます。<button type="button" class="small on" id="rApply">規則で入れる</button></div>':'')+
+   (R.length?'<ul class="rlist">'+R.map(function(r,i){
+     return'<li><div class="rw"><span class="tag">'+(r.kind==="in"?"入金":"支払い")+'</span> 相手先が「<b>'+esc(r.word)+'</b>」'+HOW[r.how]+(r.src==="v"?'<span class="sub">記録で選んで覚えた名前</span>':'')+'</div><div class="rk"><span aria-hidden="true">→</span><select data-rk="'+i+'" aria-label="科目">'+kamokuOptions(r.kind,r.k).replace("（まだ決めない）","（科目を選ぶ）")+'</select><span class="note">'+(h[r.id||r.key]||0)+'件に当たる</span><button type="button" class="small" data-rx="'+i+'" title="この規則を外す">外す</button></div></li>'}).join("")+'</ul>'
+    :'<p class="empty">まだ規則がありません。記録で科目を選ぶと、その相手先を覚えます。下から「〜を含む」の規則も足せます。</p>');
+  if($("rApply"))$("rApply").onclick=function(){applyRules(ruleTargets());drawRules()};
+  Array.prototype.forEach.call($("ruleBody").querySelectorAll("[data-rk]"),function(s){s.onchange=function(){var r=R[+s.getAttribute("data-rk")],old=r.k,nv=s.value;if(!nv){s.value=old;return}
+    if(r.src==="v")D.vendors[r.key]=nv;else r.r.kamoku=nv;
+    // この規則で入れた記録（ご自分で選んだものは除く）を、新しい科目に合わせるか
+    var L=D.entries.filter(function(e){if(e.kby!=="rule"||e.kamoku!==old||isClosed(e.date))return false;var x=ruleFor(e.kind,e.party);return x&&(x.id||x.key)===(r.id||r.key)});
+    if(L.length&&window.confirm("この規則で「"+old+"」を入れた記録が "+L.length+"件 あります。「"+nv+"」に直しますか。\n（ご自分で選んだ記録と、済みにした月の記録は、そのままにします。）"))L.forEach(function(e){e.kamoku=nv;stamp(e)});
+    runChecks();changed();drawRules()}});
+  Array.prototype.forEach.call($("ruleBody").querySelectorAll("[data-rx]"),function(b){b.onclick=function(){var r=R[+b.getAttribute("data-rx")];
+    if(!window.confirm("「"+r.word+"」"+HOW[r.how]+" → "+r.k+" の規則を外しますか。これまでの記録の科目は、そのまま残ります。"))return;
+    if(r.src==="v")delete D.vendors[r.key];else D.rules=D.rules.filter(function(x){return x!==r.r});touched();drawRules()}})}
+function ruleHit(){var f=$("ruleForm"),w=nk(f.word.value),kind=f.kind.value,how=f.how.value;if(!w){$("ruleHit").textContent="";return}
+  var L=D.entries.filter(function(e){if(e.kind!==kind||!e.party)return false;var n=nk(e.party);return how==="eq"?vkey(e.party)===w.slice(0,24):how==="pre"?n.indexOf(w)===0:n.indexOf(w)>=0}),u=L.filter(function(e){return!e.kamoku}),ex={};
+  L.forEach(function(e){ex[e.party]=1});var ns=Object.keys(ex);
+  $("ruleHit").innerHTML=L.length?'いまの記録で当たるもの：<b>'+L.length+'件</b>（科目が未定 '+u.length+'件）。例：'+ns.slice(0,4).map(esc).join("、")+(ns.length>4?' ほか':''):'いまの記録には、当たるものがありません（これから入れる記録に当たります）。'}
+$("ruleForm").kind.onchange=function(){$("ruleForm").kamoku.innerHTML=kamokuOptions(this.value,"").replace("（まだ決めない）","（科目を選ぶ）");ruleHit()};
+$("ruleForm").word.oninput=ruleHit;$("ruleForm").how.onchange=ruleHit;
+$("ruleClose").onclick=function(){$("ruleDlg").close()};
+$("ruleDlg").addEventListener("close",function(){if(tab==="ent"||tab==="set"||tab==="home")render()});
+$("ruleAdd").onclick=function(){var f=$("ruleForm"),word=f.word.value.trim(),kind=f.kind.value,how=f.how.value,k=f.kamoku.value;
+  if(nk(word).length<2){$("ruleErr").textContent="相手先の言葉を、2文字以上で入れてください（短すぎると、ほかの相手先にも当たります）。";return}
+  if(!k){$("ruleErr").textContent="科目を選んでください。";return}
+  if(how==="eq")D.vendors[kind+":"+vkey(word)]=k;
+  else{var same=D.rules.filter(function(r){return r.kind===kind&&r.how===how&&nk(r.word)===nk(word)})[0];if(same){same.kamoku=k;same.at=today()}else D.rules.push({id:uid("r"),kind:kind,how:how,word:word,kamoku:k,at:today()})}
+  $("ruleErr").textContent="";f.word.value="";ruleHit();touched();
+  var L=ruleTargets();if(L.length&&window.confirm("科目が未定の記録のうち "+L.length+"件 に、規則で科目を入れられます。いま入れますか。"))applyRules(L);
+  drawRules()};
 
 // ── やよい（弥生）に取り込む形で書き出す
 // 形は弥生の「弥生インポート形式」（25項目、Shift_JIS、カンマ区切り）。1行1仕訳（識別フラグ 2000）。
