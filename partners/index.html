@@ -22,6 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20261206">
 <script>document.documentElement.classList.add('js')</script>
+<style>
+.page-head .button{margin-right:12px}
+.shokaibun{margin:0;max-width:var(--measure);padding:var(--s3);background:var(--paper);border-left:3px solid var(--brass);font-family:inherit;font-size:.938rem;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -40,6 +44,7 @@
       <h1>「伝わらない」を、<br>道具で支えます</h1>
       <p class="lead">外国から来た人と働く会社を支えている、行政書士、社会保険労務士、登録支援機関の方へ。職場と暮らしの大切なことを、働く人の言葉で渡す道具をつくっています。</p>
       <a class="button" href="/assets/teko-shokai.pdf?v=20261205r">紹介用の1枚を開く（PDF）</a>
+      <a class="button ghost" href="#shokaibun">転送できる紹介文</a>
     </div>
     <a class="phone" href="/sample/" aria-label="見本を開く"><img src="/assets/sample-phone-vi.png?v=20261205r" alt="見本の画面。ベトナム語とやさしい日本語で、職場の約束ごとが並ぶ" width="720" height="1280"></a>
   </div>
@@ -67,10 +72,26 @@
     <p class="after">どれも、スマホで開けます。アプリを入れる必要はありません。見本は、そのまま顧問先にお見せいただけます。</p>
   </section>
 
+  <section id="shokaibun" class="block">
+    <h2>顧問先へ、そのまま転送できる紹介文</h2>
+    <p class="intro">メールやチャットに貼りつけてお使いください。先生の言葉に直していただいて構いません。</p>
+    <pre class="shokaibun" id="sb">外国から来た人や、外国につながる保護者に、大切な案内が届いているか心配な時の、道具の紹介です。
+
+「てこ」は、職場や園、介護の現場の案内を、相手の母語とやさしい日本語で、スマホで読めて聴ける形にしています。見本にさわれ、無料で持ち帰れる文例もあります。
+・職場で（しおりの見本）：https://teko-works.jp/sample/
+・園や学校で：https://teko-works.jp/family/?from=shokai
+・介護の現場で：https://teko-works.jp/kaigo/?from=shokai
+・育成就労を受け入れる方へ：https://teko-works.jp/ikusei/?from=shokai
+まずは1点のお試しから頼めます。制度の判断や書類の作成は行わず、資料と道具をつくるところを受け持つ工房です。
+相談（はじめの30分は無料）：https://teko-works.jp/?from=shokai の「相談する」から</pre>
+    <button type="button" class="button" id="sbcp">文をコピーする</button>
+    <p class="after" id="sbdone" aria-live="polite"></p>
+  </section>
+
   <section class="block">
     <h2>ご紹介のかたち</h2>
     <ol class="steps">
-      <li><h3>見本を見せる</h3><p>顧問先に、見本の画面か、紹介用の1枚をお見せください。それだけで構いません。</p></li>
+      <li><h3>見本を見せる</h3><p>顧問先に、見本の画面か紹介用の1枚をお見せいただくか、上の紹介文をお送りください。それだけで構いません。</p></li>
       <li><h3>相談を受ける</h3><p>関心を持たれたら、てこが直接お話を伺います。先生に同席いただく必要はありません。</p></li>
       <li><h3>見積もりを出す</h3><p>内容と費用を書面でお出しします。ご依頼は、顧問先とてこの間で決めます。</p></li>
       <li><h3>結果を知らせる</h3><p>ご紹介いただいた件がどうなったかは、先生にお知らせします。</p></li>
@@ -107,6 +128,17 @@
 })();
 </script>
 <footer class="site-foot"><a href="/ryokin/">料金とよくある質問</a><a href="/yomimono/">読みもの</a><a href="/partners/">士業・支援機関の方へ</a><a href="/terms/">ご依頼にあたって</a><a href="/about/">運営者について</a><span>© 2026 てこ</span></footer>
+<script>
+(function(){
+  var b=document.getElementById('sbcp'),pre=document.getElementById('sb'),done=document.getElementById('sbdone');
+  b.addEventListener('click',function(){
+    var t=pre.textContent;
+    function ok(){done.textContent='紹介文をコピーしました。メールなどに貼りつけてお使いください。'}
+    function ng(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);done.textContent='コピーできませんでした。文を選んだので、そのままコピーしてください。'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ng)}else{ng()}
+  });
+})();
+</script>
 <script src="/assets/contact.js?v=20261230b" defer></script>
 </body>
 </html>
